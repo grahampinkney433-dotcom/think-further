@@ -14,6 +14,8 @@ $tf_tools = array(
 	array( home_url( '/tools/ai-roi-calculator/' ), __( 'AI ROI Calculator', 'thinkfurther' ), __( 'Estimate hours saved, annual cost savings and your AI readiness score in two minutes. Instant on-screen results.', 'thinkfurther' ), true ),
 	array( tf_page_url_by_template( 'page-templates/audit.php', '/ai-audit/' ), __( 'AI Capabilities Audit', 'thinkfurther' ), __( '15 questions across six areas. Get an AI readiness score out of 100 with tailored next steps — no email gate.', 'thinkfurther' ), true ),
 	array( home_url( '/tools/ai-visibility-checker/' ), __( 'Brand AI Visibility Checker', 'thinkfurther' ), __( 'See how visible your brand is across ChatGPT, Claude, Perplexity and Gemini — citations, mentions, share of voice, sentiment and a score out of 100.', 'thinkfurther' ), true ),
+	array( home_url( '/examples/' ), __( 'Optimised Page Examples', 'thinkfurther' ), sprintf( /* translators: 1: pages, 2: labels */ __( '%1$d annotated example pages and %2$d labelled elements showing SEO, AI search and AI agent best practice, with official sources.', 'thinkfurther' ), tf_ex_stats()['pages'], tf_ex_stats()['labels'] ), true ),
+	array( home_url( '/examples/assess/' ), __( 'URL Assessor', 'thinkfurther' ), __( 'Check one of your own URLs against the recommendations for its page type and get a weighted score.', 'thinkfurther' ), true ),
 );
 ?>
 <section class="page-hero theme-dark">

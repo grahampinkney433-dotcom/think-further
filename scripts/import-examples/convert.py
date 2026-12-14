@@ -34,7 +34,7 @@ REPLACEMENTS = [
     ("SEOFOMO Store", "Calder & Fell"),
     ("SEOFOMO Blue", "Tarn Blue"),
     ("seofomo-blue", "tarn-blue"),
-    ("Stop the FOMO", "Head for the hills"),
+    ("Stop the FOMO", "Fell Top"),
     ("<b>Ranky</b>Radar", "<b>Cairn</b>light"),
     ("RankyRadar", "Cairnlight"),
     ("rankyradar", "cairnlight"),

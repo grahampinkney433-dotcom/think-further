@@ -35,6 +35,9 @@ function tf_seo_plugin_active() {
  * @return string
  */
 function tf_document_title() {
+	if ( function_exists( 'tf_ex_is_route' ) && tf_ex_is_route() ) {
+		return tf_ex_meta()['title'];
+	}
 	$spec = tf_spec_for_path();
 	if ( $spec && ! empty( $spec['title'] ) ) {
 		return $spec['title'];
@@ -69,6 +72,9 @@ add_filter( 'pre_get_document_title', 'tf_filter_title', 20 );
  * @return string
  */
 function tf_get_meta_description() {
+	if ( function_exists( 'tf_ex_is_route' ) && tf_ex_is_route() ) {
+		return tf_ex_meta()['description'];
+	}
 	$spec = tf_spec_for_path();
 	if ( $spec && ! empty( $spec['meta'] ) ) {
 		return $spec['meta'];
@@ -157,6 +163,9 @@ add_action( 'wp_head', 'tf_og_tags', 6 );
  * @return array
  */
 function tf_breadcrumb_trail() {
+	if ( function_exists( 'tf_ex_is_route' ) && tf_ex_is_route() ) {
+		return tf_ex_breadcrumb_trail();
+	}
 	if ( is_front_page() ) {
 		return array();
 	}
@@ -779,6 +788,13 @@ function tf_llms_output() {
 		}
 		$lines[] = '';
 	}
+
+	/**
+	 * Filter the llms.txt lines (e.g. the Optimised Page Examples section).
+	 *
+	 * @param string[] $lines Lines.
+	 */
+	$lines = apply_filters( 'tf_llms_lines', $lines );
 
 	// Plain-text response: HTML escaping would corrupt the content.
 	echo implode( "\n", $lines ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

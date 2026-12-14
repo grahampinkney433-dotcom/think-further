@@ -30,6 +30,7 @@ require TF_THEME_DIR . '/inc/seo-longform.php';
 require TF_THEME_DIR . '/inc/seo.php';
 require TF_THEME_DIR . '/inc/rest-meta.php';
 require TF_THEME_DIR . '/inc/ai-visibility-checker.php';
+require TF_THEME_DIR . '/inc/examples/bootstrap.php';
 
 if ( is_admin() ) {
 	require TF_THEME_DIR . '/inc/admin-setup.php';

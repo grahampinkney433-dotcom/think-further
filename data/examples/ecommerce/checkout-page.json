@@ -1,0 +1,636 @@
+{
+ "key": "ecommerce-checkout",
+ "sector": "ecommerce",
+ "slug": "checkout-page",
+ "order": 8,
+ "page_type": "checkout",
+ "title": "Checkout page",
+ "summary": "A checkout that people and AI agents can complete safely.",
+ "label_count": 10,
+ "source": {
+  "url": "https://examples.seofomo.co/ecommerce/checkout-page/",
+  "title": "Ecommerce Checkout Page Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "A checkout that people and AI agents can complete safely. An annotated ecommerce checkout page with 10 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Calder & Fell",
+  "domain": "calderandfell.example",
+  "what": "an online shop selling the Fellside Hoodie"
+ },
+ "mock": {
+  "url": "https://calderandfell.example/checkout/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [],
+    "html": "",
+    "url": "https://calderandfell.example/checkout/"
+   },
+   {
+    "id": "s-promo",
+    "type": "s-promo",
+    "pins": [],
+    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+   },
+   {
+    "id": "s-head",
+    "type": "s-head",
+    "pins": [],
+    "html": "<div class=\"xm-s-head xm-lm-header\"><a class=\"xm-s-logo\" href=\"{{go:ecommerce-home}}\"><span><b>Calder</b> &amp; Fell</span></a>\n<div class=\"xm-s-nav xm-lm-nav\"><a href=\"{{go:ecommerce-category}}\">Hoodies</a><span class=\"xm-a\">Sweatshirts</span><span class=\"xm-a\">T-shirts</span><span class=\"xm-a\">Accessories</span><span class=\"xm-a\">Stickers</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Guides</span></div>\n<div class=\"xm-s-tools\"><span class=\"xm-s-search\">Search the store</span><span>Account</span><span>Cart (0)</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     1,
+     10
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-cat",
+    "type": "s-cat",
+    "pins": [
+     2
+    ],
+    "html": "<div class=\"xm-s-cat\"><p class=\"xm-hd xm-hd-h1\">Checkout</p><ol class=\"xm-co-steps\">{{pin:2}}<li class=\"xm-on\">1 · Delivery</li><li>2 · Payment</li><li>3 · Review and pay</li></ol></div>"
+   },
+   {
+    "id": "plp",
+    "type": "plp",
+    "pins": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "html": "<div class=\"xm-plp\">\n<p class=\"xm-co-demo\">Demo checkout: it doesn't submit orders or collect payment details. The fields show sample values.</p>\n<div class=\"xm-co-form xm-lm-form\">{{pin:3}}\n<label>Email <input data-autocomplete=\"email\" disabled=\"\" readonly=\"\" tabindex=\"-1\" type=\"email\" value=\"ana@example.com\"/></label>\n<label>Postcode <input data-autocomplete=\"postal-code\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"28010\"/></label>\n<label>Street and number <input aria-describedby=\"xm-co-err-street\" aria-invalid=\"true\" data-autocomplete=\"address-line1\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"Calle Ejemplo\"/></label>\n<p class=\"xm-co-err\" id=\"xm-co-err-street\">Please enter a house number so the courier can find you.</p>\n<fieldset class=\"xm-co-ship\">{{pin:4}}<legend>Delivery</legend><label><input checked=\"\" disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Standard · Tue 15 Dec · €3.90</label><label><input disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Express · Mon 14 Dec · €6.90</label><p class=\"xm-s-meta\">Free standard delivery on orders over €60.</p></fieldset>\n<p class=\"xm-co-guest\">{{pin:5}}Checking out as a guest · <span class=\"xm-a\">Log in</span> (optional)</p>\n<fieldset class=\"xm-co-ship\"><legend>Payment (next step)</legend><p class=\"xm-s-meta\">Card (Visa, Mastercard, Amex), PayPal, Apple Pay, Google Pay or Bizum. Payments are processed securely by our payment provider; we never see your full card number.</p></fieldset>\n<p class=\"xm-s-meta\">Need help? Live chat or +34 900 000 000 (fictional), Mon–Fri 9:00–18:00 CET.</p>\n</div>\n<div class=\"xm-co-sum xm-lm-aside\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Order summary</p><div class=\"xm-co-item\"><img alt=\"Fellside Hoodie, navy\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><span>Fellside Hoodie · Navy · M<br/><b>€59.00</b></span></div>\n<p>Subtotal <b>€59.00</b></p><p>Delivery <b id=\"xm-co-del\">€3.90</b></p><p>VAT (21%, included) <b id=\"xm-co-vat\">€10.92</b></p><p class=\"xm-co-tot\">Total <b id=\"xm-co-tot\">€62.90</b></p>\n<p class=\"xm-co-ret\">{{pin:7}}Free 60-day returns · <span class=\"xm-a\">Terms</span> · <span class=\"xm-a\">Privacy</span></p>\n{{pin:8}}<span class=\"xm-s-add xm-btn-like\" id=\"xm-co-pay\" type=\"button\">Pay €62.90</span>\n<p class=\"xm-s-meta\">{{pin:9}}You won't be charged twice if you refresh. We'll email your order number right away.</p></div>\n</div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "ecommerce-checkout-01",
+   "number": 1,
+   "element": "Checkout kept out of the index, but reachable",
+   "short": "Checkout not indexed, but reachable",
+   "anchor": "page-wide",
+   "why": "Checkout pages have no search value, but agents still need to reach and use them.",
+   "how": "Use noindex on cart and checkout pages (and keep them crawlable so the rule is seen), never block them in a way that breaks the flow, and keep them fast on mobile.",
+   "helps": [
+    "SEO",
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "SEO and AI agents",
+    "text": "Checkout pages should stay out of search indexes (SEO), but agents must still be able to reach and use them. They aren't sources for AI answers.",
+    "sources": [
+     {
+      "title": "Google: Common crawlers and Google-Extended",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+     },
+     {
+      "title": "OpenAI: Agentic Commerce Protocol",
+      "url": "https://developers.openai.com/commerce/guides/key-concepts"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A02",
+     "url": "https://checklists.seofomo.co/agentic/#A02"
+    },
+    {
+     "title": "Agentic check B05",
+     "url": "https://checklists.seofomo.co/agentic/#B05"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Block indexing with noindex",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+    },
+    {
+     "title": "Google: Mobile-first indexing",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-02",
+   "number": 2,
+   "element": "Clear steps and progress",
+   "short": "Clear steps and progress",
+   "anchor": "s-cat",
+   "why": "People and agents need to know where they are and what is left.",
+   "how": "Show the steps and the current one in text, and keep the layout stable between steps.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B03",
+     "url": "https://checklists.seofomo.co/agentic/#B03"
+    },
+    {
+     "title": "Agentic check B05",
+     "url": "https://checklists.seofomo.co/agentic/#B05"
+    }
+   ],
+   "badge": "web-standard",
+   "legal": false,
+   "sources": [
+    {
+     "title": "W3C: WCAG 2.2",
+     "url": "https://www.w3.org/TR/WCAG22/"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-03",
+   "number": 3,
+   "element": "Labeled fields and recoverable errors",
+   "short": "Labeled fields with clear errors",
+   "anchor": "plp",
+   "why": "Unlabeled fields and vague errors are where agents and assistive technology fail.",
+   "how": "Use visible labels, autocomplete attributes (such as autocomplete=\"email\"), and specific error messages linked to their field with aria-describedby and announced when they appear.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B01",
+     "url": "https://checklists.seofomo.co/agentic/#B01"
+    },
+    {
+     "title": "Agentic check B02",
+     "url": "https://checklists.seofomo.co/agentic/#B02"
+    }
+   ],
+   "badge": "web-standard",
+   "legal": false,
+   "sources": [
+    {
+     "title": "W3C: WCAG 2.2",
+     "url": "https://www.w3.org/TR/WCAG22/"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-04",
+   "number": 4,
+   "element": "Delivery options with dates and prices",
+   "short": "Delivery options with dates and prices",
+   "anchor": "plp",
+   "why": "Delivery cost and date decide many purchases; agents must compare them before buying.",
+   "how": "List each option with delivery date and price before payment.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B07",
+     "url": "https://checklists.seofomo.co/agentic/#B07"
+    },
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "EU: Consumer Rights Directive",
+     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+    },
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-05",
+   "number": 5,
+   "element": "Guest checkout",
+   "short": "Guest checkout",
+   "anchor": "plp",
+   "why": "Forced account creation blocks agents and loses customers.",
+   "how": "Allow guest checkout; make login optional.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B04",
+     "url": "https://checklists.seofomo.co/agentic/#B04"
+    },
+    {
+     "title": "Agentic check T01",
+     "url": "https://checklists.seofomo.co/agentic/#T01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google Merchant Center: Universal Commerce Protocol checkout",
+     "url": "https://support.google.com/merchants/answer/16837055"
+    },
+    {
+     "title": "OpenAI: Agentic Commerce Protocol",
+     "url": "https://developers.openai.com/commerce/guides/key-concepts"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-06",
+   "number": 6,
+   "element": "A summary with the final total",
+   "short": "Order summary with the final total",
+   "anchor": "plp",
+   "why": "EU consumer law requires the total price, including taxes and delivery, to be shown before the order is placed.",
+   "how": "Show items, variant, delivery, taxes and the final total; recheck price and stock before payment.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "EU: show the total price, including taxes and delivery, before the order is placed.",
+     "sources": [
+      {
+       "title": "EU: Consumer Rights Directive",
+       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+     ]
+    },
+    {
+     "badge": "practice",
+     "text": "Rechecking price and stock just before payment avoids surprises for people and agents.",
+     "sources": []
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B07",
+     "url": "https://checklists.seofomo.co/agentic/#B07"
+    },
+    {
+     "title": "Agentic check T03",
+     "url": "https://checklists.seofomo.co/agentic/#T03"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "EU: Consumer Rights Directive",
+     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-07",
+   "number": 7,
+   "element": "Returns and terms before paying",
+   "short": "Returns and terms before paying",
+   "anchor": "plp",
+   "why": "Required information that people and agents check before committing.",
+   "how": "Summarize returns and link terms and privacy next to the pay button.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "EU: give the main terms, including returns and withdrawal, before the order.",
+     "sources": [
+      {
+       "title": "EU: Consumer Rights Directive",
+       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+     ]
+    },
+    {
+     "badge": "google-guidance",
+     "text": "Use the same return policy in Merchant Center and markup.",
+     "sources": [
+      {
+       "title": "Google: Merchant return policy structured data",
+       "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+      }
+     ]
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    },
+    {
+     "title": "Agentic check B07",
+     "url": "https://checklists.seofomo.co/agentic/#B07"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "EU: Consumer Rights Directive",
+     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+    },
+    {
+     "title": "Google: Merchant return policy structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-08",
+   "number": 8,
+   "element": "One clear final action that states the amount",
+   "short": "One clear final action",
+   "anchor": "plp",
+   "why": "An unambiguous final button reduces mistakes and makes approval explicit. In the EU, the order button must make clear that it means an obligation to pay.",
+   "how": "Use a single button that states the action and amount (\"Pay €62.90\"), and update it with the total when the delivery method changes; keep preparing and approving separate.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "EU: the order button must make clear that it means an obligation to pay.",
+     "sources": [
+      {
+       "title": "EU: Consumer Rights Directive",
+       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+     ]
+    },
+    {
+     "badge": "web-standard",
+     "text": "A single, clearly labeled button is easier to use with assistive technology.",
+     "sources": [
+      {
+       "title": "W3C: WCAG 2.2",
+       "url": "https://www.w3.org/TR/WCAG22/"
+      }
+     ]
+    },
+    {
+     "badge": "practice",
+     "text": "Stating the amount on the button reduces mistakes.",
+     "sources": []
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check T01",
+     "url": "https://checklists.seofomo.co/agentic/#T01"
+    },
+    {
+     "title": "Agentic check B04",
+     "url": "https://checklists.seofomo.co/agentic/#B04"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "EU: Consumer Rights Directive",
+     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+    },
+    {
+     "title": "W3C: WCAG 2.2",
+     "url": "https://www.w3.org/TR/WCAG22/"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-09",
+   "number": 9,
+   "element": "No double charges and a clear confirmation",
+   "short": "Safe retries and confirmation",
+   "anchor": "plp",
+   "why": "Agents and people retry when connections drop. Duplicate orders are costly.",
+   "how": "Make sure a repeated payment request can't charge twice, show the order number and send a confirmation; support changes and cancellation.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check T04",
+     "url": "https://checklists.seofomo.co/agentic/#T04"
+    },
+    {
+     "title": "Agentic check T05",
+     "url": "https://checklists.seofomo.co/agentic/#T05"
+    },
+    {
+     "title": "Agentic check T06",
+     "url": "https://checklists.seofomo.co/agentic/#T06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "OpenAI: Agentic Commerce Protocol",
+     "url": "https://developers.openai.com/commerce/guides/key-concepts"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-checkout-10",
+   "number": 10,
+   "element": "Ready for agentic checkout programs",
+   "short": "Ready for agentic checkout protocols",
+   "anchor": "page-wide",
+   "why": "Google and OpenAI now offer checkout inside AI answers through open protocols, where you stay the seller of record.",
+   "how": "Evaluate Google's Universal Commerce Protocol and OpenAI's Agentic Commerce Protocol; both rely on accurate product feeds and a reliable checkout connection.",
+   "helps": [
+    "AI search",
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI search and AI agents",
+    "text": "Agentic checkout lets people buy inside AI answers (Google AI Mode and Gemini through the Universal Commerce Protocol, ChatGPT through the Agentic Commerce Protocol). It doesn't affect classic rankings.",
+    "sources": [
+     {
+      "title": "Google Merchant Center: Universal Commerce Protocol checkout",
+      "url": "https://support.google.com/merchants/answer/16837055"
+     },
+     {
+      "title": "OpenAI: Agentic Commerce Protocol",
+      "url": "https://developers.openai.com/commerce/guides/key-concepts"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check I03",
+     "url": "https://checklists.seofomo.co/agentic/#I03"
+    },
+    {
+     "title": "Agentic check I02",
+     "url": "https://checklists.seofomo.co/agentic/#I02"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google Merchant Center: Universal Commerce Protocol checkout",
+     "url": "https://support.google.com/merchants/answer/16837055"
+    },
+    {
+     "title": "OpenAI: Agentic Commerce Protocol",
+     "url": "https://developers.openai.com/commerce/guides/key-concepts"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

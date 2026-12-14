@@ -1,0 +1,550 @@
+{
+ "key": "ecommerce-guide",
+ "sector": "ecommerce",
+ "slug": "buying-guide",
+ "order": 6,
+ "page_type": "guide",
+ "title": "Buying guide",
+ "summary": "A buying guide that helps people choose and links informational and commercial pages.",
+ "label_count": 11,
+ "source": {
+  "url": "https://examples.seofomo.co/ecommerce/buying-guide/",
+  "title": "Ecommerce Buying Guide Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "A buying guide that helps people choose and links informational and commercial pages. An annotated ecommerce buying guide with 11 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Calder & Fell",
+  "domain": "calderandfell.example",
+  "what": "an online shop selling the Fellside Hoodie"
+ },
+ "mock": {
+  "url": "https://calderandfell.example/guides/how-to-choose-a-hoodie/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [],
+    "html": "",
+    "url": "https://calderandfell.example/guides/how-to-choose-a-hoodie/"
+   },
+   {
+    "id": "s-promo",
+    "type": "s-promo",
+    "pins": [],
+    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+   },
+   {
+    "id": "s-head",
+    "type": "s-head",
+    "pins": [],
+    "html": "<div class=\"xm-s-head xm-lm-header\"><a class=\"xm-s-logo\" href=\"{{go:ecommerce-home}}\"><span><b>Calder</b> &amp; Fell</span></a>\n<div class=\"xm-s-nav xm-lm-nav\"><a href=\"{{go:ecommerce-category}}\">Hoodies</a><span class=\"xm-a\">Sweatshirts</span><span class=\"xm-a\">T-shirts</span><span class=\"xm-a\">Accessories</span><span class=\"xm-a\">Stickers</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Guides</span></div>\n<div class=\"xm-s-tools\"><span class=\"xm-s-search\">Search the store</span><span>Account</span><span>Cart (0)</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     1,
+     11
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-crumb",
+    "type": "s-crumb",
+    "pins": [],
+    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:ecommerce-home}}\">Home</a> › <span class=\"xm-a\">Guides</span> › <span>How to choose a hoodie</span></div>"
+   },
+   {
+    "id": "p-art",
+    "type": "p-art",
+    "pins": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "html": "<div class=\"xm-p-art xm-lm-article\">\n<p class=\"xm-p-kick\">Buying guide</p>\n<p class=\"xm-hd xm-hd-h1\">{{pin:2}}How to choose a hoodie that lasts</p>\n<p class=\"xm-p-dek\">Fabric weight, fibre, knit and construction decide how warm a hoodie is and how long it looks new. Here's how to read the label and the product page before you buy.</p>\n{{pin:3}}<div class=\"xm-p-by\"><div><b><span class=\"xm-a\">Lucía Martín</span></b>, head of product and garment technologist · 15 years developing knitwear<br/><span>Published 4 Feb 2026 · Updated 2 Dec 2026 (new wash test results) · 7 min read</span></div></div>\n<p class=\"xm-p-disc\">{{pin:4}}We sell hoodies, including our own Fellside range. This guide also explains when another type or brand is the better choice.</p>\n<div class=\"xm-p-key\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">The short answer</p><ul><li>Pick 330–400 gsm for warmth, under 280 gsm for layering.</li><li>Look for long-staple or organic cotton and a tight knit.</li><li>Choose embroidery over prints if you want the logo to last.</li><li>Check the shoulder width and body length in the size table, not just the size letter.</li></ul></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:6}}1. Decide how warm it needs to be</p><p>Fabric weight, shown as grams per square metre (gsm), is the best single guide to warmth. Most fashion hoodies are 280 to 320 gsm; heavyweight hoodies are 350 gsm and up. A brushed inside (fleece-back) traps more air and feels warmer than a loopback (French terry) inside of the same weight, which breathes better.</p>\n<ul><li><b>Under 280 gsm:</b> layering, mild weather, warm offices.</li><li><b>280 to 340 gsm:</b> all-year wear.</li><li><b>350 gsm and up:</b> outerwear on cool days, structured shape.</li></ul>\n<p class=\"xm-hd xm-hd-h2\">2. Choose the fibre</p><p>100% cotton is soft and breathes well, but can shrink if tumble-dried. Long-staple cotton (and most organic cotton we use) has longer fibres that pill less. Cotton/polyester blends shrink less and dry faster, but pill sooner, because polyester fibres don't break off. If you tumble-dry everything, a blend may suit you better.</p>\n<p class=\"xm-hd xm-hd-h2\">3. Check the knit and construction</p><p>Hold the fabric up to the light: the less you see through, the denser the knit and the longer it will keep its shape. Then look at the details that wear out first:</p>\n<ul><li><b>Cuffs and hem:</b> rib with a little elastane recovers its shape.</li><li><b>Seams:</b> double-stitched or flatlock seams at the shoulders and sides.</li><li><b>Hood:</b> a double-layer hood keeps its shape; single-layer hoods flop.</li><li><b>Drawcords:</b> flat cotton cords with stitched or metal-free tips don't fray or chip.</li><li><b>Logo:</b> embroidery outlasts screen prints.</li></ul>\n<p class=\"xm-hd xm-hd-h2\">4. Check the fit</p><p>Relaxed fits layer better; slim fits look sharper but leave less room for a layer underneath. The size letter isn't enough: measure a hoodie you like across the chest and from the shoulder to the hem, and compare it with the size table on the product page. Allow 2 to 3 cm for shrinkage if it's 100% cotton and you'll tumble-dry it.</p>\n<p class=\"xm-hd xm-hd-h2\">{{pin:7}}Which hoodie for which use?</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Use</th><th>Fabric weight</th><th>Example</th></tr></thead><tbody><tr><td>Everyday warmth</td><td>380 gsm</td><td><a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></td></tr><tr><td>Layering</td><td>240 gsm</td><td><span class=\"xm-a\">Fellside Lightweight Crew</span></td></tr><tr><td>Easy on and off</td><td>380 gsm, zip</td><td><span class=\"xm-a\">Fellside Zip Hoodie</span></td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">5. Look for proof, not claims</p><p>\"Premium\" and \"heavyweight\" mean little on their own. Look for the actual gsm, fibre content, where it's made, certificates you can open (such as GOTS for organic cotton) and wash-test results or reviews that mention how it looks after months of wear.</p>\n<figure class=\"xm-p-fig\">{{pin:8}}<img alt=\"Close-up of brushed organic cotton fleece\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><figcaption>Brushed fleece inside a 380 gsm hoodie, photographed in our studio.</figcaption></figure>\n<p class=\"xm-hd xm-hd-h2\">When a Fellside hoodie isn't the right choice</p><p>If you want a slim, athletic fit, a hoodie for running, or something under €30, our range won't suit you. A technical fleece or a cotton/polyester blend from a sports brand is a better fit for those needs.</p>\n<p class=\"xm-hd xm-hd-h2\">How to make it last</p><p>Wash at 30°C inside out, skip fabric softener and air-dry flat. In our wash test, that roughly doubled the number of washes before pilling. <span class=\"xm-a\">Full care guide</span></p>\n<div class=\"xm-s-rel\">{{pin:9}}<b>Shop by need:</b> <span class=\"xm-a\">Heavyweight hoodies</span> · <a href=\"{{go:ecommerce-facet}}\">Organic cotton hoodies</a> · <span class=\"xm-a\">Zip hoodies</span></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:10}}Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Does a more expensive hoodie last longer?</p><p class=\"xm-a\">Usually, but fabric weight, fibre and construction matter more than price.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">What does gsm mean?</p><p class=\"xm-a\">Grams per square metre: the weight of the fabric. Higher numbers mean thicker, warmer fabric.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Should I size up?</p><p class=\"xm-a\">Only if you want an oversized fit or plan to tumble-dry 100% cotton. Otherwise use the size table.</p></div>\n</div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"#xm-f\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "ecommerce-guide-01",
+   "number": 1,
+   "element": "An evergreen guide URL",
+   "short": "Evergreen guide URL",
+   "anchor": "page-wide",
+   "why": "Guides earn links and citations over years if the URL stays the same.",
+   "how": "Use /guides/how-to-choose-a-hoodie/ and update it in place.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: URL structure best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-02",
+   "number": 2,
+   "element": "A title that matches the question",
+   "short": "Title that matches the question",
+   "anchor": "p-art",
+   "why": "Buying guides answer pre-purchase questions people ask search and AI platforms.",
+   "how": "Use the question people ask as the title and H1.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "AI Search Optimization step 6",
+     "url": "https://checklists.seofomo.co/ai-search/#step-6"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-03",
+   "number": 3,
+   "element": "An author with expertise, and dates",
+   "short": "Author with expertise and dates",
+   "anchor": "p-art",
+   "why": "Shows who is behind the advice and that it's current.",
+   "how": "Name an author with relevant experience, link their profile and show the updated date.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    },
+    {
+     "title": "Agentic check C04",
+     "url": "https://checklists.seofomo.co/agentic/#C04"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+     "title": "Google: Byline dates",
+     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-04",
+   "number": 4,
+   "element": "Honest about selling these products",
+   "short": "Honest that you sell these",
+   "anchor": "p-art",
+   "why": "Readers trust guides that admit the commercial interest and point elsewhere when better.",
+   "how": "Say you sell the products and when another option is better.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check G02",
+     "url": "https://checklists.seofomo.co/agentic/#G02"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-05",
+   "number": 5,
+   "element": "The short answer first",
+   "short": "Short answer first",
+   "anchor": "p-art",
+   "why": "A self-contained summary is what AI answers can quote and busy readers want.",
+   "how": "Start with 3 to 5 specific takeaways that make sense on their own.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Optimizing for generative AI features",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-06",
+   "number": 6,
+   "element": "Decision steps people can follow",
+   "short": "Decision steps people can follow",
+   "anchor": "p-art",
+   "why": "Steps structure the decision and match \"how do I choose\" prompts.",
+   "how": "Use H2 steps that each answer one decision.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    },
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-07",
+   "number": 7,
+   "element": "A comparison table by use case",
+   "short": "Comparison table by use",
+   "anchor": "p-art",
+   "why": "Maps needs to products; easy to pick up and reuse.",
+   "how": "Use an HTML table linking each recommendation to its product page.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S01",
+     "url": "https://checklists.seofomo.co/agentic/#S01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-08",
+   "number": 8,
+   "element": "Original photos and tests",
+   "short": "Original photos and tests",
+   "anchor": "p-art",
+   "why": "First-hand evidence separates your guide from generic ones.",
+   "how": "Use your own photos and test results with descriptive alt text.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Images can rank in Google Images and appear in search results.",
+    "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
+    "sources": [
+     {
+      "title": "Google: Image SEO",
+      "url": "https://developers.google.com/search/docs/appearance/google-images"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    },
+    {
+     "title": "Agentic check C06",
+     "url": "https://checklists.seofomo.co/agentic/#C06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Image SEO",
+     "url": "https://developers.google.com/search/docs/appearance/google-images"
+    },
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-09",
+   "number": 9,
+   "element": "Links to categories and products",
+   "short": "Links to categories and products",
+   "anchor": "p-art",
+   "why": "Connects informational and commercial pages in both directions.",
+   "how": "Link relevant categories and products, and link back to the guide from them.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    },
+    {
+     "title": "Google: Ecommerce site navigation",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-10",
+   "number": 10,
+   "element": "Guide FAQs",
+   "short": "Guide FAQs",
+   "anchor": "p-art",
+   "why": "Covers follow-ups. FAQ rich results are limited to government and health sites, so the value is the content itself.",
+   "how": "Answer real follow-up questions in visible HTML; FAQPage markup is optional.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Changes to HowTo and FAQ rich results (2023)",
+     "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
+    },
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-guide-11",
+   "number": 11,
+   "element": "Article structured data with author and dates",
+   "short": "Article markup with author and dates",
+   "anchor": "page-wide",
+   "why": "Helps search engines understand author and dates.",
+   "how": "Use Article with headline, author (with url), datePublished, dateModified and image, matching the page.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "SEO, and Google's AI features",
+    "text": "This markup makes pages eligible for Google or Bing search features such as rich results, site names, byline dates or breadcrumbs. It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that it extracts and indexes structured data as entities that AI Overviews and AI Mode draw on. Other AI platforms don't document using it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C05",
+     "url": "https://checklists.seofomo.co/agentic/#C05"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Article structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
+    },
+    {
+     "title": "Google: Byline dates",
+     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

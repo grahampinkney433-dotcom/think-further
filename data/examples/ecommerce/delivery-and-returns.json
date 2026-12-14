@@ -1,0 +1,535 @@
+{
+ "key": "ecommerce-returns",
+ "sector": "ecommerce",
+ "slug": "delivery-and-returns",
+ "order": 7,
+ "page_type": "returns",
+ "title": "Delivery and returns",
+ "summary": "Delivery and returns policies that shoppers, Google and AI agents can read.",
+ "label_count": 9,
+ "source": {
+  "url": "https://examples.seofomo.co/ecommerce/delivery-and-returns/",
+  "title": "Ecommerce Delivery and Returns Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "Delivery and returns policies that shoppers, Google and AI agents can read. An annotated ecommerce delivery and returns with 9 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Calder & Fell",
+  "domain": "calderandfell.example",
+  "what": "an online shop selling the Fellside Hoodie"
+ },
+ "mock": {
+  "url": "https://calderandfell.example/help/delivery-and-returns/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [],
+    "html": "",
+    "url": "https://calderandfell.example/help/delivery-and-returns/"
+   },
+   {
+    "id": "s-promo",
+    "type": "s-promo",
+    "pins": [],
+    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+   },
+   {
+    "id": "s-head",
+    "type": "s-head",
+    "pins": [],
+    "html": "<div class=\"xm-s-head xm-lm-header\"><a class=\"xm-s-logo\" href=\"{{go:ecommerce-home}}\"><span><b>Calder</b> &amp; Fell</span></a>\n<div class=\"xm-s-nav xm-lm-nav\"><a href=\"{{go:ecommerce-category}}\">Hoodies</a><span class=\"xm-a\">Sweatshirts</span><span class=\"xm-a\">T-shirts</span><span class=\"xm-a\">Accessories</span><span class=\"xm-a\">Stickers</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Guides</span></div>\n<div class=\"xm-s-tools\"><span class=\"xm-s-search\">Search the store</span><span>Account</span><span>Cart (0)</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     1,
+     9
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-crumb",
+    "type": "s-crumb",
+    "pins": [],
+    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:ecommerce-home}}\">Home</a> › <span class=\"xm-a\">Help</span> › <span>Delivery and returns</span></div>"
+   },
+   {
+    "id": "s-cat",
+    "type": "s-cat",
+    "pins": [
+     2
+    ],
+    "html": "<div class=\"xm-s-cat\"><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Delivery and returns</p><p class=\"xm-s-meta\">Last updated 1 Dec 2026 · Applies to orders from calderandfell.example</p><p class=\"xm-z-chips\"><span class=\"xm-a\">Returns</span><span class=\"xm-a\">Delivery costs and times</span><span class=\"xm-a\">Your legal rights</span><span class=\"xm-a\">Faulty items</span><span class=\"xm-a\">Questions</span></p></div>"
+   },
+   {
+    "id": "s-sec",
+    "type": "s-sec",
+    "pins": [
+     3
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<p class=\"xm-hd xm-hd-h2\">Returns at a glance</p><ul><li><b>60 days</b> from delivery to return any unworn item with tags (our own returns policy, on top of your legal rights).</li><li><b>Free returns</b> by post or at a pickup point in Spain, Portugal, France and Germany.</li><li>Refund to your original payment method within <b>5 working days</b> of receiving the item.</li><li>Personalised items can't be returned unless faulty.</li></ul></div>"
+   },
+   {
+    "id": "s-sec-2",
+    "type": "s-sec",
+    "pins": [
+     4
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">How to return</p><ol class=\"xm-z-steps\"><li><b>Start a return</b>From your account or with your order number, no login needed.</li><li><b>Print or show the QR</b>At a pickup point or post office.</li><li><b>Get your refund</b>We email you at each step.</li></ol><p>Returning from outside Spain, Portugal, France or Germany? Send it to the address in your returns email; we refund standard return postage up to €10 on presentation of a receipt.</p></div>"
+   },
+   {
+    "id": "s-sec-3",
+    "type": "s-sec",
+    "pins": [
+     5
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Delivery costs and times</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Country</th><th>Standard</th><th>Express</th><th>Free over</th></tr></thead><tbody><tr><td>Spain</td><td>1–3 days · €3.90</td><td>Next day · €6.90</td><td>€60</td></tr><tr><td>Portugal, France</td><td>2–4 days · €4.90</td><td>1–2 days · €9.90</td><td>€80</td></tr><tr><td>Germany</td><td>3–5 days · €5.90</td><td>2 days · €11.90</td><td>€80</td></tr><tr><td>Rest of the EU</td><td>4–7 days · €7.90</td><td>Not available</td><td>€100</td></tr></tbody></table></div><p class=\"xm-s-meta\">Working days, for orders placed before 14:00 CET Monday to Friday. Orders after 14:00 or at weekends ship the next working day. You'll get a tracking link by email when your order ships.</p></div>"
+   },
+   {
+    "id": "s-sec-4",
+    "type": "s-sec",
+    "pins": [
+     6
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Your legal rights</p><ul><li><b>14-day right of withdrawal:</b> you can cancel an online purchase within 14 days of delivery without giving a reason. The \"unworn with tags\" condition applies only to our 60-day policy; under the 14-day right you only answer for any loss in value from handling the item more than needed to check it.</li><li><b>Faulty or not as described:</b> the law gives you rights for 3 years from delivery. See below.</li></ul><p class=\"xm-s-meta\">Our 60-day policy adds to these rights and doesn't replace them.</p></div>"
+   },
+   {
+    "id": "s-sec-5",
+    "type": "s-sec",
+    "pins": [
+     7
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Faulty item or wrong size?</p><p><b>Faulty or not as described:</b> tell us within 3 years of delivery. You can ask for a free repair or replacement; if that isn't possible or doesn't fix the problem, you can ask for a price reduction or a refund.</p><p><b>Wrong size:</b> return it under our 60-day policy and place a new order, or ask us to reserve your size.</p><p><b>Damaged in transit:</b> send us a photo within 7 days and we'll replace it at no cost; you don't need to return the damaged item.</p></div>"
+   },
+   {
+    "id": "s-sec-6",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Delivery and returns questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Can I change my delivery address after ordering?</p><p class=\"xm-a\">Yes, until the order ships. Reply to your order email or use live chat.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">My parcel hasn't arrived. What should I do?</p><p class=\"xm-a\">Check the tracking link first. If it hasn't moved for 3 working days, contact us and we'll trace it or send a replacement.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Can I return a gift?</p><p class=\"xm-a\">Yes, with the order number or gift receipt. The refund goes to the buyer, or you can choose store credit.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Do you ship outside the EU?</p><p class=\"xm-a\">To the UK, Switzerland and Norway, with customs fees paid by us at checkout. Delivery takes 4 to 8 working days.</p></div></div>"
+   },
+   {
+    "id": "s-sec-7",
+    "type": "s-sec",
+    "pins": [
+     8
+    ],
+    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:8}}<p>Questions? hello@calderandfell.example · Live chat Mon–Fri 9:00–18:00 CET · Calder & Fell S.L. (fictional), C/ Example 1, 28010 Madrid</p></div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"#xm-f\">Delivery</a><a href=\"#xm-f\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "ecommerce-returns-01",
+   "number": 1,
+   "element": "Policy pages crawlable as text",
+   "short": "Policy pages crawlable as text",
+   "anchor": "page-wide",
+   "why": "Shopping results and AI agents check delivery and return terms; PDFs or pop-ups are easy to miss.",
+   "how": "Publish policies as normal HTML pages, linked from the footer and product pages.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    },
+    {
+     "title": "Agentic check A05",
+     "url": "https://checklists.seofomo.co/agentic/#A05"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    {
+     "title": "Google: Merchant return policy structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-02",
+   "number": 2,
+   "element": "A clear title and last updated date",
+   "short": "Clear title and last updated date",
+   "anchor": "s-cat",
+   "why": "Policies change; a date helps people and systems know which terms apply.",
+   "how": "Use a plain title and show the last updated date.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C04",
+     "url": "https://checklists.seofomo.co/agentic/#C04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-03",
+   "number": 3,
+   "element": "A returns summary with its conditions",
+   "short": "Returns summary with conditions",
+   "anchor": "s-sec",
+   "why": "Return window, cost and exceptions are key decision facts, often misquoted.",
+   "how": "Summarize window, cost, method, refund timing and exceptions in bullets.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    },
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Merchant return policy structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-04",
+   "number": 4,
+   "element": "How to return, step by step",
+   "short": "How to return, step by step",
+   "anchor": "s-sec-2",
+   "why": "Clear steps reduce support contacts and let agents help customers.",
+   "how": "List the steps, including whether login is required.",
+   "helps": [
+    "SEO",
+    "AI search",
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check T06",
+     "url": "https://checklists.seofomo.co/agentic/#T06"
+    },
+    {
+     "title": "Agentic check B01",
+     "url": "https://checklists.seofomo.co/agentic/#B01"
+    }
+   ],
+   "badge": "web-standard",
+   "legal": false,
+   "sources": [
+    {
+     "title": "W3C: WCAG 2.2",
+     "url": "https://www.w3.org/TR/WCAG22/"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-05",
+   "number": 5,
+   "element": "Shipping costs and times by country",
+   "short": "Shipping costs and times by country",
+   "anchor": "s-sec-3",
+   "why": "Delivery cost and time vary by market and are among the first things compared.",
+   "how": "Use a table by country with times, prices and free-shipping thresholds.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S03",
+     "url": "https://checklists.seofomo.co/agentic/#S03"
+    },
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    {
+     "title": "Google: Organization structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/organization"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-06",
+   "number": 6,
+   "element": "Legal rights stated alongside your policy",
+   "short": "Legal rights stated",
+   "anchor": "s-sec-4",
+   "why": "Consumer law sets minimum rights, and your policy must not suggest less. Keep voluntary returns separate from legal rights so people, Google and AI agents don't mix up the conditions.",
+   "how": "Show the 14-day right of withdrawal and the rights for faulty goods separately from your voluntary policy, and say which conditions (like \"unworn with tags\") apply only to your own policy. This example uses Spanish law; check the rules for each market you sell in.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "Spain: 14-day right of withdrawal for online purchases (articles 102 to 108). Your voluntary policy can add to it, not reduce it.",
+     "sources": [
+      {
+       "title": "Spain: Consumer law (Real Decreto Legislativo 1/2007), articles 102 to 108 and 114 to 127",
+       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"
+      },
+      {
+       "title": "EU: Consumer Rights Directive",
+       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+     ]
+    },
+    {
+     "badge": "practice",
+     "text": "Showing legal rights and your own policy separately avoids mixing up their conditions.",
+     "sources": []
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "EU: Consumer Rights Directive",
+     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+    },
+    {
+     "title": "Spain: Consumer law (Real Decreto Legislativo 1/2007), articles 102 to 108 and 114 to 127",
+     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"
+    },
+    {
+     "title": "Spain: Legal guarantees explained (administracion.gob.es)",
+     "url": "https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/garantias.html"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-07",
+   "number": 7,
+   "element": "Faulty items and exchanges",
+   "short": "Faulty items and exchanges",
+   "anchor": "s-sec-5",
+   "why": "Answers common post-purchase questions, and in Spain the seller is liable for faults that show up within 3 years of delivery of new goods.",
+   "how": "Explain the legal remedies for faulty goods (repair or replacement first, then a price reduction or refund) separately from exchanges under your own policy. Don't promise an automatic refund for every fault, and don't state a shorter period than the law.",
+   "helps": [
+    "SEO",
+    "AI search",
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "Spain: the seller is liable for faults in new goods that show up within 3 years of delivery; remedies are repair or replacement, then a price reduction or refund.",
+     "sources": [
+      {
+       "title": "Spain: Consumer law (Real Decreto Legislativo 1/2007), articles 102 to 108 and 114 to 127",
+       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"
+      },
+      {
+       "title": "Spain: Legal guarantees explained (administracion.gob.es)",
+       "url": "https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/garantias.html"
+      }
+     ]
+    },
+    {
+     "badge": "practice",
+     "text": "Exchanges for a different size are your own policy, so describe them separately.",
+     "sources": []
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check T06",
+     "url": "https://checklists.seofomo.co/agentic/#T06"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "Spain: Consumer law (Real Decreto Legislativo 1/2007), articles 102 to 108 and 114 to 127",
+     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"
+    },
+    {
+     "title": "Spain: Legal guarantees explained (administracion.gob.es)",
+     "url": "https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/garantias.html"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-08",
+   "number": 8,
+   "element": "A contact route",
+   "short": "Contact for help",
+   "anchor": "s-sec-7",
+   "why": "Shows there are people behind the store.",
+   "how": "Give an email and support hours in text.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check E01",
+     "url": "https://checklists.seofomo.co/agentic/#E01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-returns-09",
+   "number": 9,
+   "element": "The same policy in markup and Merchant Center",
+   "short": "Same policy in markup and Merchant Center",
+   "anchor": "page-wide",
+   "why": "Google recommends an organization-level return and shipping policy; mismatches confuse shoppers.",
+   "how": "Add MerchantReturnPolicy and shipping service at Organization level (with offer overrides only where needed) and set the same in Merchant Center.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "Google Search, shopping and AI Mode",
+    "text": "Return and shipping policy markup and Merchant Center settings feed Google's shopping results and merchant listings, and Google showed in December 2026 that return policies in Organization markup also reach AI Mode. The visible policy text is what other AI platforms can read.",
+    "sources": [
+     {
+      "title": "Google: Merchant return policy structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+     },
+     {
+      "title": "Google: Organization structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/organization"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C05",
+     "url": "https://checklists.seofomo.co/agentic/#C05"
+    },
+    {
+     "title": "Agentic check S05",
+     "url": "https://checklists.seofomo.co/agentic/#S05"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Merchant return policy structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/return-policy"
+    },
+    {
+     "title": "Google: Organization structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/organization"
+    },
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

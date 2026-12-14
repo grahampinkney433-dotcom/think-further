@@ -1,0 +1,226 @@
+{
+ "sectors": [
+  {
+   "id": "ecommerce",
+   "name": "Ecommerce",
+   "brand": "Calder & Fell",
+   "domain": "calderandfell.example",
+   "what": "an online shop selling the Fellside Hoodie",
+   "source_brand": "SEOFOMO Store",
+   "pages": [
+    {
+     "key": "ecommerce-home",
+     "slug": "home-page",
+     "page_type": "home",
+     "title": "Home page",
+     "summary": "Who you are, what you sell and why to trust you, with crawlable paths into the range.",
+     "labels": 14
+    },
+    {
+     "key": "ecommerce-category",
+     "slug": "category-page",
+     "page_type": "category",
+     "title": "Category page",
+     "summary": "A listing page that ranks for range searches, with filters, pagination and a review summary.",
+     "labels": 14
+    },
+    {
+     "key": "ecommerce-facet",
+     "slug": "facet-page",
+     "page_type": "facet",
+     "title": "Facet page",
+     "summary": "When a filter combination deserves its own indexable page, and when it doesn't.",
+     "labels": 11
+    },
+    {
+     "key": "ecommerce-brand",
+     "slug": "brand-page",
+     "page_type": "brand",
+     "title": "Brand page",
+     "summary": "Brand pages with original copy, verifiable facts and consistent brand data.",
+     "labels": 9
+    },
+    {
+     "key": "ecommerce-product",
+     "slug": "product-page",
+     "page_type": "product",
+     "title": "Product page",
+     "summary": "Explore 29 annotated product-page elements, from variant URLs and stock information to reviews, delivery and returns, with sources and checks for your own PDP.",
+     "labels": 29
+    },
+    {
+     "key": "ecommerce-guide",
+     "slug": "buying-guide",
+     "page_type": "guide",
+     "title": "Buying guide",
+     "summary": "A buying guide that helps people choose and links informational and commercial pages.",
+     "labels": 11
+    },
+    {
+     "key": "ecommerce-returns",
+     "slug": "delivery-and-returns",
+     "page_type": "returns",
+     "title": "Delivery and returns",
+     "summary": "Delivery and returns policies that shoppers, Google and AI agents can read.",
+     "labels": 9
+    },
+    {
+     "key": "ecommerce-checkout",
+     "slug": "checkout-page",
+     "page_type": "checkout",
+     "title": "Checkout page",
+     "summary": "A checkout that people and AI agents can complete safely.",
+     "labels": 10
+    }
+   ]
+  },
+  {
+   "id": "saas",
+   "name": "SaaS",
+   "brand": "Cairnlight",
+   "domain": "cairnlight.example",
+   "what": "a software tool that tracks AI search visibility",
+   "source_brand": "RankyRadar",
+   "pages": [
+    {
+     "key": "saas-home",
+     "slug": "home-page",
+     "page_type": "home",
+     "title": "Home page",
+     "summary": "Say what the product does, for whom and at what price, with proof.",
+     "labels": 13
+    },
+    {
+     "key": "saas-feature",
+     "slug": "feature-page",
+     "page_type": "feature",
+     "title": "Feature page",
+     "summary": "Explain one capability with an answer-first summary, specs and limits.",
+     "labels": 12
+    },
+    {
+     "key": "saas-solution",
+     "slug": "solution-page",
+     "page_type": "solution",
+     "title": "Solution page",
+     "summary": "A problem-led page with a method that helps even without the product.",
+     "labels": 11
+    },
+    {
+     "key": "saas-audience",
+     "slug": "audience-page",
+     "page_type": "audience",
+     "title": "Audience page",
+     "summary": "A page for one segment, in their words, with their pricing and proof.",
+     "labels": 11
+    },
+    {
+     "key": "saas-integration",
+     "slug": "integration-page",
+     "page_type": "integration",
+     "title": "Integration page",
+     "summary": "What an integration does, how to set it up and what data it touches.",
+     "labels": 9
+    },
+    {
+     "key": "saas-pricing",
+     "slug": "pricing-page",
+     "page_type": "pricing",
+     "title": "Pricing page",
+     "summary": "Public prices, terms and limits that AI answers can quote correctly.",
+     "labels": 12
+    },
+    {
+     "key": "saas-comparison",
+     "slug": "comparison-page",
+     "page_type": "comparison",
+     "title": "Comparison page",
+     "summary": "A fair, sourced and lawful \"X vs Y\" page.",
+     "labels": 12
+    },
+    {
+     "key": "saas-case",
+     "slug": "case-study",
+     "page_type": "case",
+     "title": "Case study",
+     "summary": "A customer story with measurable results and how they were measured.",
+     "labels": 9
+    },
+    {
+     "key": "saas-docs",
+     "slug": "help-article",
+     "page_type": "docs",
+     "title": "Help article",
+     "summary": "Public, task-based help articles that answer \"how do I…?\"",
+     "labels": 9
+    }
+   ]
+  },
+  {
+   "id": "publisher",
+   "name": "Publisher",
+   "brand": "The Ashdown Review",
+   "domain": "ashdownreview.example",
+   "what": "a magazine with tested, expert advice",
+   "source_brand": "The Ranky Review",
+   "pages": [
+    {
+     "key": "publisher-home",
+     "slug": "home-page",
+     "page_type": "home",
+     "title": "Home page",
+     "summary": "Identity, sections, editorial standards and fresh stories with bylines.",
+     "labels": 9
+    },
+    {
+     "key": "publisher-hub",
+     "slug": "topic-hub-page",
+     "page_type": "hub",
+     "title": "Topic hub page",
+     "summary": "A topic hub that organizes depth and shows the experts behind it.",
+     "labels": 10
+    },
+    {
+     "key": "publisher-article",
+     "slug": "article-page",
+     "page_type": "article",
+     "title": "Article page",
+     "summary": "An in-depth article with original testing, dates, sources and author.",
+     "labels": 15
+    },
+    {
+     "key": "publisher-news",
+     "slug": "news-article",
+     "page_type": "news",
+     "title": "News article",
+     "summary": "A news story with timestamps, attribution, updates and corrections.",
+     "labels": 10
+    },
+    {
+     "key": "publisher-howto",
+     "slug": "how-to-guide",
+     "page_type": "howto",
+     "title": "How-to guide",
+     "summary": "Step-by-step instructions with a quick answer, photos and warnings.",
+     "labels": 10
+    },
+    {
+     "key": "publisher-roundup",
+     "slug": "review-roundup",
+     "page_type": "roundup",
+     "title": "Review roundup",
+     "summary": "A \"best of\" review that follows Google's guidance for reviews.",
+     "labels": 12
+    },
+    {
+     "key": "publisher-author",
+     "slug": "author-page",
+     "page_type": "author",
+     "title": "Author page",
+     "summary": "An author page that shows real expertise and accountability.",
+     "labels": 10
+    }
+   ]
+  }
+ ]
+}

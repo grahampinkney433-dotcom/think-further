@@ -1,0 +1,738 @@
+{
+ "key": "publisher-article",
+ "sector": "publisher",
+ "slug": "article-page",
+ "order": 20,
+ "page_type": "article",
+ "title": "Article page",
+ "summary": "An in-depth article with original testing, dates, sources and author.",
+ "label_count": 15,
+ "source": {
+  "url": "https://examples.seofomo.co/publisher/article-page/",
+  "title": "Publisher Article Page Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "An in-depth article with original testing, dates, sources and author. An annotated publisher article page with 15 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "The Ashdown Review",
+  "domain": "ashdownreview.example",
+  "what": "a magazine with tested, expert advice"
+ },
+ "mock": {
+  "url": "https://ashdownreview.example/clothing-care/how-long-do-hoodies-last/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [
+     1
+    ],
+    "html": "",
+    "url": "https://ashdownreview.example/clothing-care/how-long-do-hoodies-last/"
+   },
+   {
+    "id": "p-head",
+    "type": "p-head",
+    "pins": [],
+    "html": "<div class=\"xm-p-head xm-lm-header\"><a class=\"xm-p-logo\" href=\"{{go:publisher-home}}\">The <b>Ashdown</b> Review</a><div class=\"xm-p-nav xm-lm-nav\"><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span><a href=\"{{go:publisher-home}}\">Home</a><span class=\"xm-a\">Tech</span><span class=\"xm-a\">About us</span></div><span class=\"xm-z-btn xm-sm xm-a\">Newsletter</span></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     2,
+     15
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-crumb",
+    "type": "s-crumb",
+    "pins": [
+     3
+    ],
+    "html": "<div class=\"xm-s-crumb xm-lm-nav\">{{pin:3}}<a href=\"{{go:publisher-home}}\">Home</a> › <a href=\"{{go:publisher-hub}}\">Clothing care</a> › <span>Hoodies</span></div>"
+   },
+   {
+    "id": "p-art",
+    "type": "p-art",
+    "pins": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "html": "<div class=\"xm-p-art xm-lm-article\">\n<p class=\"xm-p-kick\">Tested · Clothing care</p>\n<p class=\"xm-hd xm-hd-h1\">{{pin:4}}How long do hoodies last? We washed 12 of them 40 times</p>\n<p class=\"xm-p-dek\">Heavyweight organic cotton outlasted cheaper blends by a wide margin, but only when washed cold and air-dried. Here's what eight weeks of wash testing showed, and what it means for the hoodie in your wardrobe.</p>\n{{pin:5}}<div class=\"xm-p-by\"><div><b><a href=\"{{go:publisher-author}}\">Ana López</a></b>, textile engineer and senior editor · Reviewed by <span class=\"xm-a\">Dr. Paul Kim</span>, materials scientist<br/><span>{{pin:6}}Published 3 Nov 2026 · Updated 2 Dec 2026 (added two hoodies and the 40°C results) · 9 min read</span></div></div>\n<p class=\"xm-p-disc\">{{pin:7}}We bought every hoodie ourselves at full price and no brand saw this article before publication. We may earn a commission from links marked \"paid link\"; it never affects results. <span class=\"xm-a\">How we make money</span></p>\n<div class=\"xm-p-key\">{{pin:8}}<p class=\"xm-hd xm-hd-h2\">Key findings</p><span class=\"xm-sim\">Illustrative · simulated data</span><ul><li>380 gsm organic cotton hoodies kept 94% of their weight after 40 washes at 30°C; cotton/polyester blends kept 81%.</li><li>Washing at 30°C and air-drying roughly doubled the number of washes before visible pilling, compared with 40°C and tumble-drying.</li><li>Blends shrank less (2.2%) but pilled sooner; heavy cotton shrank most in the first five washes, then stabilised.</li><li>Embroidered logos survived all 40 washes on every hoodie; 4 of 6 screen prints cracked by wash 30.</li><li>Price wasn't a reliable guide: a €45 hoodie beat two hoodies costing over €90.</li></ul></div>\n<div class=\"xm-p-toc xm-lm-nav\">{{pin:9}}<b>In this article</b><span class=\"xm-a\">How we tested</span><span class=\"xm-a\">Results</span><span class=\"xm-a\">So, how long does a hoodie last?</span><span class=\"xm-a\">What makes a hoodie last</span><span class=\"xm-a\">Care tips</span><span class=\"xm-a\">What we didn't test</span><span class=\"xm-a\">FAQs</span><span class=\"xm-a\">Sources</span></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:10}}How we tested</p>\n<p>We bought 12 hoodies from 9 brands, priced from €25 to €110, in size M. We grouped them by fabric: four in heavyweight (360 to 400 gsm) organic cotton, four in mid-weight (280 to 320 gsm) cotton, and four in cotton/polyester blends (50/50 or 60/40).</p>\n<p>Each hoodie was washed 40 times between 6 October and 28 November 2026 in the same front-loading machine, with the same dose of non-bio detergent and a 2 kg ballast load. We split every model into two copies: one washed at 30°C and air-dried flat, one washed at 40°C and tumble-dried on medium. That's 24 garments and 960 wash cycles in total.</p>\n<p>Every 10 washes we measured:</p>\n<ul><li><b>Weight</b> on a lab scale (±0.1 g), after 24 hours of conditioning at 20°C and 65% humidity.</li><li><b>Shrinkage</b> in length and chest width against marks we stitched before the first wash.</li><li><b>Pilling</b> on the 1 to 5 scale of ISO 12945-2, rated by two editors who didn't know which hoodie was which.</li><li><b>Prints and embroidery</b> for cracking, fading and loose threads, photographed under the same light.</li></ul>\n<figure class=\"xm-p-fig\">{{pin:11}}<img alt=\"Embroidered chest logo after 40 washes, with no fading or loose threads\" height=\"600\" loading=\"lazy\" src=\"{{ph}}\" width=\"600\"/><figcaption>The embroidered logo on hoodie #4 after 40 washes at 30°C. Photo: Ana López for The Ashdown Review.</figcaption></figure>\n<p class=\"xm-hd xm-hd-h2\">Results</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><caption>Results after 40 washes at 30°C, air-dried (12 hoodies, 3 fabric groups) · <span class=\"xm-sim\">Illustrative · simulated data</span></caption><thead><tr><th>Fabric</th><th>Weight kept</th><th>Shrinkage</th><th>Pilling (1–5)</th><th>Washes before first pilling</th></tr></thead><tbody><tr><td>380 gsm organic cotton</td><td>94%</td><td>1.8%</td><td>4.5</td><td>32</td></tr><tr><td>300 gsm cotton</td><td>89%</td><td>3.1%</td><td>3.5</td><td>21</td></tr><tr><td>Cotton/polyester 50/50</td><td>81%</td><td>2.2%</td><td>2.5</td><td>12</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h3\">Washing hot and tumble-drying cut their life in half</p>\n<p>The 40°C, tumble-dried copies started pilling after 15 washes on average, against 30 for the copies washed at 30°C and air-dried. The dryer did most of the damage: lint filters collected up to 4 g of fibre per hoodie over the test, fibre that would otherwise have stayed in the fabric.</p>\n<p class=\"xm-hd xm-hd-h3\">Blends resist shrinking, cotton resists pilling</p>\n<p>Polyester fibres hold their shape, so the blends shrank least. But polyester is also stronger than cotton, so the small balls of fibre that form on the surface don't break off; they stay and build up. Heavy cotton shrank by up to 3% in the first five washes and barely changed after that.</p>\n<p class=\"xm-hd xm-hd-h3\">Embroidery outlasted prints</p>\n<p>All six embroidered logos were intact after 40 washes. Four of the six screen prints showed cracks by wash 30, and the two that didn't had been washed inside out every time.</p>\n<p class=\"xm-hd xm-hd-h2\">{{pin:12}}So, how long does a hoodie last?</p>\n<p>We tested 40 washes, so that's what we can answer for: after 40 washes at 30°C with air-drying, the 380 gsm organic cotton hoodies kept 94% of their weight and scored 4.5 out of 5 for pilling. Washing at 40°C and tumble-drying roughly halved the number of washes before pilling started. Blends resisted shrinking but pilled sooner. We didn't test beyond 40 washes, so we can't say how many years a hoodie will last.</p>\n<p>If you wash a hoodie every five or six wears, as we recommend, 40 washes covers a lot of wearing. How long that is in practice depends on how often you wear it.</p>\n<blockquote class=\"xm-z-quote\">\"Fabric weight matters less than fibre length and how tightly it's knitted. A dense knit of long-staple cotton is what keeps a hoodie looking new.\" <cite>Dr. Paul Kim, materials scientist, who reviewed this article</cite></blockquote>\n<p class=\"xm-hd xm-hd-h2\">What makes a hoodie last</p>\n<ul><li><b>Fibre length.</b> Long-staple cotton has fewer loose fibre ends to work their way out and pill.</li><li><b>Knit density.</b> A tight knit holds fibres in place. Hold the fabric up to the light: the less you see through it, the better.</li><li><b>Weight.</b> Heavier fabric has more fibre to lose before it looks worn, but weight alone didn't predict our results.</li><li><b>Construction.</b> Flatlock or double-stitched seams and ribbed cuffs with elastane kept their shape best.</li><li><b>Decoration.</b> Embroidery lasts longer than prints; if you buy printed, wash it inside out.</li></ul>\n<p class=\"xm-hd xm-hd-h2\">Care tips that made the biggest difference</p>\n<div class=\"xm-p-box\"><b>Based on our results</b><ol><li>Wash at 30°C, inside out, on a gentle cycle.</li><li>Air-dry flat instead of tumble-drying.</li><li>Wash every 5 to 6 wears unless it's visibly dirty.</li><li>Skip fabric softener: it coats fibres and made two hoodies pill sooner.</li><li>Remove pills with a fabric shaver, not by pulling them.</li></ol><p>Full instructions: <a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a>.</p></div>\n<p class=\"xm-hd xm-hd-h2\">What we didn't test</p>\n<p>We tested one size from each brand in one machine with one detergent, and we didn't test wear such as rubbing against a backpack, which also causes pilling. Results for other sizes, machines and detergents may differ. We'll add results from wear testing in a future update.</p>\n<p class=\"xm-hd xm-hd-h2\">FAQs</p>\n<div class=\"xm-qa\"><p class=\"xm-q\">Is a more expensive hoodie worth it?</p><p class=\"xm-a\">Not always. In our test fabric and construction mattered more than price: a €45 hoodie beat two that cost over €90.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">Does organic cotton last longer than regular cotton?</p><p class=\"xm-a\">Organic doesn't change durability by itself; fibre length and knit density do. Our best organic hoodies also used long-staple fibre and a dense knit.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">Can you fix pilling?</p><p class=\"xm-a\">A fabric shaver removes pills safely. It won't stop new ones forming, but washing cold and air-drying slows them down.</p></div>\n<div class=\"xm-p-src\">{{pin:13}}<p class=\"xm-hd xm-hd-h2\">Sources</p><ol><li>ISO 12945-2:2020, Textiles: determination of fabric propensity to surface pilling, fuzzing or matting, Part 2: modified Martindale method.</li><li>ISO 6330:2021, Textiles: domestic washing and drying procedures for textile testing.</li><li>Our raw test data (CSV, 24 garments × 4 measurements × 5 checkpoints).</li><li>Interview with Dr. Paul Kim, 18 November 2026.</li></ol><p class=\"xm-s-meta\">Spotted an error? <span class=\"xm-a\">Tell the editors</span> · <span class=\"xm-a\">Corrections policy</span> · <span class=\"xm-a\">How we test clothing</span></p></div>\n<div class=\"xm-s-rel\">{{pin:14}}<b>Read next:</b> <a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a> · <a href=\"{{go:publisher-roundup}}\">Best organic cotton hoodies, tested</a> · <span class=\"xm-a\">How to stop pilling</span></div>\n</div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media S.L. (fictional)</b><span>C/ Example 2, 08000 Barcelona</span><span>editors@ashdownreview.example</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "publisher-article-01",
+   "number": 1,
+   "element": "A static, descriptive URL",
+   "short": "Static, descriptive URL",
+   "anchor": "url-bar",
+   "why": "A readable URL that never changes keeps links and citations working for years.",
+   "how": "Use /clothing-care/how-long-do-hoodies-last/ without dates in the path, so you can update the article in place.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: URL structure best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-02",
+   "number": 2,
+   "element": "Indexable, fast article HTML",
+   "short": "Indexable, fast article HTML",
+   "anchor": "page-wide",
+   "why": "Paywalls, consent walls and heavy ad scripts often hide article text from crawlers and AI tools that fetch pages.",
+   "how": "Serve the full text in the initial HTML, keep ads from shifting the layout, and use paywall markup if content is gated.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot renders JavaScript (usually with a delay before the rendered version is processed).",
+    "ai": "Many AI assistants read only the initial HTML. In a June 2026 test of the live \"read this URL\" path, ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML and didn't run the JavaScript, while DeepSeek, ERNIE, Qwen, Kimi and Mistral did. Content or links that appear only after scripts run can be invisible to the most-used assistants.",
+    "sources": [
+     {
+      "title": "Google: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+     },
+     {
+      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test, June 2026)",
+      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A05",
+     "url": "https://checklists.seofomo.co/agentic/#A05"
+    },
+    {
+     "title": "Agentic check A07",
+     "url": "https://checklists.seofomo.co/agentic/#A07"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: JavaScript SEO basics",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    },
+    {
+     "title": "Google: Paywalled content markup",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/paywalled-content"
+    },
+    {
+     "title": "Google: Interstitials and dialogs",
+     "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-03",
+   "number": 3,
+   "element": "Breadcrumbs to the topic hub",
+   "short": "Breadcrumbs to the topic hub",
+   "anchor": "s-crumb",
+   "why": "Connect the article to its topic hub, which builds topical depth.",
+   "how": "Plain links per level and BreadcrumbList markup.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Breadcrumb structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-04",
+   "number": 4,
+   "element": "A specific headline that matches the content",
+   "short": "Specific headline and title",
+   "anchor": "p-art",
+   "why": "The headline is what search results and AI source links show. Clickbait that the article doesn't deliver erodes trust.",
+   "how": "Say what the article answers and what makes it original (\"we washed 12 of them\"); match the title tag closely.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "AI Search Optimization step 4",
+     "url": "https://checklists.seofomo.co/ai-search/#step-4"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-05",
+   "number": 5,
+   "element": "A byline linked to an author page, with expertise",
+   "short": "Byline with author page and expertise",
+   "anchor": "p-art",
+   "why": "Showing who wrote and reviewed it, and why they're qualified, is a key trust signal for people and Google.",
+   "how": "Link the author's name to an author page, add their relevant expertise and any expert reviewer.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-06",
+   "number": 6,
+   "element": "Published and updated dates",
+   "short": "Published and updated dates",
+   "anchor": "p-art",
+   "why": "People and AI systems prefer current information, and need to know what changed.",
+   "how": "Show both dates, say what changed, and only update the date for meaningful changes. Match the dates in your markup.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C04",
+     "url": "https://checklists.seofomo.co/agentic/#C04"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Byline dates",
+     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-07",
+   "number": 7,
+   "element": "A clear affiliate and funding disclosure",
+   "short": "Disclosure of affiliate links",
+   "anchor": "p-art",
+   "why": "Readers have a right to know about commercial relationships; in many countries it's a legal requirement.",
+   "how": "Disclose clearly and close to the links (the FTC says \"affiliate link\" alone isn't enough), link the full policy, and mark paid links with rel=\"sponsored\".",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "US: disclose affiliate relationships clearly and close to the links; \"affiliate link\" alone isn't enough.",
+     "sources": [
+      {
+       "title": "FTC: Endorsement Guides",
+       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+      }
+     ]
+    },
+    {
+     "badge": "google-guidance",
+     "text": "Google: mark paid links, including affiliate links you're paid for, with rel=\"sponsored\".",
+     "sources": [
+      {
+       "title": "Google: Qualify outbound links (rel=sponsored)",
+       "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      }
+     ]
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check G02",
+     "url": "https://checklists.seofomo.co/agentic/#G02"
+    },
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "FTC: Endorsement Guides",
+     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    },
+    {
+     "title": "Google: Qualify outbound links (rel=sponsored)",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-08",
+   "number": 8,
+   "element": "Key findings up front",
+   "short": "Key takeaways up front",
+   "anchor": "p-art",
+   "why": "Self-contained findings with numbers are what AI answers quote and what busy readers want.",
+   "how": "Put 3 to 5 specific findings at the top; each should make sense on its own, with its conditions.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    },
+    {
+     "title": "AI Search Optimization step 4",
+     "url": "https://checklists.seofomo.co/ai-search/#step-4"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Optimizing for generative AI features",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-09",
+   "number": 9,
+   "element": "A table of contents with jump links",
+   "short": "Table of contents",
+   "anchor": "p-art",
+   "why": "Jump links help readers move around a long article and give each section its own linkable address.",
+   "how": "Use anchor links to H2s with descriptive headings.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-10",
+   "number": 10,
+   "element": "An original, explained methodology",
+   "short": "Original methodology",
+   "anchor": "p-art",
+   "why": "Original testing is information no one else has, which is what earns links and citations.",
+   "how": "Describe what you did, with how many items, how and when, so others can check it.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": "Can a reader trace each headline figure to a table, see the sample and how it was measured, and tell what the test showed and what it didn't?",
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    },
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+     "title": "Google: How to write high-quality reviews",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-11",
+   "number": 11,
+   "element": "Original photos and data",
+   "short": "Original photos and data",
+   "anchor": "p-art",
+   "why": "Your own photos and data prove first-hand experience and are hard to copy.",
+   "how": "Use your own images with descriptive alt text and captions, and present results in an HTML table.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Images can rank in Google Images and appear in search results.",
+    "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
+    "sources": [
+     {
+      "title": "Google: Image SEO",
+      "url": "https://developers.google.com/search/docs/appearance/google-images"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C06",
+     "url": "https://checklists.seofomo.co/agentic/#C06"
+    },
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Image SEO",
+     "url": "https://developers.google.com/search/docs/appearance/google-images"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-12",
+   "number": 12,
+   "element": "A clear answer, with its conditions",
+   "short": "Clear answers with conditions",
+   "anchor": "p-art",
+   "why": "The direct answer is what gets quoted; the conditions keep it accurate when quoted.",
+   "how": "Answer the headline question in the first sentences of the section, stick to what you actually tested (here: 40 washes, not years of wear) and include the \"it depends on\" factors.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    },
+    {
+     "title": "Agentic check M04",
+     "url": "https://checklists.seofomo.co/agentic/#M04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-13",
+   "number": 13,
+   "element": "Sources, raw data and corrections",
+   "short": "Sources and citations",
+   "anchor": "p-art",
+   "why": "Citing sources and offering corrections signals accuracy and makes the article a reliable source.",
+   "how": "List sources, share raw data where possible, and link a corrections policy and contact.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    },
+    {
+     "title": "Agentic check C04",
+     "url": "https://checklists.seofomo.co/agentic/#C04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-14",
+   "number": 14,
+   "element": "Related articles",
+   "short": "Related articles",
+   "anchor": "p-art",
+   "why": "Internal links keep readers and crawlers moving through the topic.",
+   "how": "Link 2 to 4 closely related articles with descriptive anchors.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "publisher-article-15",
+   "number": 15,
+   "element": "Article structured data with author",
+   "short": "Article markup with author",
+   "anchor": "page-wide",
+   "why": "Helps search engines understand headline, dates, images and author.",
+   "how": "Use Article (or NewsArticle) with headline, image, datePublished, dateModified and author with url; match the visible page.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "SEO, and Google's AI features",
+    "text": "This markup makes pages eligible for Google or Bing search features such as rich results, site names, byline dates or breadcrumbs. It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that it extracts and indexes structured data as entities that AI Overviews and AI Mode draw on. Other AI platforms don't document using it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C05",
+     "url": "https://checklists.seofomo.co/agentic/#C05"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Article structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
+    },
+    {
+     "title": "Google: Byline dates",
+     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

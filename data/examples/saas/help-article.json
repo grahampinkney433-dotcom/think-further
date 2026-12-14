@@ -1,0 +1,474 @@
+{
+ "key": "saas-docs",
+ "sector": "saas",
+ "slug": "help-article",
+ "order": 17,
+ "page_type": "docs",
+ "title": "Help article",
+ "summary": "Public, task-based help articles that answer \"how do I…?\"",
+ "label_count": 9,
+ "source": {
+  "url": "https://examples.seofomo.co/saas/help-article/",
+  "title": "SaaS Help Article Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "Public, task-based help articles that answer &quot;how do I…?&quot; An annotated saas help article with 9 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Cairnlight",
+  "domain": "cairnlight.example",
+  "what": "a software tool that tracks AI search visibility"
+ },
+ "mock": {
+  "url": "https://cairnlight.example/docs/prompts/track-by-country/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [],
+    "html": "",
+    "url": "https://cairnlight.example/docs/prompts/track-by-country/"
+   },
+   {
+    "id": "z-promo",
+    "type": "z-promo",
+    "pins": [],
+    "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
+   },
+   {
+    "id": "z-head",
+    "type": "z-head",
+    "pins": [],
+    "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><span class=\"xm-a\">Docs</span><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     1,
+     9
+    ],
+    "html": ""
+   },
+   {
+    "id": "p-art",
+    "type": "p-art",
+    "pins": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "html": "<div class=\"xm-p-art xm-lm-article\"><div class=\"xm-s-crumb xm-lm-nav\">{{pin:2}}<span class=\"xm-a\">Docs</span> › <span class=\"xm-a\">Prompts</span> › <span>Track prompts by country</span></div>\n<p class=\"xm-hd xm-hd-h1\">{{pin:3}}How to track prompts by country and language</p>\n<p class=\"xm-s-meta\">{{pin:4}}Applies to Pro and Enterprise · Updated 28 Nov 2026 for the new markets menu</p>\n<p class=\"xm-p-dek\">{{pin:5}}Open a prompt group, choose <b>Markets</b>, pick countries and languages, and save. New results appear after the next run.</p>\n<div class=\"xm-p-box xm-info\"><b>Before you start</b><ul><li>You need the Admin or Editor role.</li><li>Each market counts as a separate prompt toward your plan limit: 50 prompts in 3 markets use 150.</li><li>Available markets: 14 countries and 9 languages. <span class=\"xm-a\">See the full list</span>.</li></ul></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:6}}Steps</p><ol><li>Go to <b>Prompts › Groups</b> and open a group.</li><li>Select <b>Markets</b> and add countries and languages.</li><li>Choose whether to <b>translate prompts</b> automatically or enter your own wording for each language.</li><li>Click <b>Save</b>. Results appear after the next scheduled run.</li></ol>\n<p class=\"xm-hd xm-hd-h2\">How markets work</p><p>For each market, we run the prompt as a signed-out user in that country, with the interface set to the chosen language. Results are reported per market, so you can compare, for example, Spain and Mexico in Spanish. Changing the markets of a group doesn't delete past results.</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Setting</th><th>Options</th><th>Default</th></tr></thead><tbody><tr><td>Country</td><td>14 countries</td><td>Your workspace country</td></tr><tr><td>Language</td><td>9 languages</td><td>The country's main language</td></tr><tr><td>Prompt wording</td><td>Translated or custom</td><td>Translated</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:7}}Using the API</p><pre class=\"xm-z-code\">POST /v1/prompt-groups/{id}/markets\n{\"markets\": [{\"country\": \"MX\", \"language\": \"es\"}]}</pre><p>The response lists the markets now active for the group. See the <span class=\"xm-a\">prompt groups API reference</span>.</p>\n<p class=\"xm-hd xm-hd-h2\">{{pin:8}}Troubleshooting</p><div class=\"xm-qa\"><p class=\"xm-q\">I don't see the Markets option</p><p class=\"xm-a\">Markets are available on Pro and above. Check your plan in Settings › Billing.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">I get a \"prompt limit reached\" error</p><p class=\"xm-a\">Adding markets multiplies prompts. Remove a market, archive unused prompts, or upgrade.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Results for a new market are empty</p><p class=\"xm-a\">New markets run at the next scheduled time, up to 24 hours later on daily plans.</p></div>\n<p class=\"xm-s-meta\">Was this page helpful? <span class=\"xm-a\">Yes</span> · <span class=\"xm-a\">No</span> · <span class=\"xm-a\">Contact support</span></p>\n<div class=\"xm-s-rel\"><b>Related:</b> <span class=\"xm-a\">Create a prompt group</span> · <span class=\"xm-a\">Plan limits</span> · <a href=\"{{go:saas-comparison}}\">Compare markets in reports</a></div>\n</div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><span class=\"xm-a\">Docs and API</span><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "saas-docs-01",
+   "number": 1,
+   "element": "Public, indexable documentation",
+   "short": "Public, indexable docs",
+   "anchor": "page-wide",
+   "why": "Docs answer \"how do I…\" and \"can it…\" questions; behind a login they can't be found or cited.",
+   "how": "Keep docs public, server-rendered and in the sitemap; only gate truly private material.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot renders JavaScript (usually with a delay before the rendered version is processed).",
+    "ai": "Many AI assistants read only the initial HTML. In a June 2026 test of the live \"read this URL\" path, ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML and didn't run the JavaScript, while DeepSeek, ERNIE, Qwen, Kimi and Mistral did. Content or links that appear only after scripts run can be invisible to the most-used assistants.",
+    "sources": [
+     {
+      "title": "Google: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+     },
+     {
+      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test, June 2026)",
+      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A05",
+     "url": "https://checklists.seofomo.co/agentic/#A05"
+    },
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: JavaScript SEO basics",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    },
+    {
+     "title": "Google: Sitemaps",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-02",
+   "number": 2,
+   "element": "Breadcrumbs and a clear docs structure",
+   "short": "Docs breadcrumbs and structure",
+   "anchor": "p-art",
+   "why": "Shows where an article sits and links to related tasks.",
+   "how": "Organize docs by area with breadcrumbs and BreadcrumbList markup.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Breadcrumb structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-03",
+   "number": 3,
+   "element": "A task-based title",
+   "short": "Task-based title",
+   "anchor": "p-art",
+   "why": "People search and ask for tasks (\"track prompts by country\"), not feature names.",
+   "how": "Title docs as the task, using the words customers use.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-04",
+   "number": 4,
+   "element": "Version, plan and updated date",
+   "short": "Version, plan and updated date",
+   "anchor": "p-art",
+   "why": "Outdated docs cause wrong AI answers about what a product can do.",
+   "how": "Show which plans and versions it applies to and when it changed.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C04",
+     "url": "https://checklists.seofomo.co/agentic/#C04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Byline dates",
+     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-05",
+   "number": 5,
+   "element": "A one-line answer first",
+   "short": "One-line answer first",
+   "anchor": "p-art",
+   "why": "A short answer is what AI assistants can quote directly.",
+   "how": "Summarize the task in one or two sentences before the steps.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C03",
+     "url": "https://checklists.seofomo.co/agentic/#C03"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Optimizing for generative AI features",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-06",
+   "number": 6,
+   "element": "Numbered steps (with screenshots)",
+   "short": "Numbered steps with screenshots",
+   "anchor": "p-art",
+   "why": "Ordered steps are easy to follow for people and agents.",
+   "how": "Use an ordered list; add screenshots with alt text where they help.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Images can rank in Google Images and appear in search results.",
+    "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
+    "sources": [
+     {
+      "title": "Google: Image SEO",
+      "url": "https://developers.google.com/search/docs/appearance/google-images"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    },
+    {
+     "title": "Agentic check C06",
+     "url": "https://checklists.seofomo.co/agentic/#C06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Image SEO",
+     "url": "https://developers.google.com/search/docs/appearance/google-images"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-07",
+   "number": 7,
+   "element": "Code examples as text",
+   "short": "API example as text",
+   "anchor": "p-art",
+   "why": "Code in images can't be copied, read by crawlers or used by agents.",
+   "how": "Put code in text blocks with a copy button.",
+   "helps": [
+    "SEO",
+    "AI search",
+    "AI agents"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot renders JavaScript (usually with a delay before the rendered version is processed).",
+    "ai": "Many AI assistants read only the initial HTML. In a June 2026 test of the live \"read this URL\" path, ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML and didn't run the JavaScript, while DeepSeek, ERNIE, Qwen, Kimi and Mistral did. Content or links that appear only after scripts run can be invisible to the most-used assistants.",
+    "sources": [
+     {
+      "title": "Google: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+     },
+     {
+      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test, June 2026)",
+      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A05",
+     "url": "https://checklists.seofomo.co/agentic/#A05"
+    },
+    {
+     "title": "Agentic check I01",
+     "url": "https://checklists.seofomo.co/agentic/#I01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: JavaScript SEO basics",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-08",
+   "number": 8,
+   "element": "Troubleshooting",
+   "short": "Troubleshooting",
+   "anchor": "p-art",
+   "why": "Covers the errors people hit and ask about.",
+   "how": "Answer common errors with causes and fixes.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-docs-09",
+   "number": 9,
+   "element": "The same names as the product",
+   "short": "Same names as the product UI",
+   "anchor": "page-wide",
+   "why": "If docs, UI and marketing pages use different names, answers mix them up.",
+   "how": "Use the exact menu and feature names from the product.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C07",
+     "url": "https://checklists.seofomo.co/agentic/#C07"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

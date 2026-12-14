@@ -1,0 +1,766 @@
+{
+ "key": "ecommerce-category",
+ "sector": "ecommerce",
+ "slug": "category-page",
+ "order": 2,
+ "page_type": "category",
+ "title": "Category page",
+ "summary": "A listing page that ranks for range searches, with filters, pagination and a review summary.",
+ "label_count": 14,
+ "source": {
+  "url": "https://examples.seofomo.co/ecommerce/category-page/",
+  "title": "Ecommerce Category Page Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "A listing page that ranks for range searches, with filters, pagination and a review summary. An annotated ecommerce category page with 14 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Calder & Fell",
+  "domain": "calderandfell.example",
+  "what": "an online shop selling the Fellside Hoodie"
+ },
+ "mock": {
+  "url": "https://calderandfell.example/clothing/hoodies/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [
+     1
+    ],
+    "html": "",
+    "url": "https://calderandfell.example/clothing/hoodies/"
+   },
+   {
+    "id": "s-promo",
+    "type": "s-promo",
+    "pins": [],
+    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+   },
+   {
+    "id": "s-head",
+    "type": "s-head",
+    "pins": [],
+    "html": "<div class=\"xm-s-head xm-lm-header\"><a class=\"xm-s-logo\" href=\"{{go:ecommerce-home}}\"><span><b>Calder</b> &amp; Fell</span></a>\n<div class=\"xm-s-nav xm-lm-nav\"><span class=\"xm-a\">Hoodies</span><span class=\"xm-a\">Sweatshirts</span><span class=\"xm-a\">T-shirts</span><span class=\"xm-a\">Accessories</span><span class=\"xm-a\">Stickers</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Guides</span></div>\n<div class=\"xm-s-tools\"><span class=\"xm-s-search\">Search the store</span><span>Account</span><span>Cart (0)</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     2,
+     3
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-crumb",
+    "type": "s-crumb",
+    "pins": [
+     4
+    ],
+    "html": "<div class=\"xm-s-crumb xm-lm-nav\">{{pin:4}}<a href=\"{{go:ecommerce-home}}\">Home</a> › <span class=\"xm-a\">Clothing</span> › <span aria-current=\"page\">Hoodies</span></div>"
+   },
+   {
+    "id": "s-cat",
+    "type": "s-cat",
+    "pins": [
+     5,
+     6
+    ],
+    "html": "<div class=\"xm-s-cat\">\n<p class=\"xm-hd xm-hd-h1\">Hoodies</p>\n<p class=\"xm-s-intro\">{{pin:5}}Heavyweight and lightweight hoodies in certified organic cotton, made in Portugal, with an embroidered Fellside that lasts. Not sure which one? Pick 380 gsm for everyday warmth, 240 gsm for layering, and a zip if you want it on and off easily. <a href=\"#xm-help\">Compare them below</a> or read <a href=\"{{go:ecommerce-guide}}\">how to choose a hoodie</a>.</p>\n<div class=\"xm-subcats xm-lm-nav\">{{pin:6}}<span class=\"xm-a\">Pullover hoodies (4)</span><span class=\"xm-a\">Zip hoodies (1)</span><span class=\"xm-a\">Lightweight sweatshirts (1)</span><a href=\"{{go:ecommerce-facet}}\">Organic cotton hoodies (6)</a><span class=\"xm-a\">Hoodies for teams</span></div>\n</div>"
+   },
+   {
+    "id": "plp",
+    "type": "plp",
+    "pins": [
+     7,
+     13,
+     8,
+     9
+    ],
+    "html": "<div class=\"xm-plp\">\n<div class=\"xm-facets xm-lm-aside\">{{pin:7}}{{pin:13}}\n<p class=\"xm-hd xm-hd-h2\">Filter 6 hoodies</p>\n<fieldset><legend>Type</legend><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Pullover (4)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Zip (1)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Crew neck (1)</label></fieldset>\n<fieldset><legend>Colour</legend><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Navy (2)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Sunshine Yellow (2)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Tarn Blue (2)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Grey (1)</label></fieldset>\n<fieldset><legend>Size</legend><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> S (6)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> M (6)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> L (5)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> XL (6)</label></fieldset>\n<fieldset><legend>Material <span class=\"xm-idx\">· has its own page</span></legend><label><input checked=\"\" disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> <a href=\"{{go:ecommerce-facet}}\">Organic cotton (6)</a></label></fieldset>\n<fieldset><legend>Price</legend><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> Under €50 (1)</label><label><input disabled=\"\" tabindex=\"-1\" type=\"checkbox\"/> €50–€70 (5)</label></fieldset>\n</div>\n<div>\n<div class=\"xm-toolbar\"><span>6 products · Prices include VAT</span><label>Sort by <select disabled=\"\" tabindex=\"-1\"><option>Best selling</option><option>Price: low to high</option><option>Top rated</option><option>Newest</option></select></label></div>\n<div class=\"xm-grid\"><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie in Navy\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><span class=\"xm-bdg\">Best seller</span><p class=\"xm-hd xm-hd-h3\"><a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm · Relaxed fit</p><p class=\"xm-attr\">Navy · 3 colours</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (312)</p><p class=\"xm-pr\">€59 <small>incl. VAT</small></p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Zip Hoodie in Navy\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Zip Hoodie</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm · Full zip</p><p class=\"xm-attr\">Navy · 2 colours</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (128)</p><p class=\"xm-pr\">€69 <small>incl. VAT</small></p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Lightweight Crew in Tarn Blue\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><span class=\"xm-bdg\">Lighter layer</span><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Lightweight Crew</a></p><p class=\"xm-attr\">Organic cotton · 240 gsm · Regular fit</p><p class=\"xm-attr\">Tarn Blue · 3 colours</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.5 (96)</p><p class=\"xm-pr\">€45 <small>incl. VAT</small></p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Head for the hills Hoodie in Sunshine Yellow\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><span class=\"xm-bdg\">New</span><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Head for the hills Hoodie</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm · Back print</p><p class=\"xm-attr\">Sunshine Yellow · 2 colours</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.8 (74)</p><p class=\"xm-pr\">€62 <small>incl. VAT</small></p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie, Heather Grey in Heather Grey\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><span class=\"xm-bdg\">Only 6 left</span><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Hoodie, Heather Grey</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm · Relaxed fit</p><p class=\"xm-attr\">Heather Grey</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (41)</p><p class=\"xm-pr\">€59 <small>incl. VAT</small></p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie, Off-White in Off-White\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Hoodie, Off-White</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm · Relaxed fit</p><p class=\"xm-attr\">Off-White</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.5 (38)</p><p class=\"xm-pr\">€59 <small>incl. VAT</small></p></div></div></div>\n<div>{{pin:8}}</div>\n<div class=\"xm-pages xm-lm-nav\">{{pin:9}}<span aria-current=\"page\">1</span><span class=\"xm-a\">2</span><span class=\"xm-a\">3</span><span class=\"xm-a\">Next →</span></div>\n</div>\n</div>"
+   },
+   {
+    "id": "s-sec",
+    "type": "s-sec",
+    "pins": [
+     14
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\" id=\"xm-rvcat\">{{pin:14}}<p class=\"xm-hd xm-hd-h2\">What customers say about our hoodies</p><span class=\"xm-sim\">Illustrative · simulated data</span>\n<div class=\"xm-rvtop\"><div class=\"xm-rvsum\"><p class=\"xm-big4\">4.7<small>/5</small></p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★½</span><p>670 verified reviews across 6 hoodies</p>\n<ul class=\"xm-attrs\"><li><span>Softness</span><b>4.8</b></li><li><span>Warmth</span><b>4.6</b></li><li><span>Fit</span><b>True to size</b></li><li><span>Embroidery</span><b>4.8</b></li></ul></div>\n<div class=\"xm-rvai\"><p class=\"xm-hd xm-hd-h3\">Top themes</p><p>Customers say the heavyweight hoodies are soft and warm and the embroidery lasts; some find them too warm indoors and pick the <span class=\"xm-a\">Lightweight Crew</span> instead.</p>\n<p class=\"xm-chips\"><span class=\"xm-a\">Soft inside · 212</span><span class=\"xm-a\">Embroidery lasts · 160</span><span class=\"xm-a\">Warm · 141</span><span class=\"xm-neg xm-a\">Too warm indoors · 29</span></p>\n<blockquote class=\"xm-rvq\">\"Washed weekly since September, still looks new.\" <cite>Marta G., verified buyer · <a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></cite></blockquote>\n<blockquote class=\"xm-rvq\">\"Perfect under a jacket, not too bulky.\" <cite>Sam K., verified buyer · <a href=\"#xm-p\">Fellside Lightweight Crew</a></cite></blockquote>\n<p class=\"xm-s-meta\">Summary generated with AI from 670 reviews and checked by our team · Updated 2 Dec 2026</p></div></div></div>"
+   },
+   {
+    "id": "s-sec-2",
+    "type": "s-sec",
+    "pins": [
+     10
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\" id=\"xm-help\">{{pin:10}}<p class=\"xm-hd xm-hd-h2\">Which hoodie is right for you?</p>\n<div class=\"xm-helpbox\"><div><p class=\"xm-hd xm-hd-h3\">For everyday warmth</p><p>The <a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a> (380 gsm) is warm enough on its own down to about 10°C.</p></div><div><p class=\"xm-hd xm-hd-h3\">For layering</p><p>The <a href=\"#xm-p\">Fellside Lightweight Crew</a> (240 gsm) fits under a jacket without bulk.</p></div><div><p class=\"xm-hd xm-hd-h3\">For on and off</p><p>The <a href=\"#xm-p\">Fellside Zip Hoodie</a> has a full zip and two side pockets.</p></div></div>\n<p><a href=\"{{go:ecommerce-guide}}\">Read the full guide: how to choose a hoodie that lasts →</a></p></div>"
+   },
+   {
+    "id": "s-sec-3",
+    "type": "s-sec",
+    "pins": [
+     11
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:11}}<p class=\"xm-hd xm-hd-h2\">Hoodie questions</p>\n<div class=\"xm-qa\"><p class=\"xm-q\">Do your hoodies run true to size?</p><p class=\"xm-a\">Mostly yes: 78% of reviewers say the Fellside Hoodie fits true to size. Size down for a closer fit. Each product page has a size table in cm and inches.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">How do I keep the embroidery looking new?</p><p class=\"xm-a\">Wash inside out at 30°C, skip the tumble dryer and don't iron over the embroidery.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">Can I return a hoodie that doesn't fit?</p><p class=\"xm-a\">Yes. Returns are free for 60 days, by post or at a pickup point.</p></div></div>"
+   },
+   {
+    "id": "s-sec-4",
+    "type": "s-sec",
+    "pins": [
+     12
+    ],
+    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:12}}<p class=\"xm-hd xm-hd-h2\">Related</p><p><span class=\"xm-a\">Sweatshirts</span> · <span class=\"xm-a\">T-shirts</span> · <span class=\"xm-a\">Beanies</span> · <span class=\"xm-a\">Gifts for SEOs</span> · <a href=\"#xm-g\">Hoodie care guide</a> · <a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a></p></div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "ecommerce-category-01",
+   "number": 1,
+   "element": "A static, descriptive category URL",
+   "short": "Static, descriptive URL",
+   "anchor": "url-bar",
+   "why": "A clear, stable category URL is easy to understand, link to and keep ranking over time.",
+   "how": "Use /clothing/hoodies/. Keep filters and sorting as parameters on the same page unless a combination deserves its own page (see 7).",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: URL structure best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+    },
+    {
+     "title": "Google: Ecommerce URL structure",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-02",
+   "number": 2,
+   "element": "Products and links in the raw HTML",
+   "short": "Indexable, server-rendered grid",
+   "anchor": "page-wide",
+   "why": "The product grid, names, prices and links are in the initial HTML, so crawlers and AI tools that fetch pages see the same products as people.",
+   "how": "Render the grid on the server. Product cards link with plain links to each product page. Check with View source.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot renders JavaScript (usually with a delay before the rendered version is processed).",
+    "ai": "Many AI assistants read only the initial HTML. In a June 2026 test of the live \"read this URL\" path, ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML and didn't run the JavaScript, while DeepSeek, ERNIE, Qwen, Kimi and Mistral did. Content or links that appear only after scripts run can be invisible to the most-used assistants.",
+    "sources": [
+     {
+      "title": "Google: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+     },
+     {
+      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test, June 2026)",
+      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A05",
+     "url": "https://checklists.seofomo.co/agentic/#A05"
+    },
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: JavaScript SEO basics",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    },
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-03",
+   "number": 3,
+   "element": "A descriptive title, meta description and H1",
+   "short": "Title, meta and H1",
+   "anchor": "page-wide",
+   "why": "They say exactly what the page lists, which matches how people search for a category.",
+   "how": "Title \"Hoodies: Organic Cotton Hoodies for SEOs | Calder & Fell\", H1 \"Hoodies\", and a meta description that says what's in the range.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "AI Search Optimization step 4",
+     "url": "https://checklists.seofomo.co/ai-search/#step-4"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    },
+    {
+     "title": "Google: Meta descriptions and snippets",
+     "url": "https://developers.google.com/search/docs/appearance/snippet"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-04",
+   "number": 4,
+   "element": "Breadcrumbs with crawlable links",
+   "short": "Breadcrumbs",
+   "anchor": "s-crumb",
+   "why": "They show the category's place in the store and link to its parent.",
+   "how": "Plain links for each level and matching BreadcrumbList markup.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Breadcrumb structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-05",
+   "number": 5,
+   "element": "A short intro that helps people choose",
+   "short": "Short, helpful intro",
+   "anchor": "s-cat",
+   "why": "Two or three useful sentences explain the range and how to choose, without pushing the products down the page.",
+   "how": "Say what's in the range and what to consider, and link to the buying guide. Avoid keyword-stuffed text blocks.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    },
+    {
+     "title": "AI Search Optimization step 6",
+     "url": "https://checklists.seofomo.co/ai-search/#step-6"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-06",
+   "number": 6,
+   "element": "Links to subcategories",
+   "short": "Subcategory links",
+   "anchor": "s-cat",
+   "why": "They help people narrow down quickly and give each subcategory a crawlable entry point.",
+   "how": "Use plain links with descriptive names (Pullover hoodies, Zip hoodies, Lightweight sweatshirts).",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Ecommerce site navigation",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure"
+    },
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-07",
+   "number": 7,
+   "element": "Filters that don't create crawl traps",
+   "short": "Indexable filters only where they help",
+   "anchor": "plp",
+   "why": "A few filter combinations match real searches and deserve their own page. The rest create near-duplicate pages that waste crawling.",
+   "how": "Give in-demand combinations (such as organic cotton hoodies) a static URL, unique title and intro. Keep other filters as parameters that aren't linked for crawling or are excluded from indexing, and canonicalize them to the main category.",
+   "helps": [
+    "SEO"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "Mainly SEO",
+    "text": "This controls how search engines crawl, index and consolidate URLs. AI search platforms that build on search indexes (Google AI features use Google's index) benefit only indirectly.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google: Canonical URLs",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    },
+    {
+     "title": "Agentic check B06",
+     "url": "https://checklists.seofomo.co/agentic/#B06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Crawling of faceted navigation",
+     "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+    },
+    {
+     "title": "Google: Canonical URLs",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-08",
+   "number": 8,
+   "element": "Product cards with the facts people compare",
+   "short": "Useful product cards",
+   "anchor": "plp",
+   "why": "Name, price, rating, colors, a key attribute and stock let people compare without opening every product.",
+   "how": "Show the same price and stock as the product page, with a descriptive alt text on each image.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S01",
+     "url": "https://checklists.seofomo.co/agentic/#S01"
+    },
+    {
+     "title": "Agentic check S05",
+     "url": "https://checklists.seofomo.co/agentic/#S05"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Image SEO",
+     "url": "https://developers.google.com/search/docs/appearance/google-images"
+    },
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-09",
+   "number": 9,
+   "element": "Pagination with crawlable links",
+   "short": "Crawlable pagination",
+   "anchor": "plp",
+   "why": "Products beyond the first page stay discoverable.",
+   "how": "Use numbered links to ?page=2 and so on. If you use infinite scroll or \"Load more\", back it with these paginated URLs.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Clean, crawlable URLs avoid wasting crawl budget on duplicates.",
+    "ai": "AI crawlers discover pages by following links too; clean, linked URLs help them reach and cite the right page.",
+    "sources": [
+     {
+      "title": "Google: Crawling of faceted navigation",
+      "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+     },
+     {
+      "title": "Google: Pagination and incremental loading",
+      "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Pagination and incremental loading",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-10",
+   "number": 10,
+   "element": "A \"which one is right for you\" guide",
+   "short": "Help choosing",
+   "anchor": "s-sec-2",
+   "why": "It answers the main question people have on a category page: which product fits their need.",
+   "how": "Compare the main options by use and link to each product and to the full buying guide.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    },
+    {
+     "title": "Content Prioritization",
+     "url": "https://checklists.seofomo.co/content-prioritization/"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+     "title": "Google: How to write high-quality reviews",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-11",
+   "number": 11,
+   "element": "Questions and answers for the category",
+   "short": "Category FAQs",
+   "anchor": "s-sec-3",
+   "why": "Short, specific answers to common category questions help people and match questions asked in AI search.",
+   "how": "Write answers specific to this range (sizing, care, materials) and keep them visible in the HTML.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-12",
+   "number": 12,
+   "element": "Links to related categories and guides",
+   "short": "Related categories and guides",
+   "anchor": "s-sec-4",
+   "why": "They help people continue browsing and connect the category to related content.",
+   "how": "Link related categories and guides with descriptive anchor text.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    },
+    {
+     "title": "Google: Ecommerce site navigation",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-13",
+   "number": 13,
+   "element": "Filters and empty states that work for everyone",
+   "short": "Filters agents can use",
+   "anchor": "plp",
+   "why": "People, assistive technology and AI agents need labeled filters, a visible result count and helpful \"no results\" states.",
+   "how": "Use labeled controls, show the number of results, explain empty results and suggest how to widen the search.",
+   "helps": [
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "AI agents (and people), not rankings",
+    "text": "These controls and flows aren't meant to rank or be cited. They matter when a person or an AI agent has to complete a task on the page, which is also an accessibility requirement.",
+    "sources": [
+     {
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check B06",
+     "url": "https://checklists.seofomo.co/agentic/#B06"
+    },
+    {
+     "title": "Agentic check B01",
+     "url": "https://checklists.seofomo.co/agentic/#B01"
+    }
+   ],
+   "badge": "web-standard",
+   "legal": false,
+   "sources": [
+    {
+     "title": "W3C: WCAG 2.2",
+     "url": "https://www.w3.org/TR/WCAG22/"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-category-14",
+   "number": 14,
+   "element": "A review summary for the whole range",
+   "short": "Review summary across the range",
+   "anchor": "s-sec",
+   "why": "Shoppers and AI answers ask which products in a range people like and why. A summary of themes across the products helps people choose and gives the category page unique, useful content.",
+   "how": "Summarize themes, attribute scores and a few short quotes from product reviews, link each quote to its product, and say how many reviews were used and how the summary was made. Keep review markup on product pages: Google says it must describe a specific item, not a category or list.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S06",
+     "url": "https://checklists.seofomo.co/agentic/#S06"
+    },
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Review snippet (self-serving reviews)",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+    },
+    {
+     "title": "Google: Generative AI content on your site",
+     "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+    },
+    {
+     "title": "EU: Unfair Commercial Practices Directive",
+     "url": "https://eur-lex.europa.eu/summary/EN/legissum:l32011"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

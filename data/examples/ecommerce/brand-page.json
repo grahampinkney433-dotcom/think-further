@@ -1,0 +1,510 @@
+{
+ "key": "ecommerce-brand",
+ "sector": "ecommerce",
+ "slug": "brand-page",
+ "order": 4,
+ "page_type": "brand",
+ "title": "Brand page",
+ "summary": "Brand pages with original copy, verifiable facts and consistent brand data.",
+ "label_count": 9,
+ "source": {
+  "url": "https://examples.seofomo.co/ecommerce/brand-page/",
+  "title": "Ecommerce Brand Page Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "Brand pages with original copy, verifiable facts and consistent brand data. An annotated ecommerce brand page with 9 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Calder & Fell",
+  "domain": "calderandfell.example",
+  "what": "an online shop selling the Fellside Hoodie"
+ },
+ "mock": {
+  "url": "https://calderandfell.example/brands/fellside/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [],
+    "html": "",
+    "url": "https://calderandfell.example/brands/fellside/"
+   },
+   {
+    "id": "s-promo",
+    "type": "s-promo",
+    "pins": [],
+    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+   },
+   {
+    "id": "s-head",
+    "type": "s-head",
+    "pins": [],
+    "html": "<div class=\"xm-s-head xm-lm-header\"><a class=\"xm-s-logo\" href=\"{{go:ecommerce-home}}\"><span><b>Calder</b> &amp; Fell</span></a>\n<div class=\"xm-s-nav xm-lm-nav\"><a href=\"{{go:ecommerce-category}}\">Hoodies</a><span class=\"xm-a\">Sweatshirts</span><span class=\"xm-a\">T-shirts</span><span class=\"xm-a\">Accessories</span><span class=\"xm-a\">Stickers</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Guides</span></div>\n<div class=\"xm-s-tools\"><span class=\"xm-s-search\">Search the store</span><span>Account</span><span>Cart (0)</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     1,
+     9
+    ],
+    "html": ""
+   },
+   {
+    "id": "s-crumb",
+    "type": "s-crumb",
+    "pins": [],
+    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:ecommerce-home}}\">Home</a> › <span class=\"xm-a\">Brands</span> › <span>Fellside Collection</span></div>"
+   },
+   {
+    "id": "hero-s",
+    "type": "hero-s",
+    "pins": [
+     2,
+     3
+    ],
+    "html": "<div class=\"xm-hero-s xm-lm-section\"><div><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Fellside Collection by Calder & Fell</p><p>{{pin:3}}We stock the full Fellside Collection because it's made from certified organic cotton in Portugal and holds up after 40+ washes in our tests.</p><p class=\"xm-s-meta\">9 products · Hoodies, sweatshirts and gifts</p></div><div><img alt=\"The Fellside Hoodie in yellow, navy and blue\" height=\"900\" loading=\"lazy\" src=\"{{ph}}\" width=\"1600\"/></div></div>"
+   },
+   {
+    "id": "s-sec",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">The story</p><p>The Fellside Collection started in 2023 as a hoodie for the Calder & Fell community, with Fellside the mascot embroidered on the chest. The brief was simple: something people would still wear after a year of conferences and washing machines. That meant heavyweight organic cotton, embroidery instead of prints, and a small factory in Guimarães, Portugal, that we visit twice a year.</p><p>The range now includes a zip hoodie, a lightweight crew, a kids' hoodie and a few gifts. New colours are released in small batches, and we don't discount the collection on sale days.</p></div>"
+   },
+   {
+    "id": "s-sec-2",
+    "type": "s-sec",
+    "pins": [
+     4
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">About the brand</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><tbody><tr><th>Founded</th><td>2023, Madrid</td></tr><tr><th>Made in</th><td>Portugal (Guimarães)</td></tr><tr><th>Materials</th><td>GOTS-certified organic cotton; merino blend for the beanie</td></tr><tr><th>Certifications</th><td>GOTS, OEKO-TEX Standard 100</td></tr><tr><th>Warranty</th><td>2 years on stitching and embroidery</td></tr><tr><th>Official site</th><td><span class=\"xm-a\">seofomo.co</span> · We're an authorised retailer</td></tr></tbody></table></div></div>"
+   },
+   {
+    "id": "s-sec-3",
+    "type": "s-sec",
+    "pins": [
+     5
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Shop Fellside by category</p><div class=\"xm-z-chips\"><span class=\"xm-a\">Hoodies (4)</span><span class=\"xm-a\">Sweatshirts (1)</span><span class=\"xm-a\">Kids (1)</span><span class=\"xm-a\">Beanies (1)</span><span class=\"xm-a\">Mugs (1)</span><span class=\"xm-a\">Stickers (1)</span></div></div>"
+   },
+   {
+    "id": "s-sec-4",
+    "type": "s-sec",
+    "pins": [
+     6
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Best sellers</p><div class=\"xm-grid\"><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></p><p class=\"xm-attr\">Organic cotton · 380 gsm</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (312)</p><p class=\"xm-pr\">€59</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Zip Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><span class=\"xm-a\">Fellside Zip Hoodie</span></p><p class=\"xm-attr\">Organic cotton · 380 gsm</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (128)</p><p class=\"xm-pr\">€69</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Lightweight Crew\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><span class=\"xm-a\">Fellside Lightweight Crew</span></p><p class=\"xm-attr\">Organic cotton · 240 gsm</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.5 (96)</p><p class=\"xm-pr\">€45</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Beanie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><span class=\"xm-a\">Fellside Beanie</span></p><p class=\"xm-attr\">Merino blend</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (150)</p><p class=\"xm-pr\">€22</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Mug\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><span class=\"xm-a\">Fellside Mug</span></p><p class=\"xm-attr\">Ceramic, 350 ml</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (203)</p><p class=\"xm-pr\">€16</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Sticker Pack\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><span class=\"xm-a\">Fellside Sticker Pack</span></p><p class=\"xm-attr\">8 vinyl stickers</p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.9 (410)</p><p class=\"xm-pr\">€6</p></div></div></div></div>"
+   },
+   {
+    "id": "s-sec-5",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">What customers say about Fellside</p><span class=\"xm-sim\">Illustrative · simulated data</span><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★½</span> <b>4.7</b> from 1,340 verified reviews across the collection. Most mentioned: softness (412), embroidery quality (287), fit (198). Most common complaint: sleeves run long (61).</p><p><span class=\"xm-a\">Read all Fellside reviews</span></p></div>"
+   },
+   {
+    "id": "s-sec-6",
+    "type": "s-sec",
+    "pins": [
+     7
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Sizing, care and warranty</p><p>Sizing runs true to size for 78% of reviewers; the sleeves are about 2 cm longer than average. Wash at 30°C inside out and air-dry to keep the embroidery and fleece looking new. If stitching or embroidery fails within 2 years, we repair or replace it. <span class=\"xm-a\">Fellside size guide</span> · <span class=\"xm-a\">Care guide</span> · <span class=\"xm-a\">Warranty claims</span></p></div>"
+   },
+   {
+    "id": "s-sec-7",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Fellside questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Is the Fellside Collection sold anywhere else?</p><p class=\"xm-a\">Only here and at Calder & Fell events. Listings on marketplaces aren't ours.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Will there be new colours?</p><p class=\"xm-a\">Two small batches a year, usually in spring and autumn. Sign up to our newsletter to hear first.</p></div></div>"
+   },
+   {
+    "id": "s-sec-8",
+    "type": "s-sec",
+    "pins": [
+     8
+    ],
+    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:8}}<p>Similar brands: <span class=\"xm-a\">Exampleton Basics</span> · <span class=\"xm-a\">Fjord Knit</span> · <span class=\"xm-a\">All brands</span></p></div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "ecommerce-brand-01",
+   "number": 1,
+   "element": "One page per brand",
+   "short": "One page per brand",
+   "anchor": "page-wide",
+   "why": "People search for brand + category (\"Fellside hoodies\") and ask AI where to buy a brand.",
+   "how": "Create /brands/fellside/ for each brand you sell, linked from a brands index and product pages.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: URL structure best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+    },
+    {
+     "title": "Google: Ecommerce site navigation",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-02",
+   "number": 2,
+   "element": "The brand name and what you sell from it",
+   "short": "Brand name and what you sell from it",
+   "anchor": "hero-s",
+   "why": "Makes the page match brand searches and states your range.",
+   "how": "Use the brand's official name in the title and H1, with the range you carry.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check E01",
+     "url": "https://checklists.seofomo.co/agentic/#E01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-03",
+   "number": 3,
+   "element": "Why you stock it, in your own words",
+   "short": "Why you stock it, in your words",
+   "anchor": "hero-s",
+   "why": "Copying the brand's description adds nothing; your reason and experience do.",
+   "how": "Write original copy about why you sell the brand and what you've tested.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-04",
+   "number": 4,
+   "element": "Facts about the brand",
+   "short": "Facts about the brand",
+   "anchor": "s-sec-2",
+   "why": "Origin, materials and warranty are frequent comparison questions.",
+   "how": "Show verifiable facts in a table and state whether you're an authorized retailer.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S01",
+     "url": "https://checklists.seofomo.co/agentic/#S01"
+    },
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-05",
+   "number": 5,
+   "element": "Links to the brand's categories",
+   "short": "Categories from this brand",
+   "anchor": "s-sec-3",
+   "why": "Routes people and crawlers to brand + category selections.",
+   "how": "Link brand-filtered categories with product counts.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    },
+    {
+     "title": "Google: Ecommerce site navigation",
+     "url": "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-06",
+   "number": 6,
+   "element": "Best sellers from the brand",
+   "short": "Best sellers from the brand",
+   "anchor": "s-sec-4",
+   "why": "Gives quick paths to the most relevant products.",
+   "how": "Render best sellers on the server with prices matching product pages.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot renders JavaScript (usually with a delay before the rendered version is processed).",
+    "ai": "Many AI assistants read only the initial HTML. In a June 2026 test of the live \"read this URL\" path, ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML and didn't run the JavaScript, while DeepSeek, ERNIE, Qwen, Kimi and Mistral did. Content or links that appear only after scripts run can be invisible to the most-used assistants.",
+    "sources": [
+     {
+      "title": "Google: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+     },
+     {
+      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test, June 2026)",
+      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S05",
+     "url": "https://checklists.seofomo.co/agentic/#S05"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: JavaScript SEO basics",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-07",
+   "number": 7,
+   "element": "Care, sizing and warranty information",
+   "short": "Care, sizing and warranty info",
+   "anchor": "s-sec-6",
+   "why": "Brand-specific sizing and warranty answer pre-purchase questions.",
+   "how": "Link brand size guides, care instructions and warranty process.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C02",
+     "url": "https://checklists.seofomo.co/agentic/#C02"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-08",
+   "number": 8,
+   "element": "Links to similar brands",
+   "short": "Links to similar brands",
+   "anchor": "s-sec-8",
+   "why": "Helps people compare and keeps crawl paths between brand pages.",
+   "how": "Link 2 to 4 similar brands with descriptive anchors.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "ecommerce-brand-09",
+   "number": 9,
+   "element": "The brand connected in product markup",
+   "short": "Brand connected in product markup",
+   "anchor": "page-wide",
+   "why": "The brand property in product markup and feeds connects products to the brand.",
+   "how": "Set brand on every Product/ProductGroup and in your product feed, using the same name as the brand page.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Structured data makes pages eligible for rich results (stars, prices, breadcrumbs) in Google and Bing.",
+    "ai": "It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which helps with exact facts such as prices, currencies, dates and IDs. Keep it accurate, matching the visible page and outside any section excluded from AI features. Other AI platforms don't document their use of it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C05",
+     "url": "https://checklists.seofomo.co/agentic/#C05"
+    },
+    {
+     "title": "Agentic check S05",
+     "url": "https://checklists.seofomo.co/agentic/#S05"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Merchant listing structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    {
+     "title": "Google: Product variants structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

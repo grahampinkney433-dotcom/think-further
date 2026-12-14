@@ -1,0 +1,809 @@
+{
+ "key": "saas-home",
+ "sector": "saas",
+ "slug": "home-page",
+ "order": 9,
+ "page_type": "home",
+ "title": "Home page",
+ "summary": "Say what the product does, for whom and at what price, with proof.",
+ "label_count": 13,
+ "source": {
+  "url": "https://examples.seofomo.co/saas/home-page/",
+  "title": "SaaS Home Page Example for SEO &amp; AI Search | SEOFOMO",
+  "description": "Say what the product does, for whom and at what price, with proof. An annotated saas home page with 13 labeled elements: why each matters, how to do it and the official sources.",
+  "checked": "2026-12-13"
+ },
+ "brand": {
+  "name": "Cairnlight",
+  "domain": "cairnlight.example",
+  "what": "a software tool that tracks AI search visibility"
+ },
+ "mock": {
+  "url": "https://cairnlight.example/",
+  "blocks": [
+   {
+    "id": "url-bar",
+    "type": "url-bar",
+    "pins": [
+     1
+    ],
+    "html": "",
+    "url": "https://cairnlight.example/"
+   },
+   {
+    "id": "z-promo",
+    "type": "z-promo",
+    "pins": [],
+    "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
+   },
+   {
+    "id": "z-head",
+    "type": "z-head",
+    "pins": [
+     4
+    ],
+    "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\">{{pin:4}}<span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
+   },
+   {
+    "id": "page-wide",
+    "type": "page-wide",
+    "pins": [
+     2,
+     12,
+     13
+    ],
+    "html": ""
+   },
+   {
+    "id": "z-hero",
+    "type": "z-hero",
+    "pins": [
+     3,
+     9,
+     5
+    ],
+    "html": "<div class=\"xm-z-hero xm-lm-section\"><div>{{pin:3}}\n<p class=\"xm-hd xm-hd-h1\">Track how AI search answers mention and cite your brand</p>\n<p>Cairnlight monitors ChatGPT, Google AI Mode, AI Overviews, Perplexity and Copilot for the prompts that matter to you, and shows which pages get cited and why.</p>\n<div class=\"xm-z-ctas\">{{pin:9}}<span class=\"xm-z-btn xm-a\">Start a 14-day free trial</span><span class=\"xm-z-btn xm-ghost xm-a\">See pricing</span></div>\n<p class=\"xm-z-small\">No credit card needed · From €99 a month · Cancel anytime</p></div>\n<div>{{pin:5}}<div class=\"xm-ui\"><div class=\"xm-ui-side\"><b>◎</b><span></span><span class=\"xm-on\"></span><span></span><span></span></div>\n<div class=\"xm-ui-main\"><div class=\"xm-ui-top\"><b>AI answer visibility</b><span>Last 12 weeks · 4 AI platforms</span></div><div class=\"xm-ui-kpis\"><div><small>Share of answers</small><b>38%</b><em>+9 pts</em></div><div><small>Citations</small><b>1,204</b><em>+22%</em></div><div><small>Prompts tracked</small><b>250</b></div></div>\n<div class=\"xm-ui-chart\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><table class=\"xm-ui-t\"><thead><tr><th>Prompt</th><th>Platform</th><th>Status</th></tr></thead><tbody><tr><td>best hoodie for SEOs</td><td>ChatGPT</td><td class=\"xm-up\">Mentioned · cited</td></tr><tr><td>organic cotton hoodie</td><td>AI Mode</td><td class=\"xm-up\">Mentioned</td></tr><tr><td>seo gift ideas</td><td>Perplexity</td><td class=\"xm-dn\">Not mentioned</td></tr><tr><td>heavyweight hoodie brands</td><td>Copilot</td><td class=\"xm-up\">Cited</td></tr></tbody></table></div></div></div></div>"
+   },
+   {
+    "id": "z-logos",
+    "type": "z-logos",
+    "pins": [
+     6
+    ],
+    "html": "<div class=\"xm-z-logos xm-lm-section\">{{pin:6}}<p>Used by 1,200+ marketing and SEO teams, including</p><div><span>Exampleton Outdoor</span><span>Lumen Bank</span><span>Pixel &amp; Co. Agency</span><span>Fjord Travel</span><span>Atlas Health</span></div><p class=\"xm-z-small\">4.7 out of 5 from 310 reviews on an independent software review site · <span class=\"xm-a\">Read them</span></p></div>"
+   },
+   {
+    "id": "s-sec",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">The problem: you can't see what AI answers say about you</p><p>More of your customers ask ChatGPT, Google's AI Mode or Perplexity before they search or visit a site. Those answers recommend brands, quote prices and cite sources, but they don't show up in Search Console or your analytics unless someone clicks. Cairnlight runs the questions your customers ask, on the platforms they use, and records every answer so you can see where you appear, what's said and which sources shape it.</p></div>"
+   },
+   {
+    "id": "s-sec-2",
+    "type": "s-sec",
+    "pins": [
+     7
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">What you can do with Cairnlight</p>\n<div class=\"xm-z-cards\"><a href=\"{{go:saas-feature}}\"><b>AI answer tracking</b>See if and how each platform mentions you, prompt by prompt, with full answer history.<span>Explore AI answer tracking →</span></a><span class=\"xm-a\"><b>Citation monitoring</b>Find the pages and third-party sources AI answers cite, and which competitors they cite instead.<span>Explore citation monitoring →</span></span><span class=\"xm-a\"><b>Accuracy alerts</b>Get notified when an answer gets your prices, features or policies wrong.<span>Explore accuracy alerts →</span></span></div></div>"
+   },
+   {
+    "id": "s-sec-3",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">How it works</p><ol class=\"xm-z-steps\"><li><b>Add your prompts</b>Import them, start from a template, or build them from Search Console queries.</li><li><b>Pick platforms and markets</b>Five AI platforms, 14 countries, 9 languages.</li><li><b>See answers and sources</b>Mentions, recommendations, citations and accuracy, by prompt group.</li><li><b>Fix and re-test</b>Tag the changes you make and compare before and after.</li></ol></div>"
+   },
+   {
+    "id": "s-sec-4",
+    "type": "s-sec",
+    "pins": [
+     8
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p class=\"xm-hd xm-hd-h2\">Built for</p>\n<div class=\"xm-z-chips\"><span class=\"xm-a\">In-house SEO teams</span><a href=\"{{go:saas-audience}}\">Agencies</a><span class=\"xm-a\">Ecommerce brands</span><span class=\"xm-a\">Content and PR teams</span><a href=\"{{go:saas-solution}}\">AI search visibility reporting</a><span class=\"xm-a\">Competitor monitoring</span></div></div>"
+   },
+   {
+    "id": "s-sec-5",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><blockquote class=\"xm-z-quote\">\"We'd been guessing what ChatGPT said about us. Within a week we had 250 prompts tracked and found 18 answers quoting last year's prices.\" <cite>Marta Ruiz, Head of SEO, Exampleton Outdoor · <a href=\"{{go:saas-case}}\">Read the case study</a> <span class=\"xm-sim\">Illustrative · simulated data</span></cite></blockquote></div>"
+   },
+   {
+    "id": "s-sec-6",
+    "type": "s-sec",
+    "pins": [
+     10
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:10}}<p class=\"xm-hd xm-hd-h2\">Fits the way you work</p>\n<div class=\"xm-z-trust\"><div><b>Integrations</b>Google Search Console, GA4, Looker Studio, Slack, API</div><div><b>Security</b>SOC 2 Type II report on request · EU data hosting · SSO</div><div><b>Support</b>Onboarding call on every plan · Docs and status page</div></div></div>"
+   },
+   {
+    "id": "s-sec-7",
+    "type": "s-sec",
+    "pins": [
+     11
+    ],
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:11}}<p class=\"xm-hd xm-hd-h2\">Learn</p><div class=\"xm-guides\"><span class=\"xm-a\"><b>How AI search chooses sources</b>Our study of 40,000 AI answers (methodology included).</span><span class=\"xm-a\"><b>Build a prompt library</b>A step-by-step guide.</span><a href=\"{{go:saas-comparison}}\"><b>Cairnlight vs Glimmetrics</b>An honest comparison.</a></div></div>"
+   },
+   {
+    "id": "s-sec-8",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Which AI platforms do you track?</p><p class=\"xm-a\">ChatGPT with search, Google AI Mode, Google AI Overviews, Perplexity and Microsoft Copilot.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Do AI answers change between runs?</p><p class=\"xm-a\">Yes. We run each prompt several times and report ranges rather than a single result.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">How long does setup take?</p><p class=\"xm-a\">Most teams track their first 100 prompts within an hour, with help from our onboarding call.</p></div></div>"
+   },
+   {
+    "id": "s-sec-9",
+    "type": "s-sec",
+    "pins": [],
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p><b>See where you stand in AI answers this week.</b> <span class=\"xm-z-btn xm-sm xm-a\">Start a 14-day free trial</span> <span class=\"xm-s-meta\">No credit card needed</span></p></div>"
+   },
+   {
+    "id": "s-foot",
+    "type": "s-foot",
+    "pins": [],
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
+   }
+  ]
+ },
+ "example_markup": [],
+ "labels": [
+  {
+   "id": "saas-home-01",
+   "number": 1,
+   "element": "A secure, stable home page URL",
+   "short": "HTTPS root URL",
+   "anchor": "url-bar",
+   "why": "The home page is the strongest entry point and the page most often linked and cited when people ask what your product is.",
+   "how": "Serve it over HTTPS at the root, redirect every other version (http, www) to one canonical URL, and keep it fast.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Core Web Vitals are part of Google's page experience signals.",
+    "ai": "AI tools that fetch pages live need fast, reliable responses; slow, blocked or failing pages may simply be skipped for another source.",
+    "sources": [
+     {
+      "title": "Google: Core Web Vitals",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A06",
+     "url": "https://checklists.seofomo.co/agentic/#A06"
+    },
+    {
+     "title": "Agentic check A07",
+     "url": "https://checklists.seofomo.co/agentic/#A07"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Page experience (incl. HTTPS)",
+     "url": "https://developers.google.com/search/docs/appearance/page-experience"
+    },
+    {
+     "title": "Google: Canonical URLs",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-02",
+   "number": 2,
+   "element": "A title and meta description that say what the product is",
+   "short": "Title and meta that say what it is",
+   "anchor": "page-wide",
+   "why": "AI answers and search results describe your product from the words you use. A slogan alone gives them nothing to work with.",
+   "how": "Title \"Cairnlight: AI Search Visibility Tracking for Marketing Teams\". Meta: what it tracks, for whom, and the starting price or trial.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "The title and meta description shape your search snippet and click-through.",
+    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+    "sources": [
+     {
+      "title": "Google: Title links",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+     },
+     {
+      "title": "Google: Meta descriptions and snippets",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+     },
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "AI Search Optimization step 5",
+     "url": "https://checklists.seofomo.co/ai-search/#step-5"
+    },
+    {
+     "title": "Agentic check E01",
+     "url": "https://checklists.seofomo.co/agentic/#E01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Title links",
+     "url": "https://developers.google.com/search/docs/appearance/title-link"
+    },
+    {
+     "title": "Google: Meta descriptions and snippets",
+     "url": "https://developers.google.com/search/docs/appearance/snippet"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-03",
+   "number": 3,
+   "element": "An H1 that says what it does and for whom",
+   "short": "H1: what it does, for whom",
+   "anchor": "z-hero",
+   "why": "People and AI systems should understand the category, the job it does and the audience in the first line.",
+   "how": "Put the category and outcome in the H1 as HTML text, then a sentence that names what it covers (platforms, features).",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check E01",
+     "url": "https://checklists.seofomo.co/agentic/#E01"
+    },
+    {
+     "title": "AI Search Optimization step 5",
+     "url": "https://checklists.seofomo.co/ai-search/#step-5"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: SEO Starter Guide",
+     "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-04",
+   "number": 4,
+   "element": "Main navigation with crawlable links",
+   "short": "Crawlable main navigation",
+   "anchor": "z-head",
+   "why": "Product, solution, audience, pricing and comparison pages only rank and get cited if crawlers and agents can find them.",
+   "how": "Use plain links to each section that work without hover or JavaScript, with descriptive labels (not \"Platform\" for everything).",
+   "helps": [
+    "SEO",
+    "AI search",
+    "AI agents"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A01",
+     "url": "https://checklists.seofomo.co/agentic/#A01"
+    },
+    {
+     "title": "Agentic check B09",
+     "url": "https://checklists.seofomo.co/agentic/#B09"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-05",
+   "number": 5,
+   "element": "A real product screenshot, described in text",
+   "short": "Real product screenshot with text",
+   "anchor": "z-hero",
+   "why": "Showing the actual product builds trust and helps people picture it. Text in images is hard for crawlers to read.",
+   "how": "Use a current screenshot with descriptive alt text, and repeat key facts (platforms, metrics) in the HTML around it.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Images can rank in Google Images and appear in search results.",
+    "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
+    "sources": [
+     {
+      "title": "Google: Image SEO",
+      "url": "https://developers.google.com/search/docs/appearance/google-images"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C06",
+     "url": "https://checklists.seofomo.co/agentic/#C06"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Image SEO",
+     "url": "https://developers.google.com/search/docs/appearance/google-images"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-06",
+   "number": 6,
+   "element": "Customer proof you can verify",
+   "short": "Customer proof with sources",
+   "anchor": "z-logos",
+   "why": "Named customers and ratings with a source are trust signals people and AI answers repeat. Unverifiable claims backfire.",
+   "how": "Name customers who agreed to be listed, link case studies, and show third-party ratings with their source and count. Don't mark up your own testimonials as review snippets.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [
+    {
+     "badge": "law-regulation",
+     "text": "US: endorsements must reflect real experience and disclose connections with the brand; fake testimonials are banned.",
+     "sources": [
+      {
+       "title": "FTC: Endorsement Guides",
+       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+      },
+      {
+       "title": "FTC: Consumer Reviews and Testimonials Rule",
+       "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+     ]
+    },
+    {
+     "badge": "google-requirement",
+     "text": "Don't mark up your own testimonials as review snippets: self-serving reviews aren't eligible.",
+     "sources": [
+      {
+       "title": "Google: Review snippet (self-serving reviews)",
+       "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+      }
+     ]
+    },
+    {
+     "badge": "practice",
+     "text": "Show third-party ratings with their source and count.",
+     "sources": []
+    }
+   ],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S06",
+     "url": "https://checklists.seofomo.co/agentic/#S06"
+    },
+    {
+     "title": "Agentic check E03",
+     "url": "https://checklists.seofomo.co/agentic/#E03"
+    },
+    {
+     "title": "Third-Party Citation Optimization",
+     "url": "https://checklists.seofomo.co/third-party-citations/"
+    }
+   ],
+   "badge": "mixed-evidence",
+   "legal": true,
+   "sources": [
+    {
+     "title": "FTC: Endorsement Guides",
+     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+    },
+    {
+     "title": "FTC: Consumer Reviews and Testimonials Rule",
+     "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "title": "Google: Review snippet (self-serving reviews)",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-07",
+   "number": 7,
+   "element": "Each feature summarized and linked to its own page",
+   "short": "Features linked to their own pages",
+   "anchor": "s-sec-2",
+   "why": "Feature pages answer specific \"can it do X?\" questions; the home page should route to them, not try to answer everything.",
+   "how": "One sentence per feature with a descriptive link (\"Explore AI answer tracking\") to its dedicated page.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    },
+    {
+     "title": "AI Search Optimization step 6",
+     "url": "https://checklists.seofomo.co/ai-search/#step-6"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Link best practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    },
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-08",
+   "number": 8,
+   "element": "Clear paths for each audience and use case",
+   "short": "Paths for each audience and use case",
+   "anchor": "s-sec-4",
+   "why": "People ask AI platforms \"best tool for agencies\" or \"how to report AI visibility\". Dedicated pages give those prompts a match.",
+   "how": "Link audience and solution pages with names people use for themselves and their problems.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "AI Search Optimization step 1",
+     "url": "https://checklists.seofomo.co/ai-search/#step-1"
+    },
+    {
+     "title": "AI Search Optimization step 6",
+     "url": "https://checklists.seofomo.co/ai-search/#step-6"
+    },
+    {
+     "title": "AI Search Prompt Library",
+     "url": "https://checklists.seofomo.co/prompt-library/"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-09",
+   "number": 9,
+   "element": "Pricing and trial information upfront",
+   "short": "Clear pricing and trial, no gate on content",
+   "anchor": "z-hero",
+   "why": "Price is one of the first things people and agents check when comparing tools. Hidden prices push them to sources that guess.",
+   "how": "Show the starting price and trial terms near the CTA and link a public pricing page. Don't hide key information behind demo forms.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S02",
+     "url": "https://checklists.seofomo.co/agentic/#S02"
+    },
+    {
+     "title": "Agentic check S01",
+     "url": "https://checklists.seofomo.co/agentic/#S01"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-10",
+   "number": 10,
+   "element": "Integrations, security and support upfront",
+   "short": "Security, privacy and integrations upfront",
+   "anchor": "s-sec-6",
+   "why": "Buyers shortlist on requirements such as integrations, SSO and data location. Clear facts get your tool into those comparisons.",
+   "how": "List integrations, compliance (only what you can prove), data hosting and support, and link the trust and docs pages.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check S01",
+     "url": "https://checklists.seofomo.co/agentic/#S01"
+    },
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    }
+   ],
+   "badge": "practice",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-11",
+   "number": 11,
+   "element": "Guides and original research",
+   "short": "Guides and original research",
+   "anchor": "s-sec-7",
+   "why": "Original data and useful guides earn links and citations, and show expertise beyond your own product.",
+   "how": "Link the best guides and research from the home page, with methodology and authors on each.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C01",
+     "url": "https://checklists.seofomo.co/agentic/#C01"
+    },
+    {
+     "title": "Agentic check S04",
+     "url": "https://checklists.seofomo.co/agentic/#S04"
+    },
+    {
+     "title": "AI Search Optimization step 10",
+     "url": "https://checklists.seofomo.co/ai-search/#step-10"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Creating helpful, people-first content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-12",
+   "number": 12,
+   "element": "Organization and SoftwareApplication structured data",
+   "short": "Organization and software markup",
+   "anchor": "page-wide",
+   "why": "Markup helps search engines connect your brand, logo, profiles and product. It must match what the page says.",
+   "how": "Add Organization (name, logo, url, sameAs, contact) on the home page. SoftwareApplication rich results need offers and a genuine aggregateRating or review shown on the page; don't add ratings you can't show.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": null,
+   "scope": {
+    "title": "SEO, and Google's AI features",
+    "text": "This markup makes pages eligible for Google or Bing search features such as rich results, site names, byline dates or breadcrumbs. It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that it extracts and indexes structured data as entities that AI Overviews and AI Mode draw on. Other AI platforms don't document using it.",
+    "sources": [
+     {
+      "title": "Google: Optimizing for generative AI features",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+     },
+     {
+      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+     },
+     {
+      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+     }
+    ]
+   },
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check C05",
+     "url": "https://checklists.seofomo.co/agentic/#C05"
+    },
+    {
+     "title": "Agentic check E01",
+     "url": "https://checklists.seofomo.co/agentic/#E01"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Organization structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/organization"
+    },
+    {
+     "title": "Google: SoftwareApplication structured data",
+     "url": "https://developers.google.com/search/docs/appearance/structured-data/software-app"
+    },
+    {
+     "title": "Google: Site names",
+     "url": "https://developers.google.com/search/docs/appearance/site-names"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  },
+  {
+   "id": "saas-home-13",
+   "number": 13,
+   "element": "Search and AI crawler access, decided on purpose",
+   "short": "Search and AI crawler access set on purpose",
+   "anchor": "page-wide",
+   "why": "Each AI platform uses its own crawlers: blocking OAI-SearchBot or PerplexityBot removes you from their search answers, while GPTBot and Google-Extended relate to model training. Google says no special AI files (like llms.txt) or markup are needed for its AI features.",
+   "how": "Decide per crawler in robots.txt and check your CDN or firewall doesn't block the ones you want. Keep Googlebot and Bingbot allowed, and use IndexNow to tell Bing and others about changes.",
+   "helps": [
+    "SEO",
+    "AI search"
+   ],
+   "seo_vs_ai": {
+    "kind": "differ",
+    "title": "SEO vs AI search",
+    "seo": "Googlebot and Bingbot decide what can appear in Google and Bing results. Google's AI Overviews and AI Mode use the normal Googlebot crawl.",
+    "ai": "Each AI platform has its own crawlers (OAI-SearchBot for ChatGPT search, PerplexityBot for Perplexity). Google-Extended controls Gemini training and grounding but not Search inclusion or ranking; Google's AI features have a separate Search Console control.",
+    "sources": [
+     {
+      "title": "Google: Common crawlers and Google-Extended",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+     },
+     {
+      "title": "Google: Google-Extended token",
+      "url": "https://developers.google.com/crawling/docs/google-extended"
+     },
+     {
+      "title": "Google Search Console: Search generative AI control",
+      "url": "https://support.google.com/webmasters/answer/16908024"
+     },
+     {
+      "title": "OpenAI: Crawlers (OAI-SearchBot, GPTBot, ChatGPT-User)",
+      "url": "https://developers.openai.com/api/docs/bots"
+     },
+     {
+      "title": "Perplexity: Crawlers",
+      "url": "https://docs.perplexity.ai/guides/bots"
+     }
+    ]
+   },
+   "scope": null,
+   "evidence": [],
+   "try_it": null,
+   "checks": [
+    {
+     "title": "Agentic check A02",
+     "url": "https://checklists.seofomo.co/agentic/#A02"
+    },
+    {
+     "title": "Agentic check A03",
+     "url": "https://checklists.seofomo.co/agentic/#A03"
+    },
+    {
+     "title": "Agentic check A04",
+     "url": "https://checklists.seofomo.co/agentic/#A04"
+    },
+    {
+     "title": "Agentic check G04",
+     "url": "https://checklists.seofomo.co/agentic/#G04"
+    }
+   ],
+   "badge": "google-guidance",
+   "legal": false,
+   "sources": [
+    {
+     "title": "Google: Common crawlers and Google-Extended",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+     "title": "OpenAI: Crawlers (OAI-SearchBot, GPTBot, ChatGPT-User)",
+     "url": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+     "title": "Perplexity: Crawlers",
+     "url": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+     "title": "Google: Optimizing for generative AI features",
+     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+     "title": "IndexNow documentation (Bing and others)",
+     "url": "https://www.indexnow.org/documentation"
+    }
+   ],
+   "assessable": false,
+   "check_id": null
+  }
+ ]
+}

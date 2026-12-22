@@ -1,0 +1,236 @@
+{
+	"version": "1.0",
+	"fixedRuleIsOutside": true,
+	"disclaimer": "This is general information, not legal advice. Other data protection and equality laws may still apply.",
+	"euNote": "You said you use this for people in the EU. EU rules differ and may be stricter, so check those separately.",
+	"noticeWarning": "A privacy notice alone may not be enough. People should also be told when a decision like this is made about them.",
+	"sources": [
+		{ "label": "Data (Use and Access) Act 2025, section 80", "url": "https://www.legislation.gov.uk/ukpga/2025/18/section/80" },
+		{ "label": "ICO guidance on automated decision-making", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/" },
+		{ "label": "ICO: Recruitment rewired", "url": "https://ico.org.uk/about-the-ico/what-we-do/recruitment-rewired/" }
+	],
+	"questions": {
+		"use": {
+			"text": "What does the tool help with?",
+			"options": [
+				["recruitment", "Recruitment"],
+				["staff", "Staff management"],
+				["credit", "Credit or payments"],
+				["insurance", "Insurance"],
+				["housing", "Tenant or housing checks"],
+				["fraud", "Fraud or account blocking"],
+				["pricing", "Pricing"],
+				["eligibility", "Customer eligibility or refunds"],
+				["other", "Something else"]
+			]
+		},
+		"personal": {
+			"text": "Does it use information about identifiable people?",
+			"help": "For example names, CVs, account histories or anything else that can be linked to one person.",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"output": {
+			"text": "What does it do?",
+			"options": [
+				["decides", "Makes or triggers the outcome"],
+				["scores", "Scores, ranks or recommends"],
+				["fixed_rule", "Only applies a fixed yes/no rule we wrote"],
+				["admin", "Only drafts text or does admin"],
+				["unsure", "Not sure"]
+			]
+		},
+		"effects": {
+			"text": "What could the outcome affect?",
+			"help": "Pick all that apply.",
+			"multiple": true,
+			"required": true,
+			"exclusive": ["none", "unsure"],
+			"options": [
+				["legal", "Legal rights"],
+				["job", "Job or pay"],
+				["finance", "Credit or finances"],
+				["housing", "Housing"],
+				["health", "Health"],
+				["education", "Education"],
+				["service", "Access to an important service"],
+				["price", "A personalised price"],
+				["reputation", "Reputation"],
+				["other", "Something else important"],
+				["none", "None of these"],
+				["unsure", "Not sure"]
+			]
+		},
+		"vulnerable": {
+			"text": "Could it affect children or vulnerable people?",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"review": {
+			"text": "When does a person review it?",
+			"help": "Spot checks and general monitoring don't count as reviewing a decision.",
+			"options": [
+				["every_before", "Every case, before it takes effect"],
+				["some", "Some cases"],
+				["after", "Only afterwards, or if someone complains"],
+				["never", "Never"],
+				["unsure", "Not sure"]
+			]
+		},
+		"reviewer": {
+			"text": "Does the reviewer have what they need?",
+			"grid": true,
+			"rows": [
+				["info", "The underlying information, not just the score"],
+				["trained", "Suitable training"],
+				["authority", "Authority to change the outcome"],
+				["time", "Enough time to look properly"]
+			],
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"lowRanked": {
+			"text": "Are rejected or low-ranked people reviewed too, not just the top results?",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"special": {
+			"text": "Does it use sensitive data?",
+			"help": "Health, ethnicity, religion, politics, union membership, sexuality, genetics or biometric ID.",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"specialCondition": {
+			"text": "Which of these applies to the sensitive data?",
+			"options": [
+				["consent", "The person gave explicit consent"],
+				["contract_law_spi", "It's needed for a contract or by law, and there's a substantial public interest"],
+				["none", "Neither"],
+				["unsure", "Not sure"]
+			]
+		},
+		"basis": {
+			"text": "What is your lawful basis for using people's data here?",
+			"help": "It's usually in your privacy notice.",
+			"options": [
+				["consent", "Consent"],
+				["contract", "Contract"],
+				["legal_obligation", "Legal obligation"],
+				["vital_interests", "Vital interests"],
+				["public_task", "Public task"],
+				["legitimate_interests", "Legitimate interests"],
+				["rli", "Recognised legitimate interests"],
+				["unsure", "Not sure"]
+			]
+		},
+		"safeguards": {
+			"text": "Which of these are in place?",
+			"help": "Pick all that apply. Leave them blank if you have none.",
+			"multiple": true,
+			"exclusive": [],
+			"options": [
+				["inform", "We tell people about the decision"],
+				["represent", "People can give their side"],
+				["human", "People can get a human to step in"],
+				["contest", "People can contest the decision"]
+			]
+		},
+		"dpia": {
+			"text": "Have you done a data protection impact assessment?",
+			"help": "Often called a DPIA. It's a written check of the risks to people.",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		},
+		"eu": {
+			"text": "Do you use this for people in the EU?",
+			"help": "For information only. It doesn't change your result.",
+			"options": [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]]
+		}
+	},
+	"verdicts": {
+		"LIKELY_ADM": {
+			"heading": "The automated decision rules probably apply",
+			"reason": "The tool decides or steers something important about a person, without enough human review.",
+			"because": ["output", "effects", "review", "reviewer", "lowRanked"],
+			"cta": "Book a call to plan the fixes",
+			"notice": true
+		},
+		"NEEDS_REVIEW": {
+			"heading": "This needs a closer look",
+			"reason": "Some answers leave it unclear whether the rules apply.",
+			"because": ["personal", "output", "effects", "vulnerable", "review", "reviewer", "lowRanked"],
+			"cta": "Book a call to work through the unclear answers",
+			"notice": true
+		},
+		"DECISION_SUPPORT": {
+			"heading": "This looks like decision support, if reviews work as you described",
+			"reason": "A person with the right information, training, authority and time reviews every case before it takes effect.",
+			"because": ["review", "lowRanked"],
+			"cta": "Check your reviews hold up in practice"
+		},
+		"LIKELY_OUT_FIXED_RULE": {
+			"heading": "This is probably a fixed rule, not an automated decision",
+			"reason": "The tool only applies a yes/no rule that your business wrote.",
+			"because": ["output"]
+		},
+		"LIKELY_OUT_NOT_SIGNIFICANT": {
+			"heading": "These rules probably don't apply",
+			"reason": "The outcome doesn't seem to have an important effect on anyone.",
+			"because": ["effects", "vulnerable"]
+		},
+		"OUT_NO_DECISION": {
+			"heading": "These rules probably don't apply",
+			"reason": "The tool isn't making decisions about people.",
+			"because": ["output"]
+		},
+		"OUT_NO_PERSONAL_DATA": {
+			"heading": "These rules don't appear to apply",
+			"reason": "The tool doesn't use information about identifiable people.",
+			"because": ["personal"]
+		}
+	},
+	"stops": {
+		"SPECIAL_CATEGORY": "Based on your answers, you may not be allowed to make this decision without meaningful human involvement. Get legal advice before continuing.",
+		"LAWFUL_BASIS": "Recognised legitimate interests can't be used for this type of automated decision. Confirm a different lawful basis with your adviser."
+	},
+	"actions": {
+		"CHECK_SPECIAL_DATA": ["Find out whether the tool uses sensitive data", "Ask your supplier for a list of every input. Stricter rules apply to things like health or ethnicity."],
+		"CONFIRM_SPECIAL_CONDITION": ["Confirm why you're allowed to use sensitive data", "You need explicit consent, or a contract or legal need plus a substantial public interest. Check with your adviser."],
+		"CONFIRM_LAWFUL_BASIS": ["Confirm your lawful basis", "Write down which basis you rely on and why. Recognised legitimate interests can't be used for this."],
+		"SAFEGUARD_INFORM": ["Tell people about the decision", "Say that a system made it, what it considered and what they can do next."],
+		"SAFEGUARD_HUMAN": ["Let people get a human to step in", "Name someone with the training, authority and time to look again and change the outcome."],
+		"SAFEGUARD_CONTEST": ["Let people contest the outcome", "Give a simple way to challenge it, and record what you decided."],
+		"SAFEGUARD_REPRESENT": ["Let people give their side", "Ask for anything the system may have missed, and consider it properly."],
+		"DPIA": ["Do a data protection impact assessment", "Write down the risks to people and how you'll reduce them. Do it before you go further."],
+		"RESPOND": ["Plan how you'll answer challenges", "Reply without undue delay and within one month. Complex cases can take up to two more months, if you tell the person."]
+	},
+	"checks": {
+		"decision": "Is it a decision about a person?",
+		"significant": "Is it significant?",
+		"automated": "Is it solely automated?"
+	},
+	"notice": {
+		"purposes": {
+			"recruitment": ["help choose candidates for jobs", "job applicants"],
+			"staff": ["help manage staff", "our staff"],
+			"credit": ["help decide on credit or payments", "people who apply for credit or make payments"],
+			"insurance": ["help decide on insurance", "people who ask us for insurance"],
+			"housing": ["help check tenants or housing applicants", "tenants and housing applicants"],
+			"fraud": ["spot fraud and block accounts", "account holders"],
+			"pricing": ["set prices", "customers"],
+			"eligibility": ["decide on eligibility or refunds", "customers"]
+		},
+		"outcomes": {
+			"legal": "your legal rights",
+			"job": "your job or pay",
+			"finance": "your credit or finances",
+			"housing": "your housing",
+			"health": "your health",
+			"education": "your education",
+			"service": "your access to an important service",
+			"price": "the price you're offered",
+			"reputation": "your reputation"
+		},
+		"paragraphs": [
+			["h", "How we use automated decisions"],
+			["p", "We use [name of system] to {purpose}. It makes a decision about {who} without meaningful human involvement."],
+			["p", "What it considers: [main factors]. Where the information comes from: [sources, including third parties]. Profiling: [used or not used]."],
+			["p", "What it could mean for you: {outcomes}."],
+			["p", "You can ask us to explain a decision, give us your side, ask for a person to step in, or challenge the outcome. Contact [name or team] at [contact details]. We'll respond without undue delay and within one month. If your case is complex we may need up to two more months, and we'll tell you if so."]
+		]
+	}
+}

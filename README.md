@@ -31,6 +31,10 @@ An interactive readiness questionnaire (15 questions, 6 sections) that produces 
 
 Progress is auto-saved to `sessionStorage`, so visitors can go back or reload without losing answers. The page is created automatically by Theme Setup.
 
+## Free tools plugin (`alugence-tools/`)
+
+Three interactive tools live in a separate plugin in this repository. Install it on its own through WP Pusher, with `alugence-tools` as the repository subdirectory. See [`alugence-tools/README.md`](alugence-tools/README.md). The theme works without it: the tools page and related pages link to a tool only when the plugin says it's ready. Tool pages use the **Free Tool** template (`page-templates/tool.php`).
+
 ## SEO & GEO architecture (workbook build)
 
 The site implements the "Alugence — SEO & GEO Requirements" workbook as a structural scaffold. The single source of truth is **`inc/seo-spec.php`**: every URL, H1, title tag (≤60), meta description (≤155), nav placement, schema type, sector use-case list and pricing tier lives there — edit that file, not templates. Body copy is clearly-labelled placeholder blocks (dashed indigo boxes) awaiting the content stage; copy pasted into a page's WP editor renders in each template's editor-content slot.

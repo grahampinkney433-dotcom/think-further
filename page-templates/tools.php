@@ -15,6 +15,12 @@ $tf_tools = array(
 	array( tf_page_url_by_template( 'page-templates/audit.php', '/ai-audit/' ), __( 'AI Capabilities Audit', 'thinkfurther' ), __( '15 questions across six areas. Get an AI readiness score out of 100 with tailored next steps — no email gate.', 'thinkfurther' ), true ),
 	array( home_url( '/tools/ai-visibility-checker/' ), __( 'Brand AI Visibility Checker', 'thinkfurther' ), __( 'See how visible your brand is across ChatGPT, Claude, Perplexity and Gemini — citations, mentions, share of voice, sentiment and a score out of 100.', 'thinkfurther' ), true ),
 );
+// Tools from the Alugence Tools plugin appear once they are published and usable.
+if ( function_exists( 'alugence_tools_live' ) ) {
+	foreach ( alugence_tools_live() as $tf_live ) {
+		$tf_tools[] = array( $tf_live['url'], $tf_live['title'], $tf_live['summary'], true );
+	}
+}
 ?>
 <section class="page-hero theme-dark">
 	<div class="page-hero__grid" aria-hidden="true"></div>

@@ -2780,6 +2780,9 @@ figcaption {
 	margin-bottom: 0.3rem;
 }
 
+.tool-links { padding-block: 2rem; }
+.tool-links .audit-promo { margin-top: 0; }
+
 /* ---------- Dropdown navigation (Tab 7 global nav) ---------- */
 
 .site-nav__list .menu-item-has-children {

@@ -1,0 +1,170 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "document_type",
+  "manipulation_detected",
+  "summary",
+  "checks",
+  "costs",
+  "vague_promises",
+  "questions",
+  "simpler_option"
+ ],
+ "properties": {
+  "document_type": {
+   "type": "string",
+   "enum": [
+    "ai_proposal",
+    "other_technology_proposal",
+    "other"
+   ]
+  },
+  "manipulation_detected": {
+   "type": "boolean"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "status",
+     "finding",
+     "quote",
+     "page",
+     "why_it_matters"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "enum": [
+       "outcome",
+       "scope",
+       "assumptions",
+       "price",
+       "running_costs",
+       "data",
+       "ownership",
+       "testing",
+       "support",
+       "terms"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "clear",
+       "partial",
+       "missing",
+       "not_applicable"
+      ]
+     },
+     "finding": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "page": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "why_it_matters": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "costs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "item",
+     "amount_as_written",
+     "frequency",
+     "vat",
+     "page"
+    ],
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "amount_as_written": {
+      "type": "string"
+     },
+     "frequency": {
+      "type": "string",
+      "enum": [
+       "one_off",
+       "monthly",
+       "annual",
+       "usage_based",
+       "unclear"
+      ]
+     },
+     "vat": {
+      "type": "string",
+      "enum": [
+       "included",
+       "excluded",
+       "not_stated"
+      ]
+     },
+     "page": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "vague_promises": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quote",
+     "page",
+     "ask_for"
+    ],
+    "properties": {
+     "quote": {
+      "type": "string"
+     },
+     "page": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "ask_for": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "simpler_option": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

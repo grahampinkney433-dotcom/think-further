@@ -1,0 +1,22 @@
+{
+	"version": "1.0",
+	"checks": {
+		"outcome": { "label": "Business result", "weight": 15, "clear": "A named goal with a measure of success" },
+		"scope": { "label": "Deliverables", "weight": 15, "clear": "Specific outputs, users, channels and systems" },
+		"assumptions": { "label": "Exclusions and your responsibilities", "weight": 10, "clear": "What's not included and what the client must supply" },
+		"price": { "label": "Price", "weight": 10, "clear": "One-off and recurring costs separated, VAT position stated" },
+		"running_costs": { "label": "Running costs", "weight": 10, "clear": "AI usage, hosting and licences covered, and who pays" },
+		"data": { "label": "Data protection", "weight": 10, "clear": "What data is used, where it goes, who processes it" },
+		"ownership": { "label": "Ownership and exit", "weight": 10, "clear": "Who owns code, prompts, accounts and data, and how to leave" },
+		"testing": { "label": "Testing and human fallback", "weight": 10, "clear": "How accuracy is tested, and what happens when the AI is wrong" },
+		"support": { "label": "Support and maintenance", "weight": 5, "clear": "Response times, and who updates it when AI models are retired" },
+		"terms": { "label": "Contract terms", "weight": 5, "clear": "Length, notice period, payment stages and change process" }
+	},
+	"bands": [
+		{ "min": 80, "key": "well_specified", "label": "Well specified" },
+		{ "min": 55, "key": "settle_first", "label": "Settle these questions first" },
+		{ "min": 0, "key": "too_many_gaps", "label": "Too many gaps to sign as written" }
+	],
+	"minimumWeight": 60,
+	"competitorNote": "Alugence also sells AI services, so we may compete with the supplier you're checking. We score every quote against the same published checklist."
+}

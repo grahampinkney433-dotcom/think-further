@@ -4,7 +4,23 @@
  *
  * @package ThinkFurther
  */
-?>
+
+// Point to a related free tool, if the Alugence Tools plugin has one for this page.
+$tf_related = function_exists( 'alugence_tools_live' ) && is_singular() ? alugence_tools_live( (string) wp_parse_url( get_permalink( get_queried_object_id() ), PHP_URL_PATH ) ) : array();
+foreach ( $tf_related as $tf_tool ) :
+	?>
+	<aside class="tool-links theme-dark" aria-label="<?php esc_attr_e( 'Free tool', 'thinkfurther' ); ?>">
+		<div class="container">
+			<div class="audit-promo">
+				<p class="audit-promo__text">
+					<span class="audit-promo__label"><?php esc_html_e( 'Free tool', 'thinkfurther' ); ?></span>
+					<?php echo esc_html( $tf_tool['summary'] ); ?>
+				</p>
+				<a class="btn btn--volt" href="<?php echo esc_url( $tf_tool['url'] ); ?>"><?php echo esc_html( $tf_tool['title'] ); ?> <span aria-hidden="true">&rarr;</span></a>
+			</div>
+		</div>
+	</aside>
+<?php endforeach; ?>
 <section class="cta-band section" aria-label="<?php esc_attr_e( 'Get in touch', 'thinkfurther' ); ?>">
 	<div class="container">
 		<div class="cta-band__panel theme-dark reveal" data-tilt>

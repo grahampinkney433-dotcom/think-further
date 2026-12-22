@@ -1,0 +1,48 @@
+Proposal: website booking assistant
+Prepared by Bramblewick Digital Ltd (a fictional supplier) for Harbour Street Physiotherapy (a
+fictional client).
+
+Business result
+You told us that reception misses around 60 calls a week. The goal is to cut missed booking
+enquiries by half within three months of launch. We will measure this against your April call logs and
+report each month.
+
+Deliverables
+We will build a website chat assistant that answers 45 agreed questions and books appointments
+through your existing Cliniko calendar. It is for UK patients using your website. You will also receive
+an admin guide and two one-hour training sessions.
+
+Not included, and what we need from you
+Phone calls, WhatsApp and languages other than English are not included. You will supply your
+price list, clinic policies and a named contact by 3 February.
+
+Price
+Build: £6,400 plus VAT, paid once. Support: £220 plus VAT each month from launch. Extra work:
+£85 plus VAT an hour, only with your written approval.
+
+Running costs
+AI usage and hosting are billed directly to accounts in your name. We estimate £35 to £60 a month
+at 900 chats. We set a hard limit of £90 a month.
+
+Data protection
+The assistant handles names, phone numbers and appointment times. It does not ask about health
+conditions. Data is stored in the UK and deleted after 90 days. We act as your processor under a
+signed data processing agreement, and we list every sub-processor in Appendix A.
+
+Ownership and leaving
+You own the code, prompts, accounts and data once you have paid the final invoice. If you leave,
+we hand everything over within 10 working days at no extra charge.
+
+Testing and human fallback
+Before launch we test 200 real questions. At least 95% must be answered correctly, and you sign
+off the results. If the assistant is unsure, it takes a message and your reception team replies.
+
+Support
+We reply to urgent problems within 4 working hours. When an AI model is retired, we test and move
+you to its replacement as part of the monthly fee.
+
+Terms
+The support contract runs for 6 months, then month to month with 30 days' notice. Payment is 40%
+at the start, 40% on delivery for testing and 20% after sign-off. Changes are priced and agreed in
+writing first.
+

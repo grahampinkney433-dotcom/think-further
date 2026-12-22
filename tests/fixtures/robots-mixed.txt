@@ -1,0 +1,15 @@
+# Test robots.txt
+User-agent: *
+Disallow: /checkout/
+Disallow: /*?sort=
+Allow: /checkout/help$
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /hoodies/
+Allow: /hoodies/fellside-hoodie/
+
+Sitemap: https://shop.example.com/sitemap.xml

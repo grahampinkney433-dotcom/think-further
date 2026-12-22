@@ -1,6 +1,6 @@
 # Optimised Page Examples + URL Assessor — build plan
 
-Status: **Phase 0 — awaiting approval.** Nothing below is built yet.
+Status: **Built.** Phases 0–5 complete; see README for how it works. This plan is kept for reference.
 
 Source: SEOFOMO Optimized Pages Examples (https://examples.seofomo.co/) by Aleyda Solis, CC BY 4.0.
 

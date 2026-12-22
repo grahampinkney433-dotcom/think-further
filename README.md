@@ -31,6 +31,27 @@ An interactive readiness questionnaire (15 questions, 6 sections) that produces 
 
 Progress is auto-saved to `sessionStorage`, so visitors can go back or reload without losing answers. The page is created automatically by Theme Setup.
 
+## Optimised page examples (`/examples/`) and URL Assessor (`/examples/assess/`)
+
+An interactive library of 24 annotated example pages (281 labelled recommendations) across ecommerce, SaaS and publisher sites, adapted from [SEOFOMO Optimized Pages Examples](https://examples.seofomo.co/) by Aleyda Solis ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): redesigned, rebranded to fictional UK brands, localised to UK law, URL assessor added. The attribution is shown on every page; keep it.
+
+- **Routes:** `/examples/`, `/examples/{sector}/`, `/examples/{sector}/{page}/`, `/examples/assess/`. Custom rewrite rules, no plugin. They flush automatically on theme activation and when the rules change version. **Manual step if a route 404s:** Settings → Permalinks → Save changes.
+- **Content:** JSON in `data/examples/` (`hub.json`, `index.json`, `{sector}/{page}.json`), rendered by `inc/examples/` and `templates/examples/`. Check it with `php scripts/validate-examples.php` (expects 3 sectors, 24 pages, 281 labels). Re-import steps are in `scripts/import-examples/README.md`.
+- **SEO:** titles, descriptions, canonicals, BreadcrumbList, CollectionPage, FAQPage and WebPage JSON-LD, the `examples` core sitemap and an llms.txt section. No Product, Offer or Review schema is output for the fictional brands; the product page shows its example markup in a visible code panel.
+- **URL Assessor:** `POST /wp-json/alugence/v1/assess` (plus `/assess/detect` and `/assess/lead`), code in `inc/assessor/`. It fetches the visitor's page once with `wp_safe_remote_get` (user agent `AlugenceAssessor/1.0`), refuses private and reserved addresses at every redirect hop, and caches results for 24 hours. Rate limit: 10 fetches per IP per hour (`tf_assess_rate_limit` filter). Behind a trusted proxy or CDN, return the real visitor IP with the `tf_assess_client_ip` filter.
+- **Checks:** one class per check in `inc/assessor/checks/class-check-{id}.php`. Labels map to checks with `php scripts/map-checks.php` (129 of 281 are machine-checked; the rest show as manual checks with steps). The AI crawler list is in `inc/assessor/agents.php`, with the vendor docs it was verified against (filter `tf_assess_agents`).
+- **Scoring:** weighted by each label's badge (Google requirement ×3, Google guidance, web standard and law ×2, practice ×1, mixed evidence ×0.5). Manual and information-only results aren't scored. The method is shown on the page.
+- **Connecting your CRM:** the email-gated full report form appears only when something hooks `tf_assess_lead_submitted`:
+
+  ```php
+  add_filter( 'tf_assess_lead_submitted', function ( $handled, $lead, $report ) {
+      // $lead: email, name, url, page_type, score, consent, created_at. $report: the full results.
+      // Send to your CRM here, then:
+      return true;
+  }, 10, 3 );
+  ```
+- **Tests:** `php tests/run.php` runs the check library against `tests/fixtures/` (good, bad and JavaScript-rendered pages), the robots.txt parser, the SSRF address filter and the scoring. Source links are checked with `scripts/check-source-links.py`; see `docs/source-link-report.md`.
+
 ## SEO & GEO architecture (workbook build)
 
 The site implements the "Alugence — SEO & GEO Requirements" workbook as a structural scaffold. The single source of truth is **`inc/seo-spec.php`**: every URL, H1, title tag (≤60), meta description (≤155), nav placement, schema type, sector use-case list and pricing tier lives there — edit that file, not templates. Body copy is clearly-labelled placeholder blocks (dashed indigo boxes) awaiting the content stage; copy pasted into a page's WP editor renders in each template's editor-content slot.

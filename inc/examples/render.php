@@ -150,6 +150,9 @@ function tf_ex_render_label( $l ) {
 				<?php if ( ! empty( $l['legal'] ) ) : ?>
 					<p class="exm-legal"><?php echo esc_html( tf_ex_hub()['disclaimer']['legal'] ); ?></p>
 				<?php endif; ?>
+				<?php if ( ! empty( $l['adapted'] ) ) : ?>
+					<p class="exm-adapted"><?php echo esc_html( $l['adapted'] ); ?></p>
+				<?php endif; ?>
 			</section>
 
 			<section class="exm-pane" data-pane="how">

@@ -55,7 +55,7 @@
     "pins": [
      2
     ],
-    "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div>{{pin:2}}<p class=\"xm-z-eyebrow\">Pricing</p><p class=\"xm-hd xm-hd-h1\">Cairnlight pricing: plans from €99 a month</p><p>All plans include a 14-day free trial, no credit card needed. Prices exclude VAT. Save 2 months with annual billing.</p></div></div>"
+    "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div>{{pin:2}}<p class=\"xm-z-eyebrow\">Pricing</p><p class=\"xm-hd xm-hd-h1\">Cairnlight pricing: plans from £99 a month</p><p>All plans include a 14-day free trial, no credit card needed. Prices exclude VAT. Save 2 months with annual billing.</p></div></div>"
    },
    {
     "id": "s-sec",
@@ -64,7 +64,7 @@
      3,
      4
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<div class=\"xm-zps\"><div class=\"xm-zp\"><p class=\"xm-hd xm-hd-h3\">Starter</p><p class=\"xm-zpp\"><b>€99</b>/month</p><p>100 prompts · weekly tracking · 3 platforms · 2 seats</p><span class=\"xm-z-btn xm-ghost xm-a\">Start 14-day free trial</span></div><div class=\"xm-zp xm-rec\"><span class=\"xm-zpb\">Most popular</span><p class=\"xm-hd xm-hd-h3\">Pro</p><p class=\"xm-zpp\"><b>€249</b>/month</p><p>500 prompts · daily tracking · 5 platforms · 5 seats · API</p><span class=\"xm-z-btn xm-a\">Start 14-day free trial</span></div><div class=\"xm-zp\"><p class=\"xm-hd xm-hd-h3\">Enterprise</p><p class=\"xm-zpp\"><b>From €900</b></p><p>Custom prompts · SSO · DPA · dedicated support</p><span class=\"xm-z-btn xm-ghost xm-a\">Talk to sales</span></div></div><p class=\"xm-s-meta\">{{pin:4}}Prices in EUR, excluding VAT · Monthly or annual billing · Cancel anytime from your account</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<div class=\"xm-zps\"><div class=\"xm-zp\"><p class=\"xm-hd xm-hd-h3\">Starter</p><p class=\"xm-zpp\"><b>£99</b>/month</p><p>100 prompts · weekly tracking · 3 platforms · 2 seats</p><span class=\"xm-z-btn xm-ghost xm-a\">Start 14-day free trial</span></div><div class=\"xm-zp xm-rec\"><span class=\"xm-zpb\">Most popular</span><p class=\"xm-hd xm-hd-h3\">Pro</p><p class=\"xm-zpp\"><b>£249</b>/month</p><p>500 prompts · daily tracking · 5 platforms · 5 seats · API</p><span class=\"xm-z-btn xm-a\">Start 14-day free trial</span></div><div class=\"xm-zp\"><p class=\"xm-hd xm-hd-h3\">Enterprise</p><p class=\"xm-zpp\"><b>From £900</b></p><p>Custom prompts · SSO · DPA · dedicated support</p><span class=\"xm-z-btn xm-ghost xm-a\">Talk to sales</span></div></div><p class=\"xm-s-meta\">{{pin:4}}Prices in GBP, excluding VAT · Monthly or annual billing · Cancel anytime from your account</p></div>"
    },
    {
     "id": "s-sec-2",
@@ -86,7 +86,7 @@
     "pins": [
      6
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">What happens if I go over?</p><p>Extra prompts cost €0.40 each per month. We email you at 80% and 100% of your limit and never charge overages without your approval.</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">What happens if I go over?</p><p>Extra prompts cost £0.40 each per month. We email you at 80% and 100% of your limit and never charge overages without your approval.</p></div>"
    },
    {
     "id": "s-sec-5",
@@ -94,7 +94,7 @@
     "pins": [
      7
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Example monthly costs</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Prompts a month</th><th>Best plan</th><th>How it adds up</th><th>Monthly cost</th></tr></thead><tbody><tr><td>100</td><td>Starter</td><td>Included</td><td><b>€99</b></td></tr><tr><td>300</td><td>Starter</td><td>€99 + 200 extra × €0.40</td><td><b>€179</b></td></tr><tr><td>500</td><td>Pro</td><td>Included</td><td><b>€249</b></td></tr><tr><td>800</td><td>Pro</td><td>€249 + 300 extra × €0.40</td><td><b>€369</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Monthly billing, prices in EUR excluding VAT. Annual billing saves 2 months.</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Example monthly costs</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Prompts a month</th><th>Best plan</th><th>How it adds up</th><th>Monthly cost</th></tr></thead><tbody><tr><td>100</td><td>Starter</td><td>Included</td><td><b>£99</b></td></tr><tr><td>300</td><td>Starter</td><td>£99 + 200 extra × £0.40</td><td><b>£179</b></td></tr><tr><td>500</td><td>Pro</td><td>Included</td><td><b>£249</b></td></tr><tr><td>800</td><td>Pro</td><td>£249 + 300 extra × £0.40</td><td><b>£369</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Monthly billing, prices in GBP excluding VAT. Annual billing saves 2 months.</p></div>"
    },
    {
     "id": "s-sec-6",
@@ -118,7 +118,7 @@
     "pins": [
      10
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:10}}<p>4.7 out of 5 from 310 reviews on an independent software review site · SOC 2 Type II report on request · EU data hosting</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:10}}<p>4.7 out of 5 from 310 reviews on an independent software review site · SOC 2 Type II report on request · UK and EU data hosting</p></div>"
    },
    {
     "id": "s-sec-9",

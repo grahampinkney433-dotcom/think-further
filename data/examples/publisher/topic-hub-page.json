@@ -95,7 +95,7 @@
     "pins": [
      7
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">How we work</p><p>Our advice comes from hands-on testing in our wash lab in Barcelona: four domestic machines, a conditioning room and a pilling tester. We buy what we test, and brands never see articles before publication. <span class=\"xm-a\">How we test clothing</span> · <span class=\"xm-a\">Editorial standards</span> · <span class=\"xm-a\">How we make money</span></p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">How we work</p><p>Our advice comes from hands-on testing in our wash lab in Manchester: four domestic machines, a conditioning room and a pilling tester. We buy what we test, and brands never see articles before publication. <span class=\"xm-a\">How we test clothing</span> · <span class=\"xm-a\">Editorial standards</span> · <span class=\"xm-a\">How we make money</span></p></div>"
    },
    {
     "id": "s-sec-6",
@@ -117,7 +117,7 @@
     "id": "s-foot",
     "type": "s-foot",
     "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media S.L. (fictional)</b><span>C/ Example 2, 08000 Barcelona</span><span>editors@ashdownreview.example</span></div></div>"
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
    }
   ]
  },

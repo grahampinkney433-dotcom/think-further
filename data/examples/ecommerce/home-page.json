@@ -34,7 +34,7 @@
     "id": "s-promo",
     "type": "s-promo",
     "pins": [],
-    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+    "html": "<div class=\"xm-s-promo\">Free delivery over £60 · Free 60-day returns · Carbon-neutral shipping</div>"
    },
    {
     "id": "s-head",
@@ -69,7 +69,7 @@
     "pins": [
      8
     ],
-    "html": "<div class=\"xm-usp\">{{pin:8}}<div><b>Free delivery over €60</b>1–3 days in Spain, 2–5 in the EU</div><div><b>Free 60-day returns</b>By post or pickup point</div><div><b>Pay your way</b>Cards, PayPal, Apple Pay</div><div><b>Certified organic cotton</b><a href=\"#xm-f\">See our certificates</a></div></div>"
+    "html": "<div class=\"xm-usp\">{{pin:8}}<div><b>Free delivery over £60</b>1–3 days in the UK, 3–6 to Ireland and Europe</div><div><b>Free 60-day returns</b>By post or pickup point</div><div><b>Pay your way</b>Cards, PayPal, Apple Pay</div><div><b>Certified organic cotton</b><a href=\"#xm-f\">See our certificates</a></div></div>"
    },
    {
     "id": "s-sec",
@@ -85,7 +85,7 @@
     "pins": [
      7
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Best sellers this month</p><div class=\"xm-grid xm-g4\"><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (312)</p><p class=\"xm-pr\">€59</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fell Top Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fell Top Hoodie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.8 (74)</p><p class=\"xm-pr\">€62</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Beanie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Beanie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (150)</p><p class=\"xm-pr\">€22</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Mug\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Mug</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (203)</p><p class=\"xm-pr\">€16</p></div></div></div></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Best sellers this month</p><div class=\"xm-grid xm-g4\"><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"{{go:ecommerce-product}}\">Fellside Hoodie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (312)</p><p class=\"xm-pr\">£59</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fell Top Hoodie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fell Top Hoodie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.8 (74)</p><p class=\"xm-pr\">£62</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Beanie\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Beanie</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.6 (150)</p><p class=\"xm-pr\">£22</p></div></div><div class=\"xm-pc xm-lm-article\"><img alt=\"Fellside Mug\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><div><p class=\"xm-hd xm-hd-h3\"><a href=\"#xm-p\">Fellside Mug</a></p><p><span aria-hidden=\"true\" class=\"xm-stars\">★★★★★</span> 4.7 (203)</p><p class=\"xm-pr\">£16</p></div></div></div></div>"
    },
    {
     "id": "s-sec-3",
@@ -105,7 +105,7 @@
     "id": "s-sec-5",
     "type": "s-sec",
     "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Gift ideas</p><div class=\"xm-z-chips\"><span class=\"xm-a\">Gifts under €25</span><span class=\"xm-a\">Team and conference gifts</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Kids' hoodies</span><span class=\"xm-a\">Sticker packs</span></div><p class=\"xm-s-meta\">Ordering 10 or more for a team? <a href=\"#xm-f\">Ask about team orders</a>: free embroidery of your logo on the sleeve from 25 pieces.</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Gift ideas</p><div class=\"xm-z-chips\"><span class=\"xm-a\">Gifts under £25</span><span class=\"xm-a\">Team and conference gifts</span><span class=\"xm-a\">Gift cards</span><span class=\"xm-a\">Kids' hoodies</span><span class=\"xm-a\">Sticker packs</span></div><p class=\"xm-s-meta\">Ordering 10 or more for a team? <a href=\"#xm-f\">Ask about team orders</a>: free embroidery of your logo on the sleeve from 25 pieces.</p></div>"
    },
    {
     "id": "s-sec-6",
@@ -121,13 +121,13 @@
     "pins": [
      11
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:11}}<div class=\"xm-about\"><div><p class=\"xm-hd xm-hd-h2\">About Calder & Fell</p><p>We make a small range of organic cotton clothing and gifts for the SEO and AI search community, designed in Madrid and made in Portugal. <a href=\"#xm-f\">Our story, team and suppliers</a></p></div></div></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:11}}<div class=\"xm-about\"><div><p class=\"xm-hd xm-hd-h2\">About Calder & Fell</p><p>We make a small range of organic cotton clothing and gifts for the SEO and AI search community, designed in Kendal and made in Portugal. <a href=\"#xm-f\">Our story, team and suppliers</a></p></div></div></div>"
    },
    {
     "id": "s-sec-8",
     "type": "s-sec",
     "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Where do you ship?</p><p class=\"xm-a\">Across the EU, plus the UK, Switzerland and Norway. Free delivery in Spain over €60. <a href=\"#xm-f\">Delivery and returns</a></p></div><div class=\"xm-qa\"><p class=\"xm-q\">How do your hoodies fit?</p><p class=\"xm-a\">True to size for 78% of reviewers, with a relaxed fit and slightly long sleeves. <a href=\"#xm-f\">Size guide</a></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Are they really organic?</p><p class=\"xm-a\">Yes. Every product page links its GOTS certificate.</p></div></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Where do you ship?</p><p class=\"xm-a\">Across the UK, plus Ireland, the EU, Switzerland and Norway. Free UK delivery over £60. <a href=\"#xm-f\">Delivery and returns</a></p></div><div class=\"xm-qa\"><p class=\"xm-q\">How do your hoodies fit?</p><p class=\"xm-a\">True to size for 78% of reviewers, with a relaxed fit and slightly long sleeves. <a href=\"#xm-f\">Size guide</a></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Are they really organic?</p><p class=\"xm-a\">Yes. Every product page links its GOTS certificate.</p></div></div>"
    },
    {
     "id": "s-sec-9",
@@ -141,7 +141,7 @@
     "pins": [
      12
     ],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\">{{pin:12}}<div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+    "html": "<div class=\"xm-s-foot xm-lm-footer\">{{pin:12}}<div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell Ltd (fictional)</b><span>1 Example Street, Kendal, United Kingdom</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
    }
   ]
  },

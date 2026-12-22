@@ -93,7 +93,7 @@
     "pins": [
      6
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Agency pricing</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Plan</th><th>Clients</th><th>Prompts</th><th>Price</th></tr></thead><tbody><tr><td>Agency 10</td><td>10</td><td>1,000</td><td>€449/month</td></tr><tr><td>Agency 25</td><td>25</td><td>2,500</td><td>€899/month</td></tr><tr><td>Agency custom</td><td>Unlimited</td><td>Custom</td><td>Talk to us</td></tr></tbody></table></div><p class=\"xm-s-meta\">Prices exclude VAT · Monthly or annual (2 months free)</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Agency pricing</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Plan</th><th>Clients</th><th>Prompts</th><th>Price</th></tr></thead><tbody><tr><td>Agency 10</td><td>10</td><td>1,000</td><td>£449/month</td></tr><tr><td>Agency 25</td><td>25</td><td>2,500</td><td>£899/month</td></tr><tr><td>Agency custom</td><td>Unlimited</td><td>Custom</td><td>Talk to us</td></tr></tbody></table></div><p class=\"xm-s-meta\">Prices exclude VAT · Monthly or annual (2 months free)</p></div>"
    },
    {
     "id": "s-sec-6",

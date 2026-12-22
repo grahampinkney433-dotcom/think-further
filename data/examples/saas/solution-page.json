@@ -92,7 +92,7 @@
     "pins": [
      6
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Manual checks vs a tracker</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th></th><th>Manual checks</th><th>Cairnlight</th></tr></thead><tbody><tr><th>Cost</th><td>Free, ~6 hours a month</td><td>From €99 a month</td></tr><tr><th>Repeatability</th><td>Low</td><td>Same prompts, same schedule</td></tr><tr><th>History</th><td>Screenshots</td><td>24 months of answers</td></tr><tr><th>Best when</th><td>Under 20 prompts</td><td>Over 50 prompts or several markets</td></tr></tbody></table></div></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Manual checks vs a tracker</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th></th><th>Manual checks</th><th>Cairnlight</th></tr></thead><tbody><tr><th>Cost</th><td>Free, ~6 hours a month</td><td>From £99 a month</td></tr><tr><th>Repeatability</th><td>Low</td><td>Same prompts, same schedule</td></tr><tr><th>History</th><td>Screenshots</td><td>24 months of answers</td></tr><tr><th>Best when</th><td>Under 20 prompts</td><td>Over 50 prompts or several markets</td></tr></tbody></table></div></div>"
    },
    {
     "id": "s-sec-6",

@@ -70,7 +70,7 @@
     "id": "s-sec-3",
     "type": "s-sec",
     "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><div class=\"xm-p-grid2\"><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h2\">Clothing care</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a> <span>2 Dec</span></li><li><span class=\"xm-a\">Fixing a stretched-out neckline</span> <span>20 Nov</span></li><li><span class=\"xm-a\">Is cold-water detergent worth it?</span> <span>14 Nov</span></li></ul><p><span class=\"xm-a\">All clothing care →</span></p></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h2\">Buying guides</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">The best rain jackets, tested in a rain room</span> <span>1 Dec</span></li><li><span class=\"xm-a\">The best washing machines under €600</span> <span>24 Nov</span></li><li><span class=\"xm-a\">The best merino base layers</span> <span>12 Nov</span></li></ul><p><span class=\"xm-a\">All buying guides →</span></p></div></div></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\"><div class=\"xm-p-grid2\"><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h2\">Clothing care</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a> <span>2 Dec</span></li><li><span class=\"xm-a\">Fixing a stretched-out neckline</span> <span>20 Nov</span></li><li><span class=\"xm-a\">Is cold-water detergent worth it?</span> <span>14 Nov</span></li></ul><p><span class=\"xm-a\">All clothing care →</span></p></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h2\">Buying guides</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">The best rain jackets, tested in a rain room</span> <span>1 Dec</span></li><li><span class=\"xm-a\">The best washing machines under £600</span> <span>24 Nov</span></li><li><span class=\"xm-a\">The best merino base layers</span> <span>12 Nov</span></li></ul><p><span class=\"xm-a\">All buying guides →</span></p></div></div></div>"
    },
    {
     "id": "s-sec-4",
@@ -108,7 +108,7 @@
     "id": "s-foot",
     "type": "s-foot",
     "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media S.L. (fictional)</b><span>C/ Example 2, 08000 Barcelona</span><span>editors@ashdownreview.example</span></div></div>"
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
    }
   ]
  },

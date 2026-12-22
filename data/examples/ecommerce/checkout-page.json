@@ -32,7 +32,7 @@
     "id": "s-promo",
     "type": "s-promo",
     "pins": [],
-    "html": "<div class=\"xm-s-promo\">Free delivery over €60 · Free 60-day returns · Carbon-neutral shipping</div>"
+    "html": "<div class=\"xm-s-promo\">Free delivery over £60 · Free 60-day returns · Carbon-neutral shipping</div>"
    },
    {
     "id": "s-head",
@@ -69,13 +69,13 @@
      8,
      9
     ],
-    "html": "<div class=\"xm-plp\">\n<p class=\"xm-co-demo\">Demo checkout: it doesn't submit orders or collect payment details. The fields show sample values.</p>\n<div class=\"xm-co-form xm-lm-form\">{{pin:3}}\n<label>Email <input data-autocomplete=\"email\" disabled=\"\" readonly=\"\" tabindex=\"-1\" type=\"email\" value=\"ana@example.com\"/></label>\n<label>Postcode <input data-autocomplete=\"postal-code\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"28010\"/></label>\n<label>Street and number <input aria-describedby=\"xm-co-err-street\" aria-invalid=\"true\" data-autocomplete=\"address-line1\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"Calle Ejemplo\"/></label>\n<p class=\"xm-co-err\" id=\"xm-co-err-street\">Please enter a house number so the courier can find you.</p>\n<fieldset class=\"xm-co-ship\">{{pin:4}}<legend>Delivery</legend><label><input checked=\"\" disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Standard · Tue 15 Dec · €3.90</label><label><input disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Express · Mon 14 Dec · €6.90</label><p class=\"xm-s-meta\">Free standard delivery on orders over €60.</p></fieldset>\n<p class=\"xm-co-guest\">{{pin:5}}Checking out as a guest · <span class=\"xm-a\">Log in</span> (optional)</p>\n<fieldset class=\"xm-co-ship\"><legend>Payment (next step)</legend><p class=\"xm-s-meta\">Card (Visa, Mastercard, Amex), PayPal, Apple Pay, Google Pay or Bizum. Payments are processed securely by our payment provider; we never see your full card number.</p></fieldset>\n<p class=\"xm-s-meta\">Need help? Live chat or +34 900 000 000 (fictional), Mon–Fri 9:00–18:00 CET.</p>\n</div>\n<div class=\"xm-co-sum xm-lm-aside\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Order summary</p><div class=\"xm-co-item\"><img alt=\"Fellside Hoodie, navy\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><span>Fellside Hoodie · Navy · M<br/><b>€59.00</b></span></div>\n<p>Subtotal <b>€59.00</b></p><p>Delivery <b id=\"xm-co-del\">€3.90</b></p><p>VAT (21%, included) <b id=\"xm-co-vat\">€10.92</b></p><p class=\"xm-co-tot\">Total <b id=\"xm-co-tot\">€62.90</b></p>\n<p class=\"xm-co-ret\">{{pin:7}}Free 60-day returns · <span class=\"xm-a\">Terms</span> · <span class=\"xm-a\">Privacy</span></p>\n{{pin:8}}<span class=\"xm-s-add xm-btn-like\" id=\"xm-co-pay\" type=\"button\">Pay €62.90</span>\n<p class=\"xm-s-meta\">{{pin:9}}You won't be charged twice if you refresh. We'll email your order number right away.</p></div>\n</div>"
+    "html": "<div class=\"xm-plp\">\n<p class=\"xm-co-demo\">Demo checkout: it doesn't submit orders or collect payment details. The fields show sample values.</p>\n<div class=\"xm-co-form xm-lm-form\">{{pin:3}}\n<label>Email <input data-autocomplete=\"email\" disabled=\"\" readonly=\"\" tabindex=\"-1\" type=\"email\" value=\"ana@example.com\"/></label>\n<label>Postcode <input data-autocomplete=\"postal-code\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"LA9 4AA\"/></label>\n<label>Street and number <input aria-describedby=\"xm-co-err-street\" aria-invalid=\"true\" data-autocomplete=\"address-line1\" disabled=\"\" readonly=\"\" tabindex=\"-1\" value=\"Example Road\"/></label>\n<p class=\"xm-co-err\" id=\"xm-co-err-street\">Please enter a house number so the courier can find you.</p>\n<fieldset class=\"xm-co-ship\">{{pin:4}}<legend>Delivery</legend><label><input checked=\"\" disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Standard · Tue 15 Dec · £3.90</label><label><input disabled=\"\" name=\"d\" tabindex=\"-1\" type=\"radio\"/> Express · Mon 14 Dec · £6.90</label><p class=\"xm-s-meta\">Free standard delivery on orders over £60.</p></fieldset>\n<p class=\"xm-co-guest\">{{pin:5}}Checking out as a guest · <span class=\"xm-a\">Log in</span> (optional)</p>\n<fieldset class=\"xm-co-ship\"><legend>Payment (next step)</legend><p class=\"xm-s-meta\">Card (Visa, Mastercard, Amex), PayPal, Apple Pay or Google Pay. Payments are processed securely by our payment provider; we never see your full card number.</p></fieldset>\n<p class=\"xm-s-meta\">Need help? Live chat or 0800 000 0000 (fictional), Mon–Fri 9:00–18:00 UK time.</p>\n</div>\n<div class=\"xm-co-sum xm-lm-aside\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Order summary</p><div class=\"xm-co-item\"><img alt=\"Fellside Hoodie, navy\" height=\"800\" loading=\"lazy\" src=\"{{ph}}\" width=\"800\"/><span>Fellside Hoodie · Navy · M<br/><b>£59.00</b></span></div>\n<p>Subtotal <b>£59.00</b></p><p>Delivery <b id=\"xm-co-del\">£3.90</b></p><p>VAT (20%, included) <b id=\"xm-co-vat\">£10.48</b></p><p class=\"xm-co-tot\">Total <b id=\"xm-co-tot\">£62.90</b></p>\n<p class=\"xm-co-ret\">{{pin:7}}Free 60-day returns · <span class=\"xm-a\">Terms</span> · <span class=\"xm-a\">Privacy</span></p>\n{{pin:8}}<span class=\"xm-s-add xm-btn-like\" id=\"xm-co-pay\" type=\"button\">Pay £62.90</span>\n<p class=\"xm-s-meta\">{{pin:9}}You won't be charged twice if you refresh. We'll email your order number right away.</p></div>\n</div>"
    },
    {
     "id": "s-foot",
     "type": "s-foot",
     "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell S.L. (fictional)</b><span>C/ Example 1, 28000 Madrid, Spain</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Help</b><a href=\"{{go:ecommerce-returns}}\">Delivery</a><a href=\"{{go:ecommerce-returns}}\">Returns and refunds</a><a href=\"#xm-f\">Size guides</a><a href=\"#xm-f\">Contact us</a></div>\n<div><b>About</b><a href=\"#xm-f\">About Calder & Fell</a><a href=\"#xm-f\">Sustainability report</a><a href=\"#xm-f\">Store reviews</a><a href=\"#xm-f\">Careers</a></div>\n<div><b>Guides</b><a href=\"{{go:ecommerce-guide}}\">How to choose a hoodie</a><a href=\"#xm-f\">Hoodie care guide</a><a href=\"#xm-f\">Gifts for SEOs</a></div>\n<div><b>Calder & Fell Ltd (fictional)</b><span>1 Example Street, Kendal, United Kingdom</span><span>hello@calderandfell.example</span><span>Secure payment: cards, PayPal, Apple Pay</span></div></div>"
    }
   ]
  },
@@ -263,8 +263,8 @@
    "legal": false,
    "sources": [
     {
-     "title": "EU: Consumer Rights Directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+     "title": "UK: Consumer Contracts Regulations 2013, Schedule 2 (information for distance contracts)",
+     "url": "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
     },
     {
      "title": "Google: Merchant listing structured data",
@@ -272,7 +272,8 @@
     }
    ],
    "assessable": false,
-   "check_id": null
+   "check_id": null,
+   "adapted": "Adapted for UK law by Alugence. The original cites EU and Spanish consumer law."
   },
   {
    "id": "ecommerce-checkout-05",
@@ -329,7 +330,7 @@
    "element": "A summary with the final total",
    "short": "Order summary with the final total",
    "anchor": "plp",
-   "why": "EU consumer law requires the total price, including taxes and delivery, to be shown before the order is placed.",
+   "why": "UK consumer law requires the total price, including taxes and delivery costs, to be given before the order is placed.",
    "how": "Show items, variant, delivery, taxes and the final total; recheck price and stock before payment.",
    "helps": [
     "AI agents"
@@ -348,11 +349,19 @@
    "evidence": [
     {
      "badge": "law-regulation",
-     "text": "EU: show the total price, including taxes and delivery, before the order is placed.",
+     "text": "UK: give the total price including taxes, and any delivery costs, before the consumer is bound by the order (Consumer Contracts Regulations 2013, regulation 13 and Schedule 2).",
      "sources": [
       {
-       "title": "EU: Consumer Rights Directive",
-       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+       "title": "UK: Consumer Contracts Regulations 2013, regulation 13 (information before a distance contract)",
+       "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/13"
+      },
+      {
+       "title": "UK: Consumer Contracts Regulations 2013, Schedule 2 (information for distance contracts)",
+       "url": "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+      },
+      {
+       "title": "GOV.UK: Online and distance selling for businesses",
+       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
       }
      ]
     },
@@ -377,12 +386,21 @@
    "legal": true,
    "sources": [
     {
-     "title": "EU: Consumer Rights Directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+     "title": "UK: Consumer Contracts Regulations 2013, regulation 13 (information before a distance contract)",
+     "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/13"
+    },
+    {
+     "title": "UK: Consumer Contracts Regulations 2013, Schedule 2 (information for distance contracts)",
+     "url": "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+    },
+    {
+     "title": "GOV.UK: Online and distance selling for businesses",
+     "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
     }
    ],
    "assessable": false,
-   "check_id": null
+   "check_id": null,
+   "adapted": "Adapted for UK law by Alugence. The original cites EU and Spanish consumer law."
   },
   {
    "id": "ecommerce-checkout-07",
@@ -409,11 +427,15 @@
    "evidence": [
     {
      "badge": "law-regulation",
-     "text": "EU: give the main terms, including returns and withdrawal, before the order.",
+     "text": "UK: give the main terms before the order, including how and when the customer can cancel (Consumer Contracts Regulations 2013, Schedule 2).",
      "sources": [
       {
-       "title": "EU: Consumer Rights Directive",
-       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+       "title": "UK: Consumer Contracts Regulations 2013, Schedule 2 (information for distance contracts)",
+       "url": "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+      },
+      {
+       "title": "GOV.UK: Online and distance selling for businesses",
+       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
       }
      ]
     },
@@ -443,8 +465,12 @@
    "legal": true,
    "sources": [
     {
-     "title": "EU: Consumer Rights Directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+     "title": "UK: Consumer Contracts Regulations 2013, Schedule 2 (information for distance contracts)",
+     "url": "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+    },
+    {
+     "title": "GOV.UK: Online and distance selling for businesses",
+     "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
     },
     {
      "title": "Google: Merchant return policy structured data",
@@ -452,7 +478,8 @@
     }
    ],
    "assessable": false,
-   "check_id": null
+   "check_id": null,
+   "adapted": "Adapted for UK law by Alugence. The original cites EU and Spanish consumer law."
   },
   {
    "id": "ecommerce-checkout-08",
@@ -460,8 +487,8 @@
    "element": "One clear final action that states the amount",
    "short": "One clear final action",
    "anchor": "plp",
-   "why": "An unambiguous final button reduces mistakes and makes approval explicit. In the EU, the order button must make clear that it means an obligation to pay.",
-   "how": "Use a single button that states the action and amount (\"Pay €62.90\"), and update it with the total when the delivery method changes; keep preparing and approving separate.",
+   "why": "An unambiguous final button reduces mistakes and makes approval explicit. In the UK, the order button must make clear that placing the order means an obligation to pay.",
+   "how": "Use a single button that states the action and amount (\"Pay £62.90\"), and update it with the total when the delivery method changes; keep preparing and approving separate.",
    "helps": [
     "AI agents"
    ],
@@ -479,17 +506,21 @@
    "evidence": [
     {
      "badge": "law-regulation",
-     "text": "EU: the order button must make clear that it means an obligation to pay.",
+     "text": "UK: label the order button \"order with obligation to pay\" or with similarly clear wording, such as \"Pay now\" (Consumer Contracts Regulations 2013, regulation 14).",
      "sources": [
       {
-       "title": "EU: Consumer Rights Directive",
-       "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+       "title": "UK: Consumer Contracts Regulations 2013, regulation 14 (\"order with obligation to pay\")",
+       "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/14"
+      },
+      {
+       "title": "GOV.UK: Online and distance selling for businesses",
+       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
       }
      ]
     },
     {
      "badge": "web-standard",
-     "text": "A single, clearly labeled button is easier to use with assistive technology.",
+     "text": "A single, clearly labelled button is easier to use with assistive technology.",
      "sources": [
       {
        "title": "W3C: WCAG 2.2",
@@ -518,8 +549,12 @@
    "legal": true,
    "sources": [
     {
-     "title": "EU: Consumer Rights Directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+     "title": "UK: Consumer Contracts Regulations 2013, regulation 14 (\"order with obligation to pay\")",
+     "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/14"
+    },
+    {
+     "title": "GOV.UK: Online and distance selling for businesses",
+     "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
     },
     {
      "title": "W3C: WCAG 2.2",
@@ -527,7 +562,8 @@
     }
    ],
    "assessable": false,
-   "check_id": null
+   "check_id": null,
+   "adapted": "Adapted for UK law by Alugence. The original cites EU and Spanish consumer law."
   },
   {
    "id": "ecommerce-checkout-09",

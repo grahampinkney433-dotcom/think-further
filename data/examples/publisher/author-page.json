@@ -57,7 +57,7 @@
      3,
      4
     ],
-    "html": "<div class=\"xm-p-author xm-lm-section\">\n\n<div>{{pin:2}}<p class=\"xm-hd xm-hd-h1\">Ana López</p><p class=\"xm-p-dek\">Senior editor, clothing care · Textile engineer · Barcelona</p>\n<p>{{pin:3}}Ana spent 12 years testing garments for durability at a European textile lab before joining The Ashdown Review in 2022. She holds an MSc in Textile Engineering and has run more than 300 wash tests for our reviews.</p>\n<p>At the lab she led colour-fastness and pilling testing for clothing brands and retailers, and co-wrote the lab's internal method for testing knitwear. At The Ashdown Review she designs our wash tests, edits the clothing care section and reviews every care guide before it's published.</p>\n<p class=\"xm-z-chips\">{{pin:4}}<span class=\"xm-a\">LinkedIn</span><span class=\"xm-a\">Conference talks</span><span class=\"xm-a\">Published papers</span><span class=\"xm-a\">Textile Institute member profile</span></p></div></div>"
+    "html": "<div class=\"xm-p-author xm-lm-section\">\n\n<div>{{pin:2}}<p class=\"xm-hd xm-hd-h1\">Ana López</p><p class=\"xm-p-dek\">Senior editor, clothing care · Textile engineer · Manchester</p>\n<p>{{pin:3}}Ana spent 12 years testing garments for durability at a European textile lab before joining The Ashdown Review in 2022. She holds an MSc in Textile Engineering and has run more than 300 wash tests for our reviews.</p>\n<p>At the lab she led colour-fastness and pilling testing for clothing brands and retailers, and co-wrote the lab's internal method for testing knitwear. At The Ashdown Review she designs our wash tests, edits the clothing care section and reviews every care guide before it's published.</p>\n<p class=\"xm-z-chips\">{{pin:4}}<span class=\"xm-a\">LinkedIn</span><span class=\"xm-a\">Conference talks</span><span class=\"xm-a\">Published papers</span><span class=\"xm-a\">Textile Institute member profile</span></p></div></div>"
    },
    {
     "id": "s-sec",
@@ -115,7 +115,7 @@
     "id": "s-foot",
     "type": "s-foot",
     "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media S.L. (fictional)</b><span>C/ Example 2, 08000 Barcelona</span><span>editors@ashdownreview.example</span></div></div>"
+    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
    }
   ]
  },

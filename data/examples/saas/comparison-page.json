@@ -72,7 +72,7 @@
     "pins": [
      5
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Feature comparison</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl xm-cmp\"><thead><tr><th></th><th class=\"xm-cur\">Cairnlight</th><th>Glimmetrics</th></tr></thead><tbody>\n<tr><th>Platforms</th><td class=\"xm-cur\">5</td><td>3 (ChatGPT, Perplexity, AI Overviews)</td></tr><tr><th>Countries</th><td class=\"xm-cur\">14</td><td>5</td></tr><tr><th>Tracking frequency</th><td class=\"xm-cur\">Daily or weekly</td><td>Weekly</td></tr><tr><th>Runs per prompt</th><td class=\"xm-cur\">3 or more, reported as a range</td><td>1</td></tr><tr><th>Starting price</th><td class=\"xm-cur\">€99/month</td><td><b>€59/month</b></td></tr><tr><th>Free plan</th><td class=\"xm-cur\">No (14-day trial)</td><td><b>Yes, 10 prompts</b></td></tr><tr><th>White-label reports</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>Accuracy alerts</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>API</th><td class=\"xm-cur\">Yes</td><td>Yes</td></tr><tr><th>Browser extension</th><td class=\"xm-cur\">No</td><td><b>Yes</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Sources: <span class=\"xm-a\">Glimmetrics pricing</span>, <span class=\"xm-a\">Glimmetrics docs</span>, checked 1 Dec 2026. Prices exclude VAT.</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Feature comparison</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl xm-cmp\"><thead><tr><th></th><th class=\"xm-cur\">Cairnlight</th><th>Glimmetrics</th></tr></thead><tbody>\n<tr><th>Platforms</th><td class=\"xm-cur\">5</td><td>3 (ChatGPT, Perplexity, AI Overviews)</td></tr><tr><th>Countries</th><td class=\"xm-cur\">14</td><td>5</td></tr><tr><th>Tracking frequency</th><td class=\"xm-cur\">Daily or weekly</td><td>Weekly</td></tr><tr><th>Runs per prompt</th><td class=\"xm-cur\">3 or more, reported as a range</td><td>1</td></tr><tr><th>Starting price</th><td class=\"xm-cur\">£99/month</td><td><b>£59/month</b></td></tr><tr><th>Free plan</th><td class=\"xm-cur\">No (14-day trial)</td><td><b>Yes, 10 prompts</b></td></tr><tr><th>White-label reports</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>Accuracy alerts</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>API</th><td class=\"xm-cur\">Yes</td><td>Yes</td></tr><tr><th>Browser extension</th><td class=\"xm-cur\">No</td><td><b>Yes</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Sources: <span class=\"xm-a\">Glimmetrics pricing</span>, <span class=\"xm-a\">Glimmetrics docs</span>, checked 1 Dec 2026. Prices exclude VAT.</p></div>"
    },
    {
     "id": "s-sec-3",
@@ -94,7 +94,7 @@
     "pins": [
      7
     ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Price for 500 prompts</p><div class=\"xm-z-bars\"><div><span>Cairnlight Pro</span><i></i><b>€249</b></div><div><span>Glimmetrics Growth</span><i></i><b>€299</b></div></div><p class=\"xm-s-meta\">Monthly list prices, 1 Dec 2026.</p></div>"
+    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Price for 500 prompts</p><div class=\"xm-z-bars\"><div><span>Cairnlight Pro</span><i></i><b>£249</b></div><div><span>Glimmetrics Growth</span><i></i><b>£299</b></div></div><p class=\"xm-s-meta\">Monthly list prices, 1 Dec 2026.</p></div>"
    },
    {
     "id": "s-sec-6",

@@ -1,634 +1,634 @@
 {
- "key": "saas-comparison",
- "sector": "saas",
- "slug": "comparison-page",
- "order": 15,
- "page_type": "comparison",
- "title": "Comparison page",
- "summary": "A fair, sourced and lawful \"X vs Y\" page.",
- "label_count": 12,
- "source": {
-  "url": "https://examples.seofomo.co/saas/comparison-page/",
-  "title": "SaaS Comparison Page Example for SEO &amp; AI Search | SEOFOMO",
-  "description": "A fair, sourced and lawful &quot;X vs Y&quot; page. An annotated saas comparison page with 12 labeled elements: why each matters, how to do it and the official sources.",
-  "checked": "2026-12-13"
- },
- "brand": {
-  "name": "Cairnlight",
-  "domain": "cairnlight.example",
-  "what": "a software tool that tracks AI search visibility"
- },
- "mock": {
-  "url": "https://cairnlight.example/compare/cairnlight-vs-glimmetrics/",
-  "blocks": [
-   {
-    "id": "url-bar",
-    "type": "url-bar",
-    "pins": [],
-    "html": "",
-    "url": "https://cairnlight.example/compare/cairnlight-vs-glimmetrics/"
-   },
-   {
-    "id": "z-promo",
-    "type": "z-promo",
-    "pins": [],
-    "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
-   },
-   {
-    "id": "z-head",
-    "type": "z-head",
-    "pins": [],
-    "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Compare</span><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
-   },
-   {
-    "id": "page-wide",
-    "type": "page-wide",
-    "pins": [
-     1,
-     12
-    ],
-    "html": ""
-   },
-   {
-    "id": "z-hero",
-    "type": "z-hero",
-    "pins": [
-     2,
-     3
-    ],
-    "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div>{{pin:2}}<p class=\"xm-z-eyebrow\">Compare</p><p class=\"xm-hd xm-hd-h1\">Cairnlight vs Glimmetrics: which AI visibility tracker fits your team?</p>\n<p class=\"xm-s-meta\">{{pin:3}}Written by the Cairnlight team (we make Cairnlight) · Facts checked against Glimmetrics' public pages on 1 Dec 2026 · <span class=\"xm-a\">Suggest a correction</span></p>\n<p>Both tools track how AI platforms answer your prompts. They differ in coverage, price and reporting. This page sets out the differences as fairly as we can, including where Glimmetrics is the better choice.</p></div></div>"
-   },
-   {
-    "id": "s-sec",
-    "type": "s-sec",
-    "pins": [
-     4
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<div class=\"xm-z-verdict\"><div><b>Choose Cairnlight if</b>you need daily tracking in many countries and white-label reports.</div><div><b>Choose Glimmetrics if</b>you need a lower entry price and mainly track ChatGPT in English.</div></div></div>"
-   },
-   {
-    "id": "s-sec-2",
-    "type": "s-sec",
-    "pins": [
-     5
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Feature comparison</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl xm-cmp\"><thead><tr><th></th><th class=\"xm-cur\">Cairnlight</th><th>Glimmetrics</th></tr></thead><tbody>\n<tr><th>Platforms</th><td class=\"xm-cur\">5</td><td>3 (ChatGPT, Perplexity, AI Overviews)</td></tr><tr><th>Countries</th><td class=\"xm-cur\">14</td><td>5</td></tr><tr><th>Tracking frequency</th><td class=\"xm-cur\">Daily or weekly</td><td>Weekly</td></tr><tr><th>Runs per prompt</th><td class=\"xm-cur\">3 or more, reported as a range</td><td>1</td></tr><tr><th>Starting price</th><td class=\"xm-cur\">£99/month</td><td><b>£59/month</b></td></tr><tr><th>Free plan</th><td class=\"xm-cur\">No (14-day trial)</td><td><b>Yes, 10 prompts</b></td></tr><tr><th>White-label reports</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>Accuracy alerts</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>API</th><td class=\"xm-cur\">Yes</td><td>Yes</td></tr><tr><th>Browser extension</th><td class=\"xm-cur\">No</td><td><b>Yes</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Sources: <span class=\"xm-a\">Glimmetrics pricing</span>, <span class=\"xm-a\">Glimmetrics docs</span>, checked 1 Dec 2026. Prices exclude VAT.</p></div>"
-   },
-   {
-    "id": "s-sec-3",
-    "type": "s-sec",
-    "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Coverage</p><p>Cairnlight tracks five platforms in 14 countries; Glimmetrics tracks three platforms in five countries, all in English. If your customers are mostly in the US and UK and use ChatGPT, Glimmetrics covers the essentials. If you sell in several European or Latin American markets, or need Google AI Mode and Copilot, Cairnlight covers more.</p><p class=\"xm-hd xm-hd-h2\">Data quality</p><p>AI answers vary between runs. Cairnlight runs every prompt at least three times and reports the share of runs in which you appear; Glimmetrics records one run per prompt, which is simpler to read but more affected by chance.</p><p class=\"xm-hd xm-hd-h2\">Reporting</p><p>Cairnlight includes white-label PDF reports and a Looker Studio connector. Glimmetrics offers CSV exports and an API, which suits teams that build their own dashboards.</p></div>"
-   },
-   {
-    "id": "s-sec-4",
-    "type": "s-sec",
-    "pins": [
-     6
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Where Glimmetrics is stronger</p><ul><li>Lower starting price and a free plan for small sites.</li><li>Simpler interface if you only need a handful of prompts.</li><li>Browser extension for quick one-off checks.</li></ul></div>"
-   },
-   {
-    "id": "s-sec-5",
-    "type": "s-sec",
-    "pins": [
-     7
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Price for 500 prompts</p><div class=\"xm-z-bars\"><div><span>Cairnlight Pro</span><i></i><b>£249</b></div><div><span>Glimmetrics Growth</span><i></i><b>£299</b></div></div><p class=\"xm-s-meta\">Monthly list prices, 1 Dec 2026.</p></div>"
-   },
-   {
-    "id": "s-sec-6",
-    "type": "s-sec",
-    "pins": [
-     8
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p>What users say on an independent software review site: Cairnlight 4.7 (310 reviews) · Glimmetrics 4.5 (180 reviews) · <span class=\"xm-a\">Read both</span></p></div>"
-   },
-   {
-    "id": "s-sec-7",
-    "type": "s-sec",
-    "pins": [
-     9
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:9}}<p class=\"xm-hd xm-hd-h2\">Switching from Glimmetrics</p><ol class=\"xm-z-steps\"><li><b>Export</b>Download prompts as CSV.</li><li><b>Import</b>Map prompt groups and markets.</li><li><b>Compare</b>Run both for two weeks.</li></ol></div>"
-   },
-   {
-    "id": "s-sec-8",
-    "type": "s-sec",
-    "pins": [
-     10
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:10}}<div class=\"xm-qa\"><p class=\"xm-q\">Is Glimmetrics cheaper?</p><p class=\"xm-a\">For small prompt sets, yes. Above about 400 prompts, Cairnlight costs less per prompt.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Can I use both?</p><p class=\"xm-a\">Yes. Some teams use Glimmetrics' extension for quick checks and Cairnlight for reporting.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Will my history transfer?</p><p class=\"xm-a\">Prompts transfer by CSV. Past answers stay in Glimmetrics, so export them before you cancel.</p></div></div>"
-   },
-   {
-    "id": "s-sec-9",
-    "type": "s-sec",
-    "pins": [
-     11
-    ],
-    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:11}}<p>Other comparisons: <span class=\"xm-a\">Cairnlight vs Querylark</span> · <span class=\"xm-a\">Best AI visibility trackers</span> · <span class=\"xm-a\">Manual checks vs a tracker</span></p></div>"
-   },
-   {
-    "id": "s-foot",
-    "type": "s-foot",
-    "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><span class=\"xm-a\">Compare</span></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
-   }
-  ]
- },
- "example_markup": [],
- "labels": [
-  {
-   "id": "saas-comparison-01",
-   "number": 1,
-   "element": "A descriptive comparison URL",
-   "short": "Descriptive comparison URL",
-   "anchor": "page-wide",
-   "why": "People search and ask for \"X vs Y\" directly. A clear URL and page per pair matches that.",
-   "how": "Use /compare/cairnlight-vs-glimmetrics/ and keep it updated rather than publishing new versions.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A06",
-     "url": "https://checklists.seofomo.co/agentic/#A06"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: URL structure best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-02",
-   "number": 2,
-   "element": "A neutral H1 that frames the choice",
-   "short": "Neutral, descriptive H1",
-   "anchor": "z-hero",
-   "why": "A fair framing (\"which fits your team\") is more credible than \"why we win\" and more likely to be cited.",
-   "how": "Name both products and the decision in the H1; avoid superlatives you can't prove.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C01",
-     "url": "https://checklists.seofomo.co/agentic/#C01"
+    "key": "saas-comparison",
+    "sector": "saas",
+    "slug": "comparison-page",
+    "order": 15,
+    "page_type": "comparison",
+    "title": "Comparison page",
+    "summary": "A fair, sourced and lawful \"X vs Y\" page.",
+    "label_count": 12,
+    "source": {
+        "url": "https://examples.seofomo.co/saas/comparison-page/",
+        "title": "SaaS Comparison Page Example for SEO &amp; AI Search | SEOFOMO",
+        "description": "A fair, sourced and lawful &quot;X vs Y&quot; page. An annotated saas comparison page with 12 labeled elements: why each matters, how to do it and the official sources.",
+        "checked": "2026-12-13"
     },
-    {
-     "title": "Agentic check G02",
-     "url": "https://checklists.seofomo.co/agentic/#G02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-03",
-   "number": 3,
-   "element": "Who wrote it, a disclosure and a check date",
-   "short": "Author, disclosure and date",
-   "anchor": "z-hero",
-   "why": "Readers and AI systems need to know a vendor wrote it and when facts were verified.",
-   "how": "State that you make one of the products, show the date facts were checked and offer a corrections route.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
+    "brand": {
+        "name": "Cairnlight",
+        "domain": "cairnlight.example",
+        "what": "a software tool that tracks AI search visibility"
     },
-    {
-     "title": "Agentic check C04",
-     "url": "https://checklists.seofomo.co/agentic/#C04"
+    "mock": {
+        "url": "https://cairnlight.example/compare/cairnlight-vs-glimmetrics/",
+        "blocks": [
+            {
+                "id": "url-bar",
+                "type": "url-bar",
+                "pins": [],
+                "html": "",
+                "url": "https://cairnlight.example/compare/cairnlight-vs-glimmetrics/"
+            },
+            {
+                "id": "z-promo",
+                "type": "z-promo",
+                "pins": [],
+                "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
+            },
+            {
+                "id": "z-head",
+                "type": "z-head",
+                "pins": [],
+                "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Compare</span><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
+            },
+            {
+                "id": "page-wide",
+                "type": "page-wide",
+                "pins": [
+                    1,
+                    12
+                ],
+                "html": ""
+            },
+            {
+                "id": "z-hero",
+                "type": "z-hero",
+                "pins": [
+                    2,
+                    3
+                ],
+                "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div>{{pin:2}}<p class=\"xm-z-eyebrow\">Compare</p><p class=\"xm-hd xm-hd-h1\">Cairnlight vs Glimmetrics: which AI visibility tracker fits your team?</p>\n<p class=\"xm-s-meta\">{{pin:3}}Written by the Cairnlight team (we make Cairnlight) · Facts checked against Glimmetrics' public pages on 1 Dec 2026 · <span class=\"xm-a\">Suggest a correction</span></p>\n<p>Both tools track how AI platforms answer your prompts. They differ in coverage, price and reporting. This page sets out the differences as fairly as we can, including where Glimmetrics is the better choice.</p></div></div>"
+            },
+            {
+                "id": "s-sec",
+                "type": "s-sec",
+                "pins": [
+                    4
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<div class=\"xm-z-verdict\"><div><b>Choose Cairnlight if</b>you need daily tracking in many countries and white-label reports.</div><div><b>Choose Glimmetrics if</b>you need a lower entry price and mainly track ChatGPT in English.</div></div></div>"
+            },
+            {
+                "id": "s-sec-2",
+                "type": "s-sec",
+                "pins": [
+                    5
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Feature comparison</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl xm-cmp\"><thead><tr><th></th><th class=\"xm-cur\">Cairnlight</th><th>Glimmetrics</th></tr></thead><tbody>\n<tr><th>Platforms</th><td class=\"xm-cur\">5</td><td>3 (ChatGPT, Perplexity, AI Overviews)</td></tr><tr><th>Countries</th><td class=\"xm-cur\">14</td><td>5</td></tr><tr><th>Tracking frequency</th><td class=\"xm-cur\">Daily or weekly</td><td>Weekly</td></tr><tr><th>Runs per prompt</th><td class=\"xm-cur\">3 or more, reported as a range</td><td>1</td></tr><tr><th>Starting price</th><td class=\"xm-cur\">£99/month</td><td><b>£59/month</b></td></tr><tr><th>Free plan</th><td class=\"xm-cur\">No (14-day trial)</td><td><b>Yes, 10 prompts</b></td></tr><tr><th>White-label reports</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>Accuracy alerts</th><td class=\"xm-cur\">Yes</td><td>No</td></tr><tr><th>API</th><td class=\"xm-cur\">Yes</td><td>Yes</td></tr><tr><th>Browser extension</th><td class=\"xm-cur\">No</td><td><b>Yes</b></td></tr></tbody></table></div><p class=\"xm-s-meta\">Sources: <span class=\"xm-a\">Glimmetrics pricing</span>, <span class=\"xm-a\">Glimmetrics docs</span>, checked 1 Dec 2026. Prices exclude VAT.</p></div>"
+            },
+            {
+                "id": "s-sec-3",
+                "type": "s-sec",
+                "pins": [],
+                "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Coverage</p><p>Cairnlight tracks five platforms in 14 countries; Glimmetrics tracks three platforms in five countries, all in English. If your customers are mostly in the US and UK and use ChatGPT, Glimmetrics covers the essentials. If you sell in several European or Latin American markets, or need Google AI Mode and Copilot, Cairnlight covers more.</p><p class=\"xm-hd xm-hd-h2\">Data quality</p><p>AI answers vary between runs. Cairnlight runs every prompt at least three times and reports the share of runs in which you appear; Glimmetrics records one run per prompt, which is simpler to read but more affected by chance.</p><p class=\"xm-hd xm-hd-h2\">Reporting</p><p>Cairnlight includes white-label PDF reports and a Looker Studio connector. Glimmetrics offers CSV exports and an API, which suits teams that build their own dashboards.</p></div>"
+            },
+            {
+                "id": "s-sec-4",
+                "type": "s-sec",
+                "pins": [
+                    6
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Where Glimmetrics is stronger</p><ul><li>Lower starting price and a free plan for small sites.</li><li>Simpler interface if you only need a handful of prompts.</li><li>Browser extension for quick one-off checks.</li></ul></div>"
+            },
+            {
+                "id": "s-sec-5",
+                "type": "s-sec",
+                "pins": [
+                    7
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Price for 500 prompts</p><div class=\"xm-z-bars\"><div><span>Cairnlight Pro</span><i></i><b>£249</b></div><div><span>Glimmetrics Growth</span><i></i><b>£299</b></div></div><p class=\"xm-s-meta\">Monthly list prices, 1 Dec 2026.</p></div>"
+            },
+            {
+                "id": "s-sec-6",
+                "type": "s-sec",
+                "pins": [
+                    8
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p>What users say on an independent software review site: Cairnlight 4.7 (310 reviews) · Glimmetrics 4.5 (180 reviews) · <span class=\"xm-a\">Read both</span></p></div>"
+            },
+            {
+                "id": "s-sec-7",
+                "type": "s-sec",
+                "pins": [
+                    9
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:9}}<p class=\"xm-hd xm-hd-h2\">Switching from Glimmetrics</p><ol class=\"xm-z-steps\"><li><b>Export</b>Download prompts as CSV.</li><li><b>Import</b>Map prompt groups and markets.</li><li><b>Compare</b>Run both for two weeks.</li></ol></div>"
+            },
+            {
+                "id": "s-sec-8",
+                "type": "s-sec",
+                "pins": [
+                    10
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:10}}<div class=\"xm-qa\"><p class=\"xm-q\">Is Glimmetrics cheaper?</p><p class=\"xm-a\">For small prompt sets, yes. Above about 400 prompts, Cairnlight costs less per prompt.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Can I use both?</p><p class=\"xm-a\">Yes. Some teams use Glimmetrics' extension for quick checks and Cairnlight for reporting.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Will my history transfer?</p><p class=\"xm-a\">Prompts transfer by CSV. Past answers stay in Glimmetrics, so export them before you cancel.</p></div></div>"
+            },
+            {
+                "id": "s-sec-9",
+                "type": "s-sec",
+                "pins": [
+                    11
+                ],
+                "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:11}}<p>Other comparisons: <span class=\"xm-a\">Cairnlight vs Querylark</span> · <span class=\"xm-a\">Best AI visibility trackers</span> · <span class=\"xm-a\">Manual checks vs a tracker</span></p></div>"
+            },
+            {
+                "id": "s-foot",
+                "type": "s-foot",
+                "pins": [],
+                "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><span class=\"xm-a\">Compare</span></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
+            }
+        ]
     },
-    {
-     "title": "Agentic check G03",
-     "url": "https://checklists.seofomo.co/agentic/#G03"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    },
-    {
-     "title": "Google: Byline dates",
-     "url": "https://developers.google.com/search/docs/appearance/publication-dates"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-04",
-   "number": 4,
-   "element": "A \"best for\" summary",
-   "short": "Summary verdict: best for",
-   "anchor": "s-sec",
-   "why": "Comparison prompts usually ask \"which is better for…\". A short verdict per use case answers them directly.",
-   "how": "Give a one-line \"choose X if…\" for each product, including the competitor.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    },
-    {
-     "title": "AI Search Optimization step 6",
-     "url": "https://checklists.seofomo.co/ai-search/#step-6"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-05",
-   "number": 5,
-   "element": "A side-by-side table with sources",
-   "short": "Side-by-side table with sources",
-   "anchor": "s-sec-2",
-   "why": "Tables are easy to pick up and reuse and compare. Sources and dates make them verifiable.",
-   "how": "Use an HTML table with the same criteria for both, cite the competitor's public pages and date the check.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S01",
-     "url": "https://checklists.seofomo.co/agentic/#S01"
-    },
-    {
-     "title": "Agentic check S05",
-     "url": "https://checklists.seofomo.co/agentic/#S05"
-    },
-    {
-     "title": "Agentic check C05",
-     "url": "https://checklists.seofomo.co/agentic/#C05"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-06",
-   "number": 6,
-   "element": "Where the competitor is stronger",
-   "short": "Where the competitor is better",
-   "anchor": "s-sec-4",
-   "why": "Admitting real trade-offs builds trust and keeps the page accurate when AI answers summarize it.",
-   "how": "List genuine advantages of the competitor in plain words.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C01",
-     "url": "https://checklists.seofomo.co/agentic/#C01"
-    },
-    {
-     "title": "Agentic check G02",
-     "url": "https://checklists.seofomo.co/agentic/#G02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-07",
-   "number": 7,
-   "element": "Pricing compared like for like",
-   "short": "Pricing compared in context",
-   "anchor": "s-sec-5",
-   "why": "Price comparisons are only useful at the same usage level and date.",
-   "how": "Compare equivalent plans for a stated usage level and show the date and tax basis.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "EU and US: comparisons must be objective and verifiable, comparing like with like.",
-     "sources": [
-      {
-       "title": "EU: Comparative advertising directive",
-       "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
-      },
-      {
-       "title": "FTC: Statement of Policy Regarding Comparative Advertising",
-       "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
-      }
-     ]
-    },
-    {
-     "badge": "practice",
-     "text": "State the usage level, date and tax basis of the prices compared.",
-     "sources": []
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S02",
-     "url": "https://checklists.seofomo.co/agentic/#S02"
-    },
-    {
-     "title": "Agentic check C04",
-     "url": "https://checklists.seofomo.co/agentic/#C04"
-    }
-   ],
-   "badge": "mixed-evidence",
-   "legal": true,
-   "sources": [
-    {
-     "title": "EU: Comparative advertising directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
-    },
-    {
-     "title": "FTC: Statement of Policy Regarding Comparative Advertising",
-     "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-08",
-   "number": 8,
-   "element": "Links to third-party reviews",
-   "short": "Third-party reviews",
-   "anchor": "s-sec-6",
-   "why": "Independent ratings are what people trust most, and AI answers often draw on review sites.",
-   "how": "Show ratings for both products with source and count, and link them.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S06",
-     "url": "https://checklists.seofomo.co/agentic/#S06"
-    },
-    {
-     "title": "Third-Party Citation Optimization",
-     "url": "https://checklists.seofomo.co/third-party-citations/"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Review snippet (self-serving reviews)",
-     "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
-    },
-    {
-     "title": "FTC: Consumer Reviews and Testimonials Rule",
-     "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-09",
-   "number": 9,
-   "element": "A switching guide",
-   "short": "Switching guide",
-   "anchor": "s-sec-7",
-   "why": "Answers \"how hard is it to switch?\", a key decision question.",
-   "how": "Give concrete migration steps and what transfers.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-10",
-   "number": 10,
-   "element": "FAQs with conditions",
-   "short": "FAQs on the comparison",
-   "anchor": "s-sec-8",
-   "why": "Captures follow-up questions with the conditions that make the answer true.",
-   "how": "Answer comparison questions with the thresholds and caveats.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-11",
-   "number": 11,
-   "element": "Links to other comparisons and alternatives",
-   "short": "Links to other comparisons",
-   "anchor": "s-sec-9",
-   "why": "Helps people and crawlers reach every comparison and the category overview.",
-   "how": "Link related comparison pages and an alternatives hub.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-comparison-12",
-   "number": 12,
-   "element": "Fair, verifiable comparative claims",
-   "short": "Fair, lawful comparative claims",
-   "anchor": "page-wide",
-   "why": "In the EU and the US, comparisons with named competitors are allowed when they are truthful, verifiable and not misleading or disparaging.",
-   "how": "Compare like with like, keep evidence for each claim, update when the competitor changes, and avoid naming in a way that misleads.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "EU and US: comparative claims about named competitors must be truthful, verifiable and not misleading or disparaging.",
-     "sources": [
-      {
-       "title": "EU: Comparative advertising directive",
-       "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
-      },
-      {
-       "title": "FTC: Statement of Policy Regarding Comparative Advertising",
-       "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
-      }
-     ]
-    },
-    {
-     "badge": "practice",
-     "text": "Keep evidence for each claim and update the page when the competitor changes.",
-     "sources": []
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check G02",
-     "url": "https://checklists.seofomo.co/agentic/#G02"
-    },
-    {
-     "title": "Agentic check C04",
-     "url": "https://checklists.seofomo.co/agentic/#C04"
-    }
-   ],
-   "badge": "mixed-evidence",
-   "legal": true,
-   "sources": [
-    {
-     "title": "EU: Comparative advertising directive",
-     "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
-    },
-    {
-     "title": "FTC: Statement of Policy Regarding Comparative Advertising",
-     "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  }
- ]
+    "example_markup": [],
+    "labels": [
+        {
+            "id": "saas-comparison-01",
+            "number": 1,
+            "element": "A descriptive comparison URL",
+            "short": "Descriptive comparison URL",
+            "anchor": "page-wide",
+            "why": "People search and ask for \"X vs Y\" directly. A clear URL and page per pair matches that.",
+            "how": "Use /compare/cairnlight-vs-glimmetrics/ and keep it updated rather than publishing new versions.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A06",
+                    "url": "https://checklists.seofomo.co/agentic/#A06"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: URL structure best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+                }
+            ],
+            "assessable": true,
+            "check_id": "url-static"
+        },
+        {
+            "id": "saas-comparison-02",
+            "number": 2,
+            "element": "A neutral H1 that frames the choice",
+            "short": "Neutral, descriptive H1",
+            "anchor": "z-hero",
+            "why": "A fair framing (\"which fits your team\") is more credible than \"why we win\" and more likely to be cited.",
+            "how": "Name both products and the decision in the H1; avoid superlatives you can't prove.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C01",
+                    "url": "https://checklists.seofomo.co/agentic/#C01"
+                },
+                {
+                    "title": "Agentic check G02",
+                    "url": "https://checklists.seofomo.co/agentic/#G02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "h1"
+        },
+        {
+            "id": "saas-comparison-03",
+            "number": 3,
+            "element": "Who wrote it, a disclosure and a check date",
+            "short": "Author, disclosure and date",
+            "anchor": "z-hero",
+            "why": "Readers and AI systems need to know a vendor wrote it and when facts were verified.",
+            "how": "State that you make one of the products, show the date facts were checked and offer a corrections route.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                },
+                {
+                    "title": "Agentic check C04",
+                    "url": "https://checklists.seofomo.co/agentic/#C04"
+                },
+                {
+                    "title": "Agentic check G03",
+                    "url": "https://checklists.seofomo.co/agentic/#G03"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                },
+                {
+                    "title": "Google: Byline dates",
+                    "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+                }
+            ],
+            "assessable": true,
+            "check_id": "byline-dates"
+        },
+        {
+            "id": "saas-comparison-04",
+            "number": 4,
+            "element": "A \"best for\" summary",
+            "short": "Summary verdict: best for",
+            "anchor": "s-sec",
+            "why": "Comparison prompts usually ask \"which is better for…\". A short verdict per use case answers them directly.",
+            "how": "Give a one-line \"choose X if…\" for each product, including the competitor.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                },
+                {
+                    "title": "AI Search Optimization step 6",
+                    "url": "https://checklists.seofomo.co/ai-search/#step-6"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-05",
+            "number": 5,
+            "element": "A side-by-side table with sources",
+            "short": "Side-by-side table with sources",
+            "anchor": "s-sec-2",
+            "why": "Tables are easy to pick up and reuse and compare. Sources and dates make them verifiable.",
+            "how": "Use an HTML table with the same criteria for both, cite the competitor's public pages and date the check.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S01",
+                    "url": "https://checklists.seofomo.co/agentic/#S01"
+                },
+                {
+                    "title": "Agentic check S05",
+                    "url": "https://checklists.seofomo.co/agentic/#S05"
+                },
+                {
+                    "title": "Agentic check C05",
+                    "url": "https://checklists.seofomo.co/agentic/#C05"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "data-table"
+        },
+        {
+            "id": "saas-comparison-06",
+            "number": 6,
+            "element": "Where the competitor is stronger",
+            "short": "Where the competitor is better",
+            "anchor": "s-sec-4",
+            "why": "Admitting real trade-offs builds trust and keeps the page accurate when AI answers summarize it.",
+            "how": "List genuine advantages of the competitor in plain words.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C01",
+                    "url": "https://checklists.seofomo.co/agentic/#C01"
+                },
+                {
+                    "title": "Agentic check G02",
+                    "url": "https://checklists.seofomo.co/agentic/#G02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-07",
+            "number": 7,
+            "element": "Pricing compared like for like",
+            "short": "Pricing compared in context",
+            "anchor": "s-sec-5",
+            "why": "Price comparisons are only useful at the same usage level and date.",
+            "how": "Compare equivalent plans for a stated usage level and show the date and tax basis.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "EU and US: comparisons must be objective and verifiable, comparing like with like.",
+                    "sources": [
+                        {
+                            "title": "EU: Comparative advertising directive",
+                            "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
+                        },
+                        {
+                            "title": "FTC: Statement of Policy Regarding Comparative Advertising",
+                            "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
+                        }
+                    ]
+                },
+                {
+                    "badge": "practice",
+                    "text": "State the usage level, date and tax basis of the prices compared.",
+                    "sources": []
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S02",
+                    "url": "https://checklists.seofomo.co/agentic/#S02"
+                },
+                {
+                    "title": "Agentic check C04",
+                    "url": "https://checklists.seofomo.co/agentic/#C04"
+                }
+            ],
+            "badge": "mixed-evidence",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "EU: Comparative advertising directive",
+                    "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
+                },
+                {
+                    "title": "FTC: Statement of Policy Regarding Comparative Advertising",
+                    "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-08",
+            "number": 8,
+            "element": "Links to third-party reviews",
+            "short": "Third-party reviews",
+            "anchor": "s-sec-6",
+            "why": "Independent ratings are what people trust most, and AI answers often draw on review sites.",
+            "how": "Show ratings for both products with source and count, and link them.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S06",
+                    "url": "https://checklists.seofomo.co/agentic/#S06"
+                },
+                {
+                    "title": "Third-Party Citation Optimization",
+                    "url": "https://checklists.seofomo.co/third-party-citations/"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Review snippet (self-serving reviews)",
+                    "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+                },
+                {
+                    "title": "FTC: Consumer Reviews and Testimonials Rule",
+                    "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-09",
+            "number": 9,
+            "element": "A switching guide",
+            "short": "Switching guide",
+            "anchor": "s-sec-7",
+            "why": "Answers \"how hard is it to switch?\", a key decision question.",
+            "how": "Give concrete migration steps and what transfers.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-10",
+            "number": 10,
+            "element": "FAQs with conditions",
+            "short": "FAQs on the comparison",
+            "anchor": "s-sec-8",
+            "why": "Captures follow-up questions with the conditions that make the answer true.",
+            "how": "Answer comparison questions with the thresholds and caveats.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-11",
+            "number": 11,
+            "element": "Links to other comparisons and alternatives",
+            "short": "Links to other comparisons",
+            "anchor": "s-sec-9",
+            "why": "Helps people and crawlers reach every comparison and the category overview.",
+            "how": "Link related comparison pages and an alternatives hub.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-comparison-12",
+            "number": 12,
+            "element": "Fair, verifiable comparative claims",
+            "short": "Fair, lawful comparative claims",
+            "anchor": "page-wide",
+            "why": "In the EU and the US, comparisons with named competitors are allowed when they are truthful, verifiable and not misleading or disparaging.",
+            "how": "Compare like with like, keep evidence for each claim, update when the competitor changes, and avoid naming in a way that misleads.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "EU and US: comparative claims about named competitors must be truthful, verifiable and not misleading or disparaging.",
+                    "sources": [
+                        {
+                            "title": "EU: Comparative advertising directive",
+                            "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
+                        },
+                        {
+                            "title": "FTC: Statement of Policy Regarding Comparative Advertising",
+                            "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
+                        }
+                    ]
+                },
+                {
+                    "badge": "practice",
+                    "text": "Keep evidence for each claim and update the page when the competitor changes.",
+                    "sources": []
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check G02",
+                    "url": "https://checklists.seofomo.co/agentic/#G02"
+                },
+                {
+                    "title": "Agentic check C04",
+                    "url": "https://checklists.seofomo.co/agentic/#C04"
+                }
+            ],
+            "badge": "mixed-evidence",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "EU: Comparative advertising directive",
+                    "url": "https://eur-lex.europa.eu/eli/dir/2006/114/oj"
+                },
+                {
+                    "title": "FTC: Statement of Policy Regarding Comparative Advertising",
+                    "url": "https://www.ftc.gov/legal-library/browse/policy-statements/statement-policy-regarding-comparative-advertising"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        }
+    ]
 }

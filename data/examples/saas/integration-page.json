@@ -1,449 +1,449 @@
 {
- "key": "saas-integration",
- "sector": "saas",
- "slug": "integration-page",
- "order": 13,
- "page_type": "integration",
- "title": "Integration page",
- "summary": "What an integration does, how to set it up and what data it touches.",
- "label_count": 9,
- "source": {
-  "url": "https://examples.seofomo.co/saas/integration-page/",
-  "title": "SaaS Integration Page Example for SEO &amp; AI Search | SEOFOMO",
-  "description": "What an integration does, how to set it up and what data it touches. An annotated saas integration page with 9 labeled elements: why each matters, how to do it and the official sources.",
-  "checked": "2026-12-13"
- },
- "brand": {
-  "name": "Cairnlight",
-  "domain": "cairnlight.example",
-  "what": "a software tool that tracks AI search visibility"
- },
- "mock": {
-  "url": "https://cairnlight.example/integrations/google-search-console/",
-  "blocks": [
-   {
-    "id": "url-bar",
-    "type": "url-bar",
-    "pins": [],
-    "html": "",
-    "url": "https://cairnlight.example/integrations/google-search-console/"
-   },
-   {
-    "id": "z-promo",
-    "type": "z-promo",
-    "pins": [],
-    "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
-   },
-   {
-    "id": "z-head",
-    "type": "z-head",
-    "pins": [],
-    "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
-   },
-   {
-    "id": "page-wide",
-    "type": "page-wide",
-    "pins": [
-     1,
-     9
-    ],
-    "html": ""
-   },
-   {
-    "id": "s-crumb",
-    "type": "s-crumb",
-    "pins": [],
-    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:saas-home}}\">Home</a> › <span class=\"xm-a\">Integrations</span> › <span>Google Search Console</span></div>"
-   },
-   {
-    "id": "z-hero",
-    "type": "z-hero",
-    "pins": [
-     2
-    ],
-    "html": "<div class=\"xm-z-hero xm-lm-section\"><div><p class=\"xm-z-eyebrow\">Integration</p><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Cairnlight + Google Search Console</p><p>See which of your prompts also drive Google clicks: import queries as prompts and compare AI answer visibility with Search Console clicks in one report.</p><p class=\"xm-z-small\">Available on Pro and Enterprise · Set up in 5 minutes · Built by Cairnlight</p></div><div><div class=\"xm-ui\"><div class=\"xm-ui-side\"><b>◎</b><span></span><span class=\"xm-on\"></span><span></span><span></span></div>\n<div class=\"xm-ui-main\"><div class=\"xm-ui-top\"><b>Search Console + AI answers</b><span>Last 12 weeks · 4 AI platforms</span></div><div class=\"xm-ui-kpis\"><div><small>Share of answers</small><b>38%</b><em>+9 pts</em></div><div><small>Citations</small><b>1,204</b><em>+22%</em></div><div><small>Prompts tracked</small><b>250</b></div></div>\n<div class=\"xm-ui-chart\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><table class=\"xm-ui-t\"><thead><tr><th>Prompt</th><th>Platform</th><th>Status</th></tr></thead><tbody><tr><td>best hoodie for seos</td><td>AI Mode</td><td class=\"xm-up\">Cited · 412 clicks</td></tr><tr><td>organic hoodie</td><td>ChatGPT</td><td class=\"xm-up\">Mentioned · 96 clicks</td></tr></tbody></table></div></div></div></div>"
-   },
-   {
-    "id": "s-sec",
-    "type": "s-sec",
-    "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Why connect them</p><p>Search Console shows the queries people use to find you on Google. Many of the same questions are now asked in AI answers. Connecting the two shows where you're strong in classic search but missing from AI answers, and turns your best queries into prompts without retyping them. Clicks from Google's AI features are included in Search Console's totals, so the report labels which numbers come from where.</p></div>"
-   },
-   {
-    "id": "s-sec-2",
-    "type": "s-sec",
-    "pins": [
-     3
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<p class=\"xm-hd xm-hd-h2\">How to connect</p><ol class=\"xm-z-steps\"><li><b>Open Integrations</b>Settings › Integrations › Google Search Console.</li><li><b>Sign in with Google</b>Grant read-only access.</li><li><b>Pick properties</b>Choose sites and date range.</li><li><b>Import queries</b>Choose which queries to turn into prompts (optional).</li></ol></div>"
-   },
-   {
-    "id": "s-sec-3",
-    "type": "s-sec",
-    "pins": [
-     4
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">What's synced</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><tbody><tr><th>Data</th><td>Queries, pages, clicks, impressions (last 16 months)</td></tr><tr><th>Access</th><td>Read-only; disconnect anytime</td></tr><tr><th>Refresh</th><td>Daily</td></tr><tr><th>Limits</th><td>Up to 10 properties on Pro</td></tr><tr><th>Not synced</th><td>Indexing, links or manual actions reports</td></tr></tbody></table></div></div>"
-   },
-   {
-    "id": "s-sec-4",
-    "type": "s-sec",
-    "pins": [
-     5
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">What you can do with it</p><div class=\"xm-z-cards\"><div><b>Find AI gaps</b>Queries with clicks but no AI mentions.</div><div><b>Build prompts</b>Turn top queries into prompts.</div><div><b>Report together</b>AI visibility next to clicks.</div></div></div>"
-   },
-   {
-    "id": "s-sec-5",
-    "type": "s-sec",
-    "pins": [
-     6
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p><span class=\"xm-a\">Integration docs</span> · <span class=\"xm-a\">API: search-console endpoint</span> · <span class=\"xm-a\">Troubleshooting</span></p></div>"
-   },
-   {
-    "id": "s-sec-6",
-    "type": "s-sec",
-    "pins": [
-     7
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Do you store my Search Console data?</p><p class=\"xm-a\">Yes, for as long as the integration is connected; it's deleted 30 days after you disconnect.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Which Google account should I use?</p><p class=\"xm-a\">Any account with at least restricted access to the property. We only request read-only permission.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Why don't my numbers match Search Console exactly?</p><p class=\"xm-a\">Search Console hides some rare queries for privacy and rounds some figures, so totals can differ slightly from the sum of queries.</p></div></div>"
-   },
-   {
-    "id": "s-sec-7",
-    "type": "s-sec",
-    "pins": [
-     8
-    ],
-    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:8}}<p>Also integrates with: <span class=\"xm-a\">GA4</span> · <span class=\"xm-a\">Looker Studio</span> · <span class=\"xm-a\">Slack</span> · <span class=\"xm-a\">All integrations</span></p></div>"
-   },
-   {
-    "id": "s-foot",
-    "type": "s-foot",
-    "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
-   }
-  ]
- },
- "example_markup": [],
- "labels": [
-  {
-   "id": "saas-integration-01",
-   "number": 1,
-   "element": "One page per integration",
-   "short": "One page per integration",
-   "anchor": "page-wide",
-   "why": "\"Does X integrate with Y?\" is a common buying question, and integration pages match it.",
-   "how": "Use /integrations/google-search-console/ for each integration, linked from an integrations directory.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A06",
-     "url": "https://checklists.seofomo.co/agentic/#A06"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: URL structure best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+    "key": "saas-integration",
+    "sector": "saas",
+    "slug": "integration-page",
+    "order": 13,
+    "page_type": "integration",
+    "title": "Integration page",
+    "summary": "What an integration does, how to set it up and what data it touches.",
+    "label_count": 9,
+    "source": {
+        "url": "https://examples.seofomo.co/saas/integration-page/",
+        "title": "SaaS Integration Page Example for SEO &amp; AI Search | SEOFOMO",
+        "description": "What an integration does, how to set it up and what data it touches. An annotated saas integration page with 9 labeled elements: why each matters, how to do it and the official sources.",
+        "checked": "2026-12-13"
     },
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-02",
-   "number": 2,
-   "element": "What it connects and why",
-   "short": "What it connects and why",
-   "anchor": "z-hero",
-   "why": "States the outcome of the integration, not just that it exists.",
-   "how": "Name both products in the H1 and explain the job it does in one or two sentences, with plan availability.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check E01",
-     "url": "https://checklists.seofomo.co/agentic/#E01"
+    "brand": {
+        "name": "Cairnlight",
+        "domain": "cairnlight.example",
+        "what": "a software tool that tracks AI search visibility"
     },
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-03",
-   "number": 3,
-   "element": "Setup steps",
-   "short": "Setup steps",
-   "anchor": "s-sec-2",
-   "why": "Shows effort and helps agents guide users.",
-   "how": "List the steps with menu names that match the product.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
+    "mock": {
+        "url": "https://cairnlight.example/integrations/google-search-console/",
+        "blocks": [
+            {
+                "id": "url-bar",
+                "type": "url-bar",
+                "pins": [],
+                "html": "",
+                "url": "https://cairnlight.example/integrations/google-search-console/"
+            },
+            {
+                "id": "z-promo",
+                "type": "z-promo",
+                "pins": [],
+                "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
+            },
+            {
+                "id": "z-head",
+                "type": "z-head",
+                "pins": [],
+                "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
+            },
+            {
+                "id": "page-wide",
+                "type": "page-wide",
+                "pins": [
+                    1,
+                    9
+                ],
+                "html": ""
+            },
+            {
+                "id": "s-crumb",
+                "type": "s-crumb",
+                "pins": [],
+                "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:saas-home}}\">Home</a> › <span class=\"xm-a\">Integrations</span> › <span>Google Search Console</span></div>"
+            },
+            {
+                "id": "z-hero",
+                "type": "z-hero",
+                "pins": [
+                    2
+                ],
+                "html": "<div class=\"xm-z-hero xm-lm-section\"><div><p class=\"xm-z-eyebrow\">Integration</p><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Cairnlight + Google Search Console</p><p>See which of your prompts also drive Google clicks: import queries as prompts and compare AI answer visibility with Search Console clicks in one report.</p><p class=\"xm-z-small\">Available on Pro and Enterprise · Set up in 5 minutes · Built by Cairnlight</p></div><div><div class=\"xm-ui\"><div class=\"xm-ui-side\"><b>◎</b><span></span><span class=\"xm-on\"></span><span></span><span></span></div>\n<div class=\"xm-ui-main\"><div class=\"xm-ui-top\"><b>Search Console + AI answers</b><span>Last 12 weeks · 4 AI platforms</span></div><div class=\"xm-ui-kpis\"><div><small>Share of answers</small><b>38%</b><em>+9 pts</em></div><div><small>Citations</small><b>1,204</b><em>+22%</em></div><div><small>Prompts tracked</small><b>250</b></div></div>\n<div class=\"xm-ui-chart\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><table class=\"xm-ui-t\"><thead><tr><th>Prompt</th><th>Platform</th><th>Status</th></tr></thead><tbody><tr><td>best hoodie for seos</td><td>AI Mode</td><td class=\"xm-up\">Cited · 412 clicks</td></tr><tr><td>organic hoodie</td><td>ChatGPT</td><td class=\"xm-up\">Mentioned · 96 clicks</td></tr></tbody></table></div></div></div></div>"
+            },
+            {
+                "id": "s-sec",
+                "type": "s-sec",
+                "pins": [],
+                "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">Why connect them</p><p>Search Console shows the queries people use to find you on Google. Many of the same questions are now asked in AI answers. Connecting the two shows where you're strong in classic search but missing from AI answers, and turns your best queries into prompts without retyping them. Clicks from Google's AI features are included in Search Console's totals, so the report labels which numbers come from where.</p></div>"
+            },
+            {
+                "id": "s-sec-2",
+                "type": "s-sec",
+                "pins": [
+                    3
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<p class=\"xm-hd xm-hd-h2\">How to connect</p><ol class=\"xm-z-steps\"><li><b>Open Integrations</b>Settings › Integrations › Google Search Console.</li><li><b>Sign in with Google</b>Grant read-only access.</li><li><b>Pick properties</b>Choose sites and date range.</li><li><b>Import queries</b>Choose which queries to turn into prompts (optional).</li></ol></div>"
+            },
+            {
+                "id": "s-sec-3",
+                "type": "s-sec",
+                "pins": [
+                    4
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">What's synced</p><div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><tbody><tr><th>Data</th><td>Queries, pages, clicks, impressions (last 16 months)</td></tr><tr><th>Access</th><td>Read-only; disconnect anytime</td></tr><tr><th>Refresh</th><td>Daily</td></tr><tr><th>Limits</th><td>Up to 10 properties on Pro</td></tr><tr><th>Not synced</th><td>Indexing, links or manual actions reports</td></tr></tbody></table></div></div>"
+            },
+            {
+                "id": "s-sec-4",
+                "type": "s-sec",
+                "pins": [
+                    5
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">What you can do with it</p><div class=\"xm-z-cards\"><div><b>Find AI gaps</b>Queries with clicks but no AI mentions.</div><div><b>Build prompts</b>Turn top queries into prompts.</div><div><b>Report together</b>AI visibility next to clicks.</div></div></div>"
+            },
+            {
+                "id": "s-sec-5",
+                "type": "s-sec",
+                "pins": [
+                    6
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p><span class=\"xm-a\">Integration docs</span> · <span class=\"xm-a\">API: search-console endpoint</span> · <span class=\"xm-a\">Troubleshooting</span></p></div>"
+            },
+            {
+                "id": "s-sec-6",
+                "type": "s-sec",
+                "pins": [
+                    7
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">Questions</p><div class=\"xm-qa\"><p class=\"xm-q\">Do you store my Search Console data?</p><p class=\"xm-a\">Yes, for as long as the integration is connected; it's deleted 30 days after you disconnect.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Which Google account should I use?</p><p class=\"xm-a\">Any account with at least restricted access to the property. We only request read-only permission.</p></div><div class=\"xm-qa\"><p class=\"xm-q\">Why don't my numbers match Search Console exactly?</p><p class=\"xm-a\">Search Console hides some rare queries for privacy and rounds some figures, so totals can differ slightly from the sum of queries.</p></div></div>"
+            },
+            {
+                "id": "s-sec-7",
+                "type": "s-sec",
+                "pins": [
+                    8
+                ],
+                "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:8}}<p>Also integrates with: <span class=\"xm-a\">GA4</span> · <span class=\"xm-a\">Looker Studio</span> · <span class=\"xm-a\">Slack</span> · <span class=\"xm-a\">All integrations</span></p></div>"
+            },
+            {
+                "id": "s-foot",
+                "type": "s-foot",
+                "pins": [],
+                "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><a href=\"{{go:saas-case}}\">Customers</a><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
+            }
+        ]
     },
-    {
-     "title": "Agentic check C07",
-     "url": "https://checklists.seofomo.co/agentic/#C07"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-04",
-   "number": 4,
-   "element": "Data, permissions and limits",
-   "short": "Data, permissions and limits",
-   "anchor": "s-sec-3",
-   "why": "Security reviews and comparisons depend on what data is accessed and kept.",
-   "how": "State data synced, permissions, refresh and limits in a table.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S01",
-     "url": "https://checklists.seofomo.co/agentic/#S01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-05",
-   "number": 5,
-   "element": "Use cases",
-   "short": "Use cases",
-   "anchor": "s-sec-4",
-   "why": "Explains why someone would connect it.",
-   "how": "Give 2 to 4 concrete use cases.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C01",
-     "url": "https://checklists.seofomo.co/agentic/#C01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-06",
-   "number": 6,
-   "element": "Links to docs and API",
-   "short": "Docs and API links",
-   "anchor": "s-sec-5",
-   "why": "Technical evaluators and agents need the detail.",
-   "how": "Link public docs and API references, kept outside a login.",
-   "helps": [
-    "SEO",
-    "AI search",
-    "AI agents"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check I01",
-     "url": "https://checklists.seofomo.co/agentic/#I01"
-    },
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-07",
-   "number": 7,
-   "element": "Integration FAQs",
-   "short": "Integration FAQs",
-   "anchor": "s-sec-6",
-   "why": "Covers data retention and access questions.",
-   "how": "Answer real questions with specifics.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-08",
-   "number": 8,
-   "element": "Links to other integrations",
-   "short": "Other integrations",
-   "anchor": "s-sec-7",
-   "why": "Helps people and crawlers find the full set.",
-   "how": "Link related integrations and the directory.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-integration-09",
-   "number": 9,
-   "element": "Consistent listings in partner marketplaces",
-   "short": "Listed consistently in partner marketplaces",
-   "anchor": "page-wide",
-   "why": "Marketplace listings are third-party sources AI answers use; they should say the same as your page.",
-   "how": "Keep names, features and plan availability identical on your page and marketplace listings.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C07",
-     "url": "https://checklists.seofomo.co/agentic/#C07"
-    },
-    {
-     "title": "Third-Party Citation Optimization",
-     "url": "https://checklists.seofomo.co/third-party-citations/"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  }
- ]
+    "example_markup": [],
+    "labels": [
+        {
+            "id": "saas-integration-01",
+            "number": 1,
+            "element": "One page per integration",
+            "short": "One page per integration",
+            "anchor": "page-wide",
+            "why": "\"Does X integrate with Y?\" is a common buying question, and integration pages match it.",
+            "how": "Use /integrations/google-search-console/ for each integration, linked from an integrations directory.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A06",
+                    "url": "https://checklists.seofomo.co/agentic/#A06"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: URL structure best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+                },
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": true,
+            "check_id": "url-static"
+        },
+        {
+            "id": "saas-integration-02",
+            "number": 2,
+            "element": "What it connects and why",
+            "short": "What it connects and why",
+            "anchor": "z-hero",
+            "why": "States the outcome of the integration, not just that it exists.",
+            "how": "Name both products in the H1 and explain the job it does in one or two sentences, with plan availability.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check E01",
+                    "url": "https://checklists.seofomo.co/agentic/#E01"
+                },
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-03",
+            "number": 3,
+            "element": "Setup steps",
+            "short": "Setup steps",
+            "anchor": "s-sec-2",
+            "why": "Shows effort and helps agents guide users.",
+            "how": "List the steps with menu names that match the product.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                },
+                {
+                    "title": "Agentic check C07",
+                    "url": "https://checklists.seofomo.co/agentic/#C07"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "numbered-steps"
+        },
+        {
+            "id": "saas-integration-04",
+            "number": 4,
+            "element": "Data, permissions and limits",
+            "short": "Data, permissions and limits",
+            "anchor": "s-sec-3",
+            "why": "Security reviews and comparisons depend on what data is accessed and kept.",
+            "how": "State data synced, permissions, refresh and limits in a table.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S01",
+                    "url": "https://checklists.seofomo.co/agentic/#S01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-05",
+            "number": 5,
+            "element": "Use cases",
+            "short": "Use cases",
+            "anchor": "s-sec-4",
+            "why": "Explains why someone would connect it.",
+            "how": "Give 2 to 4 concrete use cases.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C01",
+                    "url": "https://checklists.seofomo.co/agentic/#C01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-06",
+            "number": 6,
+            "element": "Links to docs and API",
+            "short": "Docs and API links",
+            "anchor": "s-sec-5",
+            "why": "Technical evaluators and agents need the detail.",
+            "how": "Link public docs and API references, kept outside a login.",
+            "helps": [
+                "SEO",
+                "AI search",
+                "AI agents"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check I01",
+                    "url": "https://checklists.seofomo.co/agentic/#I01"
+                },
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-07",
+            "number": 7,
+            "element": "Integration FAQs",
+            "short": "Integration FAQs",
+            "anchor": "s-sec-6",
+            "why": "Covers data retention and access questions.",
+            "how": "Answer real questions with specifics.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-08",
+            "number": 8,
+            "element": "Links to other integrations",
+            "short": "Other integrations",
+            "anchor": "s-sec-7",
+            "why": "Helps people and crawlers find the full set.",
+            "how": "Link related integrations and the directory.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-integration-09",
+            "number": 9,
+            "element": "Consistent listings in partner marketplaces",
+            "short": "Listed consistently in partner marketplaces",
+            "anchor": "page-wide",
+            "why": "Marketplace listings are third-party sources AI answers use; they should say the same as your page.",
+            "how": "Keep names, features and plan availability identical on your page and marketplace listings.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C07",
+                    "url": "https://checklists.seofomo.co/agentic/#C07"
+                },
+                {
+                    "title": "Third-Party Citation Optimization",
+                    "url": "https://checklists.seofomo.co/third-party-citations/"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        }
+    ]
 }

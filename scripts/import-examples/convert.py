@@ -278,10 +278,10 @@ for site in SITES:
         }
         out = OUT / sid / (slug + ".json")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+        out.write_text(json.dumps(doc, ensure_ascii=False, indent=4) + "\n")
         sector_entry["pages"].append({"key": key, "slug": slug, "page_type": p["id"], "title": p["name"],
                                       "summary": rb(p["d"]), "labels": len(labels)})
     index["sectors"].append(sector_entry)
 
-(OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
+(OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=4) + "\n")
 print("pages", order)

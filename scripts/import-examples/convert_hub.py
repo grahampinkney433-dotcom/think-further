@@ -79,5 +79,5 @@ out = {
     "badges": badges,
     "faqs_source": faqs,
 }
-OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+OUT.write_text(json.dumps(out, ensure_ascii=False, indent=4) + "\n")
 print(len(rows), len(badges), len(how), len(faqs))

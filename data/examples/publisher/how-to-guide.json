@@ -1,496 +1,496 @@
 {
- "key": "publisher-howto",
- "sector": "publisher",
- "slug": "how-to-guide",
- "order": 22,
- "page_type": "howto",
- "title": "How-to guide",
- "summary": "Step-by-step instructions with a quick answer, photos and warnings.",
- "label_count": 10,
- "source": {
-  "url": "https://examples.seofomo.co/publisher/how-to-guide/",
-  "title": "Publisher How-to Guide Example for SEO &amp; AI Search | SEOFOMO",
-  "description": "Step-by-step instructions with a quick answer, photos and warnings. An annotated publisher how-to guide with 10 labeled elements: why each matters, how to do it and the official sources.",
-  "checked": "2026-12-13"
- },
- "brand": {
-  "name": "The Ashdown Review",
-  "domain": "ashdownreview.example",
-  "what": "a magazine with tested, expert advice"
- },
- "mock": {
-  "url": "https://ashdownreview.example/clothing-care/how-to-wash-a-hoodie/",
-  "blocks": [
-   {
-    "id": "url-bar",
-    "type": "url-bar",
-    "pins": [],
-    "html": "",
-    "url": "https://ashdownreview.example/clothing-care/how-to-wash-a-hoodie/"
-   },
-   {
-    "id": "p-head",
-    "type": "p-head",
-    "pins": [],
-    "html": "<div class=\"xm-p-head xm-lm-header\"><a class=\"xm-p-logo\" href=\"{{go:publisher-home}}\">The <b>Ashdown</b> Review</a><div class=\"xm-p-nav xm-lm-nav\"><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span><a href=\"{{go:publisher-home}}\">Home</a><span class=\"xm-a\">Tech</span><span class=\"xm-a\">About us</span></div><span class=\"xm-z-btn xm-sm xm-a\">Newsletter</span></div>"
-   },
-   {
-    "id": "page-wide",
-    "type": "page-wide",
-    "pins": [
-     1,
-     10
-    ],
-    "html": ""
-   },
-   {
-    "id": "s-crumb",
-    "type": "s-crumb",
-    "pins": [],
-    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:publisher-home}}\">Home</a> › <a href=\"{{go:publisher-hub}}\">Clothing care</a> › <span class=\"xm-a\">Washing</span> › <span>Hoodies</span></div>"
-   },
-   {
-    "id": "p-art",
-    "type": "p-art",
-    "pins": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9
-    ],
-    "html": "<div class=\"xm-p-art xm-lm-article\"><p class=\"xm-p-kick\">How to · Clothing care</p>\n<p class=\"xm-hd xm-hd-h1\">{{pin:2}}How to wash a hoodie without ruining it</p>\n<p class=\"xm-p-dek\">Seven steps to keep a hoodie soft, the right size and free of pilling, based on our 40-wash test of 12 hoodies.</p>\n{{pin:3}}<div class=\"xm-p-by\"><div><b><a href=\"{{go:publisher-author}}\">Ana López</a></b>, textile engineer · Tested in our wash lab<br/><span>Published 12 Mar 2025 · Updated 2 Dec 2026 (new drying advice from our wash test)</span></div></div>\n<div class=\"xm-p-key\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">Quick answer</p><p>Turn it inside out, wash at 30°C on a gentle cycle with mild detergent, skip fabric softener, and air-dry flat. Takes 5 minutes plus drying. Check the care label first: wool blends and hoodies with special prints may need a different cycle.</p></div>\n<p>{{pin:5}}<b>You need:</b> mild liquid detergent, a mesh laundry bag (optional), a drying rack · <b>Time:</b> 5 min + 12 to 24 h drying · <b>Difficulty:</b> easy</p>\n<p class=\"xm-hd xm-hd-h2\">Before you start: read the care label</p>\n<p>The label inside the side seam overrides general advice, including ours. These are the symbols you'll usually see on a hoodie:</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Symbol</th><th>Means</th><th>What to do</th></tr></thead><tbody><tr><td>Tub with 30</td><td>Wash at 30°C maximum</td><td>Use the 30°C or \"cotton 30\" programme</td></tr><tr><td>Tub with one line underneath</td><td>Gentle cycle</td><td>Use synthetics or \"easy care\"</td></tr><tr><td>Square with a crossed-out circle</td><td>Don't tumble dry</td><td>Air-dry only</td></tr><tr><td>Iron with one dot</td><td>Iron on low (110°C)</td><td>Iron inside out, avoid prints</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:6}}Steps</p>\n<div class=\"xm-p-step\"><span>1</span><div><p class=\"xm-hd xm-hd-h3\">Check the care label</p><p>Follow it if it differs from these steps. Wool, cashmere and some technical fleeces need their own cycle.</p></div></div>\n<div class=\"xm-p-step\"><span>2</span><div><p class=\"xm-hd xm-hd-h3\">Empty the pockets and close the zip</p><p>An open zip snags other clothes and the hood lining. Tie the drawcords loosely so they don't get pulled out.</p></div></div>\n<div class=\"xm-p-step\"><span>3</span><div><p class=\"xm-hd xm-hd-h3\">Turn it inside out</p><p>This protects prints and embroidery and moves the rubbing to the inside, where pills won't show. In our test, the only prints that didn't crack were washed inside out every time.</p></div></div>\n<div class=\"xm-p-step\"><span>4</span><div><p class=\"xm-hd xm-hd-h3\">Wash with similar colours at 30°C on a gentle cycle</p><p>Use a normal dose of mild liquid detergent. Powders can leave white marks on dark fleece. Fill the drum no more than two-thirds full.</p></div></div>\n<div class=\"xm-p-step\"><span>5</span><div><p class=\"xm-hd xm-hd-h3\">Skip the fabric softener</p><p>It coats cotton fibres, makes the inside less absorbent and, in our test, made two hoodies pill sooner.</p></div></div>\n<div class=\"xm-p-step\"><span>6</span><div><p class=\"xm-hd xm-hd-h3\">Reshape and air-dry flat</p><p>Shake it out, pull the cuffs and hem back into shape, and dry it flat or folded over a rack bar. Hanging a wet heavy hoodie stretches the shoulders.</p></div></div>\n<figure class=\"xm-p-fig\"><img alt=\"Hoodie drying on a hanger\" height=\"600\" loading=\"lazy\" src=\"{{ph}}\" width=\"600\"/><figcaption>Step 6: once it's nearly dry, a wide hanger is fine. Photo: Ana López.</figcaption></figure>\n<div class=\"xm-p-step\"><span>7</span><div><p class=\"xm-hd xm-hd-h3\">Store it folded</p><p>Folding stops heavy hoodies stretching on a hanger. Remove any pills with a fabric shaver before they build up.</p></div></div>\n<div class=\"xm-p-box xm-warn\">{{pin:7}}<b>Don't</b><ul><li>Iron directly on prints or embroidery.</li><li>Wash wool blends on a cotton cycle: use a wool cycle at 20°C.</li><li>Use bleach, even on white hoodies; use an oxygen-based stain remover instead.</li><li>Tumble-dry on high: it caused most of the shrinking and pilling in our test.</li></ul></div>\n<p class=\"xm-hd xm-hd-h2\">Washing by fabric</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Fabric</th><th>Temperature</th><th>Cycle</th><th>Drying</th></tr></thead><tbody><tr><td>Heavy cotton (350 gsm and up)</td><td>30°C</td><td>Cotton, gentle</td><td>Flat, 18 to 24 h</td></tr><tr><td>Cotton/polyester blend</td><td>30 to 40°C</td><td>Synthetics</td><td>Flat or low tumble</td></tr><tr><td>Fleece-lined</td><td>30°C</td><td>Gentle</td><td>Flat, no dryer</td></tr><tr><td>Wool or wool blend</td><td>20°C</td><td>Wool</td><td>Flat, away from heat</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:8}}Watch it</p><figure class=\"xm-poster\"><img alt=\"Video thumbnail: washing a hoodie\" height=\"900\" loading=\"lazy\" src=\"{{ph}}\" width=\"1600\"/><span aria-hidden=\"true\" class=\"xm-play\">▶</span><figcaption>1:20 · Chapters: 0:00 Care label · 0:15 Inside out · 0:30 Wash settings · 0:55 Drying · With transcript</figcaption></figure>\n<p class=\"xm-hd xm-hd-h2\">{{pin:9}}If something went wrong</p>\n<div class=\"xm-qa\"><p class=\"xm-q\">My hoodie shrank. Can I fix it?</p><p class=\"xm-a\">Soak it in lukewarm water with a spoonful of hair conditioner for 30 minutes, then gently stretch it and dry it flat. Cotton usually recovers 2 to 4 cm; more than that is permanent.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">It's covered in pills after a few washes.</p><p class=\"xm-a\">Use a fabric shaver on the dry hoodie, then switch to 30°C and air-drying. Blends pill sooner than heavy cotton, so it may be the fabric rather than your washing.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">The print is cracking.</p><p class=\"xm-a\">Cracking can't be reversed. Wash inside out and never iron on the print to slow it down.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">It smells musty after drying.</p><p class=\"xm-a\">It dried too slowly. Rewash it and dry it somewhere with air flow, or use a dehumidifier in the room.</p></div>\n<div class=\"xm-p-src\"><p class=\"xm-hd xm-hd-h2\">How we know</p><p>These steps are based on our <span class=\"xm-a\">40-wash test of 12 hoodies</span> and ISO 6330 domestic washing procedures. Reviewed by Dr. Paul Kim, materials scientist.</p></div>\n<div class=\"xm-s-rel\"><b>Read next:</b> <span class=\"xm-a\">How to stop pilling</span> · <span class=\"xm-a\">The complete laundry symbols guide</span> · <span class=\"xm-a\">Fixing shrunk clothes</span></div>\n</div>"
-   },
-   {
-    "id": "s-foot",
-    "type": "s-foot",
-    "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
-   }
-  ]
- },
- "example_markup": [],
- "labels": [
-  {
-   "id": "publisher-howto-01",
-   "number": 1,
-   "element": "A task-based URL",
-   "short": "Task-based URL",
-   "anchor": "page-wide",
-   "why": "How-to searches are phrased as tasks; a matching URL is clear for people and systems.",
-   "how": "Use /clothing-care/how-to-wash-a-hoodie/.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A06",
-     "url": "https://checklists.seofomo.co/agentic/#A06"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: URL structure best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-02",
-   "number": 2,
-   "element": "A title that states the task",
-   "short": "Title that states the task",
-   "anchor": "p-art",
-   "why": "Matches \"how to\" queries and prompts directly.",
-   "how": "Use the task as the title and H1.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "The title and meta description shape your search snippet and click-through.",
-    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
-    "sources": [
-     {
-      "title": "Google: Title links",
-      "url": "https://developers.google.com/search/docs/appearance/title-link"
-     },
-     {
-      "title": "Google: Meta descriptions and snippets",
-      "url": "https://developers.google.com/search/docs/appearance/snippet"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
-    ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "AI Search Optimization step 4",
-     "url": "https://checklists.seofomo.co/ai-search/#step-4"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Title links",
-     "url": "https://developers.google.com/search/docs/appearance/title-link"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-03",
-   "number": 3,
-   "element": "An author with relevant expertise",
-   "short": "Author with relevant expertise",
-   "anchor": "p-art",
-   "why": "Care advice is more trustworthy from someone with textile expertise.",
-   "how": "Show the author, expertise and updated date.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-04",
-   "number": 4,
-   "element": "A quick answer up front",
-   "short": "Quick answer up front",
-   "anchor": "p-art",
-   "why": "AI answers and featured snippets quote concise answers; busy readers want them first.",
-   "how": "Summarize the whole method in two or three sentences, with its conditions.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "The title and meta description shape your search snippet and click-through.",
-    "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
-    "sources": [
-     {
-      "title": "Google: Title links",
-      "url": "https://developers.google.com/search/docs/appearance/title-link"
-     },
-     {
-      "title": "Google: Meta descriptions and snippets",
-      "url": "https://developers.google.com/search/docs/appearance/snippet"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
-    ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Optimizing for generative AI features",
-     "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    "key": "publisher-howto",
+    "sector": "publisher",
+    "slug": "how-to-guide",
+    "order": 22,
+    "page_type": "howto",
+    "title": "How-to guide",
+    "summary": "Step-by-step instructions with a quick answer, photos and warnings.",
+    "label_count": 10,
+    "source": {
+        "url": "https://examples.seofomo.co/publisher/how-to-guide/",
+        "title": "Publisher How-to Guide Example for SEO &amp; AI Search | SEOFOMO",
+        "description": "Step-by-step instructions with a quick answer, photos and warnings. An annotated publisher how-to guide with 10 labeled elements: why each matters, how to do it and the official sources.",
+        "checked": "2026-12-13"
     },
-    {
-     "title": "Google: Meta descriptions and snippets",
-     "url": "https://developers.google.com/search/docs/appearance/snippet"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-05",
-   "number": 5,
-   "element": "What you need, time and difficulty",
-   "short": "What you need, time and difficulty",
-   "anchor": "p-art",
-   "why": "Sets expectations before starting.",
-   "how": "List materials, time and difficulty in text.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-06",
-   "number": 6,
-   "element": "Numbered steps with photos",
-   "short": "Numbered steps with photos",
-   "anchor": "p-art",
-   "why": "Ordered steps are easy to follow and extract.",
-   "how": "Use an ordered list with one action per step and your own photos with alt text.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "Images can rank in Google Images and appear in search results.",
-    "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
-    "sources": [
-     {
-      "title": "Google: Image SEO",
-      "url": "https://developers.google.com/search/docs/appearance/google-images"
-     }
-    ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
+    "brand": {
+        "name": "The Ashdown Review",
+        "domain": "ashdownreview.example",
+        "what": "a magazine with tested, expert advice"
     },
-    {
-     "title": "Agentic check C06",
-     "url": "https://checklists.seofomo.co/agentic/#C06"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Image SEO",
-     "url": "https://developers.google.com/search/docs/appearance/google-images"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-07",
-   "number": 7,
-   "element": "Warnings and conditions",
-   "short": "Warnings and conditions",
-   "anchor": "p-art",
-   "why": "Exceptions prevent damage and keep quoted answers accurate.",
-   "how": "State what not to do and when steps change.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-08",
-   "number": 8,
-   "element": "A video of the steps",
-   "short": "Video of the steps",
-   "anchor": "p-art",
-   "why": "Video helps people and can appear in video results.",
-   "how": "Embed with a crawlable page, VideoObject markup, thumbnail and transcript.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "Videos can appear in video results and with key moments.",
-    "ai": "Systems that don't watch video rely on the title, description and transcript to understand it.",
-    "sources": [
-     {
-      "title": "Google: Video SEO",
-      "url": "https://developers.google.com/search/docs/appearance/video"
-     }
+    "mock": {
+        "url": "https://ashdownreview.example/clothing-care/how-to-wash-a-hoodie/",
+        "blocks": [
+            {
+                "id": "url-bar",
+                "type": "url-bar",
+                "pins": [],
+                "html": "",
+                "url": "https://ashdownreview.example/clothing-care/how-to-wash-a-hoodie/"
+            },
+            {
+                "id": "p-head",
+                "type": "p-head",
+                "pins": [],
+                "html": "<div class=\"xm-p-head xm-lm-header\"><a class=\"xm-p-logo\" href=\"{{go:publisher-home}}\">The <b>Ashdown</b> Review</a><div class=\"xm-p-nav xm-lm-nav\"><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span><a href=\"{{go:publisher-home}}\">Home</a><span class=\"xm-a\">Tech</span><span class=\"xm-a\">About us</span></div><span class=\"xm-z-btn xm-sm xm-a\">Newsletter</span></div>"
+            },
+            {
+                "id": "page-wide",
+                "type": "page-wide",
+                "pins": [
+                    1,
+                    10
+                ],
+                "html": ""
+            },
+            {
+                "id": "s-crumb",
+                "type": "s-crumb",
+                "pins": [],
+                "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:publisher-home}}\">Home</a> › <a href=\"{{go:publisher-hub}}\">Clothing care</a> › <span class=\"xm-a\">Washing</span> › <span>Hoodies</span></div>"
+            },
+            {
+                "id": "p-art",
+                "type": "p-art",
+                "pins": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                ],
+                "html": "<div class=\"xm-p-art xm-lm-article\"><p class=\"xm-p-kick\">How to · Clothing care</p>\n<p class=\"xm-hd xm-hd-h1\">{{pin:2}}How to wash a hoodie without ruining it</p>\n<p class=\"xm-p-dek\">Seven steps to keep a hoodie soft, the right size and free of pilling, based on our 40-wash test of 12 hoodies.</p>\n{{pin:3}}<div class=\"xm-p-by\"><div><b><a href=\"{{go:publisher-author}}\">Ana López</a></b>, textile engineer · Tested in our wash lab<br/><span>Published 12 Mar 2025 · Updated 2 Dec 2026 (new drying advice from our wash test)</span></div></div>\n<div class=\"xm-p-key\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">Quick answer</p><p>Turn it inside out, wash at 30°C on a gentle cycle with mild detergent, skip fabric softener, and air-dry flat. Takes 5 minutes plus drying. Check the care label first: wool blends and hoodies with special prints may need a different cycle.</p></div>\n<p>{{pin:5}}<b>You need:</b> mild liquid detergent, a mesh laundry bag (optional), a drying rack · <b>Time:</b> 5 min + 12 to 24 h drying · <b>Difficulty:</b> easy</p>\n<p class=\"xm-hd xm-hd-h2\">Before you start: read the care label</p>\n<p>The label inside the side seam overrides general advice, including ours. These are the symbols you'll usually see on a hoodie:</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Symbol</th><th>Means</th><th>What to do</th></tr></thead><tbody><tr><td>Tub with 30</td><td>Wash at 30°C maximum</td><td>Use the 30°C or \"cotton 30\" programme</td></tr><tr><td>Tub with one line underneath</td><td>Gentle cycle</td><td>Use synthetics or \"easy care\"</td></tr><tr><td>Square with a crossed-out circle</td><td>Don't tumble dry</td><td>Air-dry only</td></tr><tr><td>Iron with one dot</td><td>Iron on low (110°C)</td><td>Iron inside out, avoid prints</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:6}}Steps</p>\n<div class=\"xm-p-step\"><span>1</span><div><p class=\"xm-hd xm-hd-h3\">Check the care label</p><p>Follow it if it differs from these steps. Wool, cashmere and some technical fleeces need their own cycle.</p></div></div>\n<div class=\"xm-p-step\"><span>2</span><div><p class=\"xm-hd xm-hd-h3\">Empty the pockets and close the zip</p><p>An open zip snags other clothes and the hood lining. Tie the drawcords loosely so they don't get pulled out.</p></div></div>\n<div class=\"xm-p-step\"><span>3</span><div><p class=\"xm-hd xm-hd-h3\">Turn it inside out</p><p>This protects prints and embroidery and moves the rubbing to the inside, where pills won't show. In our test, the only prints that didn't crack were washed inside out every time.</p></div></div>\n<div class=\"xm-p-step\"><span>4</span><div><p class=\"xm-hd xm-hd-h3\">Wash with similar colours at 30°C on a gentle cycle</p><p>Use a normal dose of mild liquid detergent. Powders can leave white marks on dark fleece. Fill the drum no more than two-thirds full.</p></div></div>\n<div class=\"xm-p-step\"><span>5</span><div><p class=\"xm-hd xm-hd-h3\">Skip the fabric softener</p><p>It coats cotton fibres, makes the inside less absorbent and, in our test, made two hoodies pill sooner.</p></div></div>\n<div class=\"xm-p-step\"><span>6</span><div><p class=\"xm-hd xm-hd-h3\">Reshape and air-dry flat</p><p>Shake it out, pull the cuffs and hem back into shape, and dry it flat or folded over a rack bar. Hanging a wet heavy hoodie stretches the shoulders.</p></div></div>\n<figure class=\"xm-p-fig\"><img alt=\"Hoodie drying on a hanger\" height=\"600\" loading=\"lazy\" src=\"{{ph}}\" width=\"600\"/><figcaption>Step 6: once it's nearly dry, a wide hanger is fine. Photo: Ana López.</figcaption></figure>\n<div class=\"xm-p-step\"><span>7</span><div><p class=\"xm-hd xm-hd-h3\">Store it folded</p><p>Folding stops heavy hoodies stretching on a hanger. Remove any pills with a fabric shaver before they build up.</p></div></div>\n<div class=\"xm-p-box xm-warn\">{{pin:7}}<b>Don't</b><ul><li>Iron directly on prints or embroidery.</li><li>Wash wool blends on a cotton cycle: use a wool cycle at 20°C.</li><li>Use bleach, even on white hoodies; use an oxygen-based stain remover instead.</li><li>Tumble-dry on high: it caused most of the shrinking and pilling in our test.</li></ul></div>\n<p class=\"xm-hd xm-hd-h2\">Washing by fabric</p>\n<div class=\"xm-scroll\"><table class=\"xm-s-tbl\"><thead><tr><th>Fabric</th><th>Temperature</th><th>Cycle</th><th>Drying</th></tr></thead><tbody><tr><td>Heavy cotton (350 gsm and up)</td><td>30°C</td><td>Cotton, gentle</td><td>Flat, 18 to 24 h</td></tr><tr><td>Cotton/polyester blend</td><td>30 to 40°C</td><td>Synthetics</td><td>Flat or low tumble</td></tr><tr><td>Fleece-lined</td><td>30°C</td><td>Gentle</td><td>Flat, no dryer</td></tr><tr><td>Wool or wool blend</td><td>20°C</td><td>Wool</td><td>Flat, away from heat</td></tr></tbody></table></div>\n<p class=\"xm-hd xm-hd-h2\">{{pin:8}}Watch it</p><figure class=\"xm-poster\"><img alt=\"Video thumbnail: washing a hoodie\" height=\"900\" loading=\"lazy\" src=\"{{ph}}\" width=\"1600\"/><span aria-hidden=\"true\" class=\"xm-play\">▶</span><figcaption>1:20 · Chapters: 0:00 Care label · 0:15 Inside out · 0:30 Wash settings · 0:55 Drying · With transcript</figcaption></figure>\n<p class=\"xm-hd xm-hd-h2\">{{pin:9}}If something went wrong</p>\n<div class=\"xm-qa\"><p class=\"xm-q\">My hoodie shrank. Can I fix it?</p><p class=\"xm-a\">Soak it in lukewarm water with a spoonful of hair conditioner for 30 minutes, then gently stretch it and dry it flat. Cotton usually recovers 2 to 4 cm; more than that is permanent.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">It's covered in pills after a few washes.</p><p class=\"xm-a\">Use a fabric shaver on the dry hoodie, then switch to 30°C and air-drying. Blends pill sooner than heavy cotton, so it may be the fabric rather than your washing.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">The print is cracking.</p><p class=\"xm-a\">Cracking can't be reversed. Wash inside out and never iron on the print to slow it down.</p></div>\n<div class=\"xm-qa\"><p class=\"xm-q\">It smells musty after drying.</p><p class=\"xm-a\">It dried too slowly. Rewash it and dry it somewhere with air flow, or use a dehumidifier in the room.</p></div>\n<div class=\"xm-p-src\"><p class=\"xm-hd xm-hd-h2\">How we know</p><p>These steps are based on our <span class=\"xm-a\">40-wash test of 12 hoodies</span> and ISO 6330 domestic washing procedures. Reviewed by Dr. Paul Kim, materials scientist.</p></div>\n<div class=\"xm-s-rel\"><b>Read next:</b> <span class=\"xm-a\">How to stop pilling</span> · <span class=\"xm-a\">The complete laundry symbols guide</span> · <span class=\"xm-a\">Fixing shrunk clothes</span></div>\n</div>"
+            },
+            {
+                "id": "s-foot",
+                "type": "s-foot",
+                "pins": [],
+                "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><a href=\"{{go:publisher-hub}}\">Clothing care</a><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
+            }
+        ]
+    },
+    "example_markup": [],
+    "labels": [
+        {
+            "id": "publisher-howto-01",
+            "number": 1,
+            "element": "A task-based URL",
+            "short": "Task-based URL",
+            "anchor": "page-wide",
+            "why": "How-to searches are phrased as tasks; a matching URL is clear for people and systems.",
+            "how": "Use /clothing-care/how-to-wash-a-hoodie/.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A06",
+                    "url": "https://checklists.seofomo.co/agentic/#A06"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: URL structure best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+                }
+            ],
+            "assessable": true,
+            "check_id": "url-static"
+        },
+        {
+            "id": "publisher-howto-02",
+            "number": 2,
+            "element": "A title that states the task",
+            "short": "Title that states the task",
+            "anchor": "p-art",
+            "why": "Matches \"how to\" queries and prompts directly.",
+            "how": "Use the task as the title and H1.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "The title and meta description shape your search snippet and click-through.",
+                "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+                "sources": [
+                    {
+                        "title": "Google: Title links",
+                        "url": "https://developers.google.com/search/docs/appearance/title-link"
+                    },
+                    {
+                        "title": "Google: Meta descriptions and snippets",
+                        "url": "https://developers.google.com/search/docs/appearance/snippet"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "AI Search Optimization step 4",
+                    "url": "https://checklists.seofomo.co/ai-search/#step-4"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Title links",
+                    "url": "https://developers.google.com/search/docs/appearance/title-link"
+                }
+            ],
+            "assessable": true,
+            "check_id": "title"
+        },
+        {
+            "id": "publisher-howto-03",
+            "number": 3,
+            "element": "An author with relevant expertise",
+            "short": "Author with relevant expertise",
+            "anchor": "p-art",
+            "why": "Care advice is more trustworthy from someone with textile expertise.",
+            "how": "Show the author, expertise and updated date.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "byline"
+        },
+        {
+            "id": "publisher-howto-04",
+            "number": 4,
+            "element": "A quick answer up front",
+            "short": "Quick answer up front",
+            "anchor": "p-art",
+            "why": "AI answers and featured snippets quote concise answers; busy readers want them first.",
+            "how": "Summarize the whole method in two or three sentences, with its conditions.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "The title and meta description shape your search snippet and click-through.",
+                "ai": "AI answers usually show your page as a source link and quote the page content itself, and AI systems retrieve passages on their own, so the opening lines matter as much as the meta description and claims should keep their conditions next to them.",
+                "sources": [
+                    {
+                        "title": "Google: Title links",
+                        "url": "https://developers.google.com/search/docs/appearance/title-link"
+                    },
+                    {
+                        "title": "Google: Meta descriptions and snippets",
+                        "url": "https://developers.google.com/search/docs/appearance/snippet"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Optimizing for generative AI features",
+                    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                },
+                {
+                    "title": "Google: Meta descriptions and snippets",
+                    "url": "https://developers.google.com/search/docs/appearance/snippet"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-howto-05",
+            "number": 5,
+            "element": "What you need, time and difficulty",
+            "short": "What you need, time and difficulty",
+            "anchor": "p-art",
+            "why": "Sets expectations before starting.",
+            "how": "List materials, time and difficulty in text.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-howto-06",
+            "number": 6,
+            "element": "Numbered steps with photos",
+            "short": "Numbered steps with photos",
+            "anchor": "p-art",
+            "why": "Ordered steps are easy to follow and extract.",
+            "how": "Use an ordered list with one action per step and your own photos with alt text.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "Images can rank in Google Images and appear in search results.",
+                "ai": "AI answers increasingly show images, and AI systems rely on alt text and the surrounding text to understand them.",
+                "sources": [
+                    {
+                        "title": "Google: Image SEO",
+                        "url": "https://developers.google.com/search/docs/appearance/google-images"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                },
+                {
+                    "title": "Agentic check C06",
+                    "url": "https://checklists.seofomo.co/agentic/#C06"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Image SEO",
+                    "url": "https://developers.google.com/search/docs/appearance/google-images"
+                }
+            ],
+            "assessable": true,
+            "check_id": "numbered-steps"
+        },
+        {
+            "id": "publisher-howto-07",
+            "number": 7,
+            "element": "Warnings and conditions",
+            "short": "Warnings and conditions",
+            "anchor": "p-art",
+            "why": "Exceptions prevent damage and keep quoted answers accurate.",
+            "how": "State what not to do and when steps change.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-howto-08",
+            "number": 8,
+            "element": "A video of the steps",
+            "short": "Video of the steps",
+            "anchor": "p-art",
+            "why": "Video helps people and can appear in video results.",
+            "how": "Embed with a crawlable page, VideoObject markup, thumbnail and transcript.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "Videos can appear in video results and with key moments.",
+                "ai": "Systems that don't watch video rely on the title, description and transcript to understand it.",
+                "sources": [
+                    {
+                        "title": "Google: Video SEO",
+                        "url": "https://developers.google.com/search/docs/appearance/video"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C06",
+                    "url": "https://checklists.seofomo.co/agentic/#C06"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Video SEO",
+                    "url": "https://developers.google.com/search/docs/appearance/video"
+                }
+            ],
+            "assessable": true,
+            "check_id": "video"
+        },
+        {
+            "id": "publisher-howto-09",
+            "number": 9,
+            "element": "Troubleshooting",
+            "short": "Troubleshooting",
+            "anchor": "p-art",
+            "why": "Covers what people ask after something goes wrong.",
+            "how": "Answer common problems with practical fixes.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-howto-10",
+            "number": 10,
+            "element": "HowTo markup: optional, no rich result",
+            "short": "HowTo markup is optional now",
+            "anchor": "page-wide",
+            "why": "Google stopped showing HowTo rich results in 2023, so the content itself is what matters.",
+            "how": "You can keep HowTo markup if you have it, but invest in clear steps, images and video instead.",
+            "helps": [
+                "SEO"
+            ],
+            "seo_vs_ai": null,
+            "scope": {
+                "title": "SEO only, and limited",
+                "text": "Google no longer shows HowTo rich results (since 2023), and no AI platform documents using HowTo markup. The steps themselves still help both SEO and AI search.",
+                "sources": [
+                    {
+                        "title": "Google: Changes to HowTo and FAQ rich results (2023)",
+                        "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    }
+                ]
+            },
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C05",
+                    "url": "https://checklists.seofomo.co/agentic/#C05"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Changes to HowTo and FAQ rich results (2023)",
+                    "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
+                }
+            ],
+            "assessable": true,
+            "check_id": "schema-howto"
+        }
     ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C06",
-     "url": "https://checklists.seofomo.co/agentic/#C06"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Video SEO",
-     "url": "https://developers.google.com/search/docs/appearance/video"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-09",
-   "number": 9,
-   "element": "Troubleshooting",
-   "short": "Troubleshooting",
-   "anchor": "p-art",
-   "why": "Covers what people ask after something goes wrong.",
-   "how": "Answer common problems with practical fixes.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-howto-10",
-   "number": 10,
-   "element": "HowTo markup: optional, no rich result",
-   "short": "HowTo markup is optional now",
-   "anchor": "page-wide",
-   "why": "Google stopped showing HowTo rich results in 2023, so the content itself is what matters.",
-   "how": "You can keep HowTo markup if you have it, but invest in clear steps, images and video instead.",
-   "helps": [
-    "SEO"
-   ],
-   "seo_vs_ai": null,
-   "scope": {
-    "title": "SEO only, and limited",
-    "text": "Google no longer shows HowTo rich results (since 2023), and no AI platform documents using HowTo markup. The steps themselves still help both SEO and AI search.",
-    "sources": [
-     {
-      "title": "Google: Changes to HowTo and FAQ rich results (2023)",
-      "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     }
-    ]
-   },
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C05",
-     "url": "https://checklists.seofomo.co/agentic/#C05"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Changes to HowTo and FAQ rich results (2023)",
-     "url": "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  }
- ]
 }

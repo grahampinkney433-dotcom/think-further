@@ -1,505 +1,505 @@
 {
- "key": "publisher-hub",
- "sector": "publisher",
- "slug": "topic-hub-page",
- "order": 19,
- "page_type": "hub",
- "title": "Topic hub page",
- "summary": "A topic hub that organizes depth and shows the experts behind it.",
- "label_count": 10,
- "source": {
-  "url": "https://examples.seofomo.co/publisher/topic-hub-page/",
-  "title": "Publisher Topic Hub Page Example for SEO &amp; AI Search | SEOFOMO",
-  "description": "A topic hub that organizes depth and shows the experts behind it. An annotated publisher topic hub page with 10 labeled elements: why each matters, how to do it and the official sources.",
-  "checked": "2026-12-13"
- },
- "brand": {
-  "name": "The Ashdown Review",
-  "domain": "ashdownreview.example",
-  "what": "a magazine with tested, expert advice"
- },
- "mock": {
-  "url": "https://ashdownreview.example/clothing-care/",
-  "blocks": [
-   {
-    "id": "url-bar",
-    "type": "url-bar",
-    "pins": [],
-    "html": "",
-    "url": "https://ashdownreview.example/clothing-care/"
-   },
-   {
-    "id": "p-head",
-    "type": "p-head",
-    "pins": [],
-    "html": "<div class=\"xm-p-head xm-lm-header\"><a class=\"xm-p-logo\" href=\"{{go:publisher-home}}\">The <b>Ashdown</b> Review</a><div class=\"xm-p-nav xm-lm-nav\"><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span><a href=\"{{go:publisher-home}}\">Home</a><span class=\"xm-a\">Tech</span><span class=\"xm-a\">About us</span></div><span class=\"xm-z-btn xm-sm xm-a\">Newsletter</span></div>"
-   },
-   {
-    "id": "page-wide",
-    "type": "page-wide",
-    "pins": [
-     1,
-     10
-    ],
-    "html": ""
-   },
-   {
-    "id": "s-crumb",
-    "type": "s-crumb",
-    "pins": [],
-    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:publisher-home}}\">Home</a> › <span>Clothing care</span></div>"
-   },
-   {
-    "id": "p-hub",
-    "type": "p-hub",
-    "pins": [
-     2
-    ],
-    "html": "<div class=\"xm-p-hub xm-lm-section\"><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Clothing care</p><p class=\"xm-p-dek\">Practical, tested advice on washing, drying, storing and repairing clothes so they last longer. Every guide is written or reviewed by a textile specialist and based on our own wash and wear tests.</p><p class=\"xm-s-meta\">128 guides · Updated weekly · <span class=\"xm-a\">How we test clothing</span></p></div>"
-   },
-   {
-    "id": "s-sec",
-    "type": "s-sec",
-    "pins": [
-     3
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<p class=\"xm-hd xm-hd-h2\">Start here</p><div class=\"xm-guides\"><a href=\"{{go:publisher-article}}\"><b>How long do hoodies last?</b>We washed 12 of them 40 times. Here's what lasted.</a><span class=\"xm-a\"><b>The complete laundry symbols guide</b>Every symbol on a care label, explained with examples.</span><span class=\"xm-a\"><b>How to stop pilling</b>What works, what doesn't, and why it happens.</span><a href=\"{{go:publisher-howto}}\"><b>How to wash a hoodie without ruining it</b>Seven steps, five minutes plus drying.</a><span class=\"xm-a\"><b>Wash temperatures explained</b>When 30°C is enough, and when you need 60°C.</span><span class=\"xm-a\"><b>Fixing shrunk clothes</b>What you can rescue, and how far it will stretch.</span></div></div>"
-   },
-   {
-    "id": "s-sec-2",
-    "type": "s-sec",
-    "pins": [
-     4
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">Browse by topic</p><div class=\"xm-z-chips\"><span class=\"xm-a\">Washing (24)</span><span class=\"xm-a\">Drying (11)</span><span class=\"xm-a\">Stains (18)</span><span class=\"xm-a\">Repairs (9)</span><span class=\"xm-a\">Wool and knitwear (12)</span><span class=\"xm-a\">Denim (7)</span><span class=\"xm-a\">Activewear (8)</span><span class=\"xm-a\">Storage (6)</span><span class=\"xm-a\">Shoes (10)</span><span class=\"xm-a\">Sustainable care (13)</span></div>\n<div class=\"xm-p-grid2\"><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Washing</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a></li><li><span class=\"xm-a\">Do you need to separate colours?</span></li><li><span class=\"xm-a\">How much detergent to use</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Stains</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">How to remove coffee stains</span></li><li><span class=\"xm-a\">Grease stains on cotton</span></li><li><span class=\"xm-a\">Sweat marks and yellowing</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Repairs</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">Fixing a stretched-out neckline</span></li><li><span class=\"xm-a\">Replacing a hoodie drawcord</span></li><li><span class=\"xm-a\">Darning a hole in a sweater</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Wool and knitwear</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">How to wash wool by hand</span></li><li><span class=\"xm-a\">Storing knitwear and stopping moths</span></li><li><span class=\"xm-a\">Unshrinking a wool sweater</span></li></ul></div></div></div>"
-   },
-   {
-    "id": "s-sec-3",
-    "type": "s-sec",
-    "pins": [
-     5
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Latest and recently updated</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a> <span>Updated 2 Dec 2026</span></li><li><a href=\"{{go:publisher-article}}\">How long do hoodies last? We washed 12 of them 40 times</a> <span>Updated 2 Dec 2026</span></li><li><span class=\"xm-a\">Do laundry eggs work? We tested them</span> <span>28 Nov 2026</span></li><li><span class=\"xm-a\">Fixing a stretched-out neckline</span> <span>20 Nov 2026</span></li><li><span class=\"xm-a\">Is cold-water detergent worth it?</span> <span>14 Nov 2026</span></li><li><span class=\"xm-a\">How to dry clothes indoors without damp</span> <span>Updated 9 Nov 2026</span></li></ul></div>"
-   },
-   {
-    "id": "s-sec-4",
-    "type": "s-sec",
-    "pins": [
-     6
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Our clothing care experts</p><div class=\"xm-p-people\"><a href=\"{{go:publisher-author}}\"><b>Ana López</b>Senior editor · Textile engineer, 12 years in garment durability testing</a><span class=\"xm-a\"><b>Dr. Paul Kim</b>Reviewer · Materials scientist, PhD in fibre science</span><span class=\"xm-a\"><b>Clara Vidal</b>Staff writer · Former dry cleaner, stains and repairs</span><span class=\"xm-a\"><b>Leo Baptiste</b>Testing lead · Runs our wash lab</span></div></div>"
-   },
-   {
-    "id": "s-sec-5",
-    "type": "s-sec",
-    "pins": [
-     7
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">How we work</p><p>Our advice comes from hands-on testing in our wash lab in Manchester: four domestic machines, a conditioning room and a pilling tester. We buy what we test, and brands never see articles before publication. <span class=\"xm-a\">How we test clothing</span> · <span class=\"xm-a\">Editorial standards</span> · <span class=\"xm-a\">How we make money</span></p></div>"
-   },
-   {
-    "id": "s-sec-6",
-    "type": "s-sec",
-    "pins": [
-     8
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p class=\"xm-hd xm-hd-h2\">Clothing care questions</p><div class=\"xm-qa\"><p class=\"xm-q\">How often should you wash a hoodie?</p><p class=\"xm-a\">Every 4 to 6 wears unless it's visibly dirty; washing less often makes it last longer. <span class=\"xm-a\">Full guide</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Is 30°C hot enough to get clothes clean?</p><p class=\"xm-a\">For everyday dirt, yes, with a modern detergent. Use 60°C for towels, bedding and anything soiled. <span class=\"xm-a\">Wash temperatures explained</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Does fabric softener damage clothes?</p><p class=\"xm-a\">It can make cotton pill sooner and reduces the absorbency of towels and sportswear. <span class=\"xm-a\">Our test</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Can you unshrink clothes?</p><p class=\"xm-a\">Partly: cotton and wool can often be stretched back a few centimetres after soaking. <span class=\"xm-a\">How to do it</span></p></div></div>"
-   },
-   {
-    "id": "s-sec-7",
-    "type": "s-sec",
-    "pins": [
-     9
-    ],
-    "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:9}}<p>Related topics: <span class=\"xm-a\">Sustainable fashion</span> · <span class=\"xm-a\">Buying guides: clothing</span> · <span class=\"xm-a\">Home cleaning</span> · <span class=\"xm-a\">Laundry appliances</span></p><div class=\"xm-pages xm-lm-nav\"><span>1</span><span class=\"xm-a\">2</span><span class=\"xm-a\">3</span><span class=\"xm-a\">Next →</span></div></div>"
-   },
-   {
-    "id": "s-foot",
-    "type": "s-foot",
-    "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
-   }
-  ]
- },
- "example_markup": [],
- "labels": [
-  {
-   "id": "publisher-hub-01",
-   "number": 1,
-   "element": "A static topic URL",
-   "short": "Static topic URL",
-   "anchor": "page-wide",
-   "why": "A stable hub URL accumulates links and authority over time.",
-   "how": "Use /clothing-care/ and keep it as the permanent home for the topic.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A06",
-     "url": "https://checklists.seofomo.co/agentic/#A06"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: URL structure best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-02",
-   "number": 2,
-   "element": "A clear H1 and helpful intro",
-   "short": "Hub H1 and intro",
-   "anchor": "p-hub",
-   "why": "Tells people and search engines what the topic covers and why to trust it.",
-   "how": "Name the topic in the H1 and say what readers will find and who writes it.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C01",
-     "url": "https://checklists.seofomo.co/agentic/#C01"
+    "key": "publisher-hub",
+    "sector": "publisher",
+    "slug": "topic-hub-page",
+    "order": 19,
+    "page_type": "hub",
+    "title": "Topic hub page",
+    "summary": "A topic hub that organizes depth and shows the experts behind it.",
+    "label_count": 10,
+    "source": {
+        "url": "https://examples.seofomo.co/publisher/topic-hub-page/",
+        "title": "Publisher Topic Hub Page Example for SEO &amp; AI Search | SEOFOMO",
+        "description": "A topic hub that organizes depth and shows the experts behind it. An annotated publisher topic hub page with 10 labeled elements: why each matters, how to do it and the official sources.",
+        "checked": "2026-12-13"
     },
-    {
-     "title": "Agentic check E01",
-     "url": "https://checklists.seofomo.co/agentic/#E01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-03",
-   "number": 3,
-   "element": "Start here: the most useful guides",
-   "short": "Start here: key guides",
-   "anchor": "s-sec",
-   "why": "Points people and crawlers to your best, most comprehensive content first.",
-   "how": "Feature 3 to 6 evergreen guides at the top of the hub.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Content Prioritization",
-     "url": "https://checklists.seofomo.co/content-prioritization/"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-04",
-   "number": 4,
-   "element": "Organized subtopics",
-   "short": "Subtopics, organized",
-   "anchor": "s-sec-2",
-   "why": "A clear structure shows depth on the topic and helps people find specific answers.",
-   "how": "Group content into subtopics with their own pages and counts.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-05",
-   "number": 5,
-   "element": "Latest and recently updated articles",
-   "short": "Latest and updated articles",
-   "anchor": "s-sec-3",
-   "why": "Shows the topic is maintained and gives crawlers a path to new content.",
-   "how": "List new and updated articles with dates, in plain links.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C04",
-     "url": "https://checklists.seofomo.co/agentic/#C04"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-06",
-   "number": 6,
-   "element": "The experts behind the topic",
-   "short": "The experts behind the topic",
-   "anchor": "s-sec-4",
-   "why": "Linking the people with relevant expertise to the topic builds trust.",
-   "how": "Show the main authors and reviewers with their expertise, linked to their author pages.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-07",
-   "number": 7,
-   "element": "Links to how you test and your standards",
-   "short": "How we test, linked",
-   "anchor": "s-sec-5",
-   "why": "Explaining how content is produced helps readers judge its reliability.",
-   "how": "Link your testing methodology and editorial standards from every hub.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
+    "brand": {
+        "name": "The Ashdown Review",
+        "domain": "ashdownreview.example",
+        "what": "a magazine with tested, expert advice"
     },
-    {
-     "title": "Agentic check G03",
-     "url": "https://checklists.seofomo.co/agentic/#G03"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-08",
-   "number": 8,
-   "element": "Topic FAQs",
-   "short": "Topic FAQs",
-   "anchor": "s-sec-6",
-   "why": "Short answers to common questions match conversational prompts and link to depth.",
-   "how": "Answer the most common questions briefly and link to the full guide.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C02",
-     "url": "https://checklists.seofomo.co/agentic/#C02"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-09",
-   "number": 9,
-   "element": "Related hubs and crawlable pagination",
-   "short": "Related topic hubs",
-   "anchor": "s-sec-7",
-   "why": "Connects the topic to neighbouring ones and lets crawlers reach every article.",
-   "how": "Link related hubs and use numbered pagination links.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "Clean, crawlable URLs avoid wasting crawl budget on duplicates.",
-    "ai": "AI crawlers discover pages by following links too; clean, linked URLs help them reach and cite the right page.",
-    "sources": [
-     {
-      "title": "Google: Crawling of faceted navigation",
-      "url": "https://developers.google.com/crawling/docs/faceted-navigation"
-     },
-     {
-      "title": "Google: Pagination and incremental loading",
-      "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
-     }
+    "mock": {
+        "url": "https://ashdownreview.example/clothing-care/",
+        "blocks": [
+            {
+                "id": "url-bar",
+                "type": "url-bar",
+                "pins": [],
+                "html": "",
+                "url": "https://ashdownreview.example/clothing-care/"
+            },
+            {
+                "id": "p-head",
+                "type": "p-head",
+                "pins": [],
+                "html": "<div class=\"xm-p-head xm-lm-header\"><a class=\"xm-p-logo\" href=\"{{go:publisher-home}}\">The <b>Ashdown</b> Review</a><div class=\"xm-p-nav xm-lm-nav\"><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span><a href=\"{{go:publisher-home}}\">Home</a><span class=\"xm-a\">Tech</span><span class=\"xm-a\">About us</span></div><span class=\"xm-z-btn xm-sm xm-a\">Newsletter</span></div>"
+            },
+            {
+                "id": "page-wide",
+                "type": "page-wide",
+                "pins": [
+                    1,
+                    10
+                ],
+                "html": ""
+            },
+            {
+                "id": "s-crumb",
+                "type": "s-crumb",
+                "pins": [],
+                "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:publisher-home}}\">Home</a> › <span>Clothing care</span></div>"
+            },
+            {
+                "id": "p-hub",
+                "type": "p-hub",
+                "pins": [
+                    2
+                ],
+                "html": "<div class=\"xm-p-hub xm-lm-section\"><p class=\"xm-hd xm-hd-h1\">{{pin:2}}Clothing care</p><p class=\"xm-p-dek\">Practical, tested advice on washing, drying, storing and repairing clothes so they last longer. Every guide is written or reviewed by a textile specialist and based on our own wash and wear tests.</p><p class=\"xm-s-meta\">128 guides · Updated weekly · <span class=\"xm-a\">How we test clothing</span></p></div>"
+            },
+            {
+                "id": "s-sec",
+                "type": "s-sec",
+                "pins": [
+                    3
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:3}}<p class=\"xm-hd xm-hd-h2\">Start here</p><div class=\"xm-guides\"><a href=\"{{go:publisher-article}}\"><b>How long do hoodies last?</b>We washed 12 of them 40 times. Here's what lasted.</a><span class=\"xm-a\"><b>The complete laundry symbols guide</b>Every symbol on a care label, explained with examples.</span><span class=\"xm-a\"><b>How to stop pilling</b>What works, what doesn't, and why it happens.</span><a href=\"{{go:publisher-howto}}\"><b>How to wash a hoodie without ruining it</b>Seven steps, five minutes plus drying.</a><span class=\"xm-a\"><b>Wash temperatures explained</b>When 30°C is enough, and when you need 60°C.</span><span class=\"xm-a\"><b>Fixing shrunk clothes</b>What you can rescue, and how far it will stretch.</span></div></div>"
+            },
+            {
+                "id": "s-sec-2",
+                "type": "s-sec",
+                "pins": [
+                    4
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<p class=\"xm-hd xm-hd-h2\">Browse by topic</p><div class=\"xm-z-chips\"><span class=\"xm-a\">Washing (24)</span><span class=\"xm-a\">Drying (11)</span><span class=\"xm-a\">Stains (18)</span><span class=\"xm-a\">Repairs (9)</span><span class=\"xm-a\">Wool and knitwear (12)</span><span class=\"xm-a\">Denim (7)</span><span class=\"xm-a\">Activewear (8)</span><span class=\"xm-a\">Storage (6)</span><span class=\"xm-a\">Shoes (10)</span><span class=\"xm-a\">Sustainable care (13)</span></div>\n<div class=\"xm-p-grid2\"><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Washing</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a></li><li><span class=\"xm-a\">Do you need to separate colours?</span></li><li><span class=\"xm-a\">How much detergent to use</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Stains</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">How to remove coffee stains</span></li><li><span class=\"xm-a\">Grease stains on cotton</span></li><li><span class=\"xm-a\">Sweat marks and yellowing</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Repairs</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">Fixing a stretched-out neckline</span></li><li><span class=\"xm-a\">Replacing a hoodie drawcord</span></li><li><span class=\"xm-a\">Darning a hole in a sweater</span></li></ul></div><div class=\"xm-p-sec\"><p class=\"xm-hd xm-hd-h3\">Wool and knitwear</p><ul class=\"xm-p-list\"><li><span class=\"xm-a\">How to wash wool by hand</span></li><li><span class=\"xm-a\">Storing knitwear and stopping moths</span></li><li><span class=\"xm-a\">Unshrinking a wool sweater</span></li></ul></div></div></div>"
+            },
+            {
+                "id": "s-sec-3",
+                "type": "s-sec",
+                "pins": [
+                    5
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-hd xm-hd-h2\">Latest and recently updated</p><ul class=\"xm-p-list\"><li><a href=\"{{go:publisher-howto}}\">How to wash a hoodie without ruining it</a> <span>Updated 2 Dec 2026</span></li><li><a href=\"{{go:publisher-article}}\">How long do hoodies last? We washed 12 of them 40 times</a> <span>Updated 2 Dec 2026</span></li><li><span class=\"xm-a\">Do laundry eggs work? We tested them</span> <span>28 Nov 2026</span></li><li><span class=\"xm-a\">Fixing a stretched-out neckline</span> <span>20 Nov 2026</span></li><li><span class=\"xm-a\">Is cold-water detergent worth it?</span> <span>14 Nov 2026</span></li><li><span class=\"xm-a\">How to dry clothes indoors without damp</span> <span>Updated 9 Nov 2026</span></li></ul></div>"
+            },
+            {
+                "id": "s-sec-4",
+                "type": "s-sec",
+                "pins": [
+                    6
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<p class=\"xm-hd xm-hd-h2\">Our clothing care experts</p><div class=\"xm-p-people\"><a href=\"{{go:publisher-author}}\"><b>Ana López</b>Senior editor · Textile engineer, 12 years in garment durability testing</a><span class=\"xm-a\"><b>Dr. Paul Kim</b>Reviewer · Materials scientist, PhD in fibre science</span><span class=\"xm-a\"><b>Clara Vidal</b>Staff writer · Former dry cleaner, stains and repairs</span><span class=\"xm-a\"><b>Leo Baptiste</b>Testing lead · Runs our wash lab</span></div></div>"
+            },
+            {
+                "id": "s-sec-5",
+                "type": "s-sec",
+                "pins": [
+                    7
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p class=\"xm-hd xm-hd-h2\">How we work</p><p>Our advice comes from hands-on testing in our wash lab in Manchester: four domestic machines, a conditioning room and a pilling tester. We buy what we test, and brands never see articles before publication. <span class=\"xm-a\">How we test clothing</span> · <span class=\"xm-a\">Editorial standards</span> · <span class=\"xm-a\">How we make money</span></p></div>"
+            },
+            {
+                "id": "s-sec-6",
+                "type": "s-sec",
+                "pins": [
+                    8
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p class=\"xm-hd xm-hd-h2\">Clothing care questions</p><div class=\"xm-qa\"><p class=\"xm-q\">How often should you wash a hoodie?</p><p class=\"xm-a\">Every 4 to 6 wears unless it's visibly dirty; washing less often makes it last longer. <span class=\"xm-a\">Full guide</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Is 30°C hot enough to get clothes clean?</p><p class=\"xm-a\">For everyday dirt, yes, with a modern detergent. Use 60°C for towels, bedding and anything soiled. <span class=\"xm-a\">Wash temperatures explained</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Does fabric softener damage clothes?</p><p class=\"xm-a\">It can make cotton pill sooner and reduces the absorbency of towels and sportswear. <span class=\"xm-a\">Our test</span></p></div><div class=\"xm-qa\"><p class=\"xm-q\">Can you unshrink clothes?</p><p class=\"xm-a\">Partly: cotton and wool can often be stretched back a few centimetres after soaking. <span class=\"xm-a\">How to do it</span></p></div></div>"
+            },
+            {
+                "id": "s-sec-7",
+                "type": "s-sec",
+                "pins": [
+                    9
+                ],
+                "html": "<div class=\"xm-s-sec xm-s-rel xm-lm-section\">{{pin:9}}<p>Related topics: <span class=\"xm-a\">Sustainable fashion</span> · <span class=\"xm-a\">Buying guides: clothing</span> · <span class=\"xm-a\">Home cleaning</span> · <span class=\"xm-a\">Laundry appliances</span></p><div class=\"xm-pages xm-lm-nav\"><span>1</span><span class=\"xm-a\">2</span><span class=\"xm-a\">3</span><span class=\"xm-a\">Next →</span></div></div>"
+            },
+            {
+                "id": "s-foot",
+                "type": "s-foot",
+                "pins": [],
+                "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>The Ashdown Review</b><span class=\"xm-a\">About us</span><span class=\"xm-a\">Editorial standards</span><span class=\"xm-a\">How we test</span><span class=\"xm-a\">Corrections</span></div>\n<div><b>Sections</b><span class=\"xm-a\">Clothing care</span><span class=\"xm-a\">Tested</span><span class=\"xm-a\">Buying guides</span></div>\n<div><b>Policies</b><span class=\"xm-a\">Affiliate disclosure</span><span class=\"xm-a\">Privacy</span><span class=\"xm-a\">Contact the editors</span></div>\n<div><b>Ashdown Media Ltd (fictional)</b><span>2 Example Lane, Manchester</span><span>editors@ashdownreview.example</span></div></div>"
+            }
+        ]
+    },
+    "example_markup": [],
+    "labels": [
+        {
+            "id": "publisher-hub-01",
+            "number": 1,
+            "element": "A static topic URL",
+            "short": "Static topic URL",
+            "anchor": "page-wide",
+            "why": "A stable hub URL accumulates links and authority over time.",
+            "how": "Use /clothing-care/ and keep it as the permanent home for the topic.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A06",
+                    "url": "https://checklists.seofomo.co/agentic/#A06"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: URL structure best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+                }
+            ],
+            "assessable": true,
+            "check_id": "url-static"
+        },
+        {
+            "id": "publisher-hub-02",
+            "number": 2,
+            "element": "A clear H1 and helpful intro",
+            "short": "Hub H1 and intro",
+            "anchor": "p-hub",
+            "why": "Tells people and search engines what the topic covers and why to trust it.",
+            "how": "Name the topic in the H1 and say what readers will find and who writes it.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C01",
+                    "url": "https://checklists.seofomo.co/agentic/#C01"
+                },
+                {
+                    "title": "Agentic check E01",
+                    "url": "https://checklists.seofomo.co/agentic/#E01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "h1"
+        },
+        {
+            "id": "publisher-hub-03",
+            "number": 3,
+            "element": "Start here: the most useful guides",
+            "short": "Start here: key guides",
+            "anchor": "s-sec",
+            "why": "Points people and crawlers to your best, most comprehensive content first.",
+            "how": "Feature 3 to 6 evergreen guides at the top of the hub.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Content Prioritization",
+                    "url": "https://checklists.seofomo.co/content-prioritization/"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-04",
+            "number": 4,
+            "element": "Organized subtopics",
+            "short": "Subtopics, organized",
+            "anchor": "s-sec-2",
+            "why": "A clear structure shows depth on the topic and helps people find specific answers.",
+            "how": "Group content into subtopics with their own pages and counts.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-05",
+            "number": 5,
+            "element": "Latest and recently updated articles",
+            "short": "Latest and updated articles",
+            "anchor": "s-sec-3",
+            "why": "Shows the topic is maintained and gives crawlers a path to new content.",
+            "how": "List new and updated articles with dates, in plain links.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C04",
+                    "url": "https://checklists.seofomo.co/agentic/#C04"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-06",
+            "number": 6,
+            "element": "The experts behind the topic",
+            "short": "The experts behind the topic",
+            "anchor": "s-sec-4",
+            "why": "Linking the people with relevant expertise to the topic builds trust.",
+            "how": "Show the main authors and reviewers with their expertise, linked to their author pages.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-07",
+            "number": 7,
+            "element": "Links to how you test and your standards",
+            "short": "How we test, linked",
+            "anchor": "s-sec-5",
+            "why": "Explaining how content is produced helps readers judge its reliability.",
+            "how": "Link your testing methodology and editorial standards from every hub.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                },
+                {
+                    "title": "Agentic check G03",
+                    "url": "https://checklists.seofomo.co/agentic/#G03"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-08",
+            "number": 8,
+            "element": "Topic FAQs",
+            "short": "Topic FAQs",
+            "anchor": "s-sec-6",
+            "why": "Short answers to common questions match conversational prompts and link to depth.",
+            "how": "Answer the most common questions briefly and link to the full guide.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C02",
+                    "url": "https://checklists.seofomo.co/agentic/#C02"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "publisher-hub-09",
+            "number": 9,
+            "element": "Related hubs and crawlable pagination",
+            "short": "Related topic hubs",
+            "anchor": "s-sec-7",
+            "why": "Connects the topic to neighbouring ones and lets crawlers reach every article.",
+            "how": "Link related hubs and use numbered pagination links.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "Clean, crawlable URLs avoid wasting crawl budget on duplicates.",
+                "ai": "AI crawlers discover pages by following links too; clean, linked URLs help them reach and cite the right page.",
+                "sources": [
+                    {
+                        "title": "Google: Crawling of faceted navigation",
+                        "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+                    },
+                    {
+                        "title": "Google: Pagination and incremental loading",
+                        "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                },
+                {
+                    "title": "Google: Pagination and incremental loading",
+                    "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+                }
+            ],
+            "assessable": true,
+            "check_id": "pagination"
+        },
+        {
+            "id": "publisher-hub-10",
+            "number": 10,
+            "element": "BreadcrumbList and CollectionPage markup",
+            "short": "CollectionPage markup and pagination",
+            "anchor": "page-wide",
+            "why": "Helps search engines understand the hub and its place on the site.",
+            "how": "Add BreadcrumbList and, optionally, CollectionPage; keep paginated pages self-canonical.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": {
+                "title": "SEO, and Google's AI features",
+                "text": "This markup makes pages eligible for Google or Bing search features such as rich results, site names, byline dates or breadcrumbs. It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that it extracts and indexes structured data as entities that AI Overviews and AI Mode draw on. Other AI platforms don't document using it.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    },
+                    {
+                        "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+                        "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+                    }
+                ]
+            },
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C05",
+                    "url": "https://checklists.seofomo.co/agentic/#C05"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Breadcrumb structured data",
+                    "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+                },
+                {
+                    "title": "Google: Pagination and incremental loading",
+                    "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+                }
+            ],
+            "assessable": true,
+            "check_id": "schema-breadcrumb-collection"
+        }
     ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    },
-    {
-     "title": "Google: Pagination and incremental loading",
-     "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "publisher-hub-10",
-   "number": 10,
-   "element": "BreadcrumbList and CollectionPage markup",
-   "short": "CollectionPage markup and pagination",
-   "anchor": "page-wide",
-   "why": "Helps search engines understand the hub and its place on the site.",
-   "how": "Add BreadcrumbList and, optionally, CollectionPage; keep paginated pages self-canonical.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": {
-    "title": "SEO, and Google's AI features",
-    "text": "This markup makes pages eligible for Google or Bing search features such as rich results, site names, byline dates or breadcrumbs. It isn't required for Google's AI features, but Google explained at Search Central Live Zurich (December 2026) that it extracts and indexes structured data as entities that AI Overviews and AI Mode draw on. Other AI platforms don't document using it.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     },
-     {
-      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
-      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
-     }
-    ]
-   },
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C05",
-     "url": "https://checklists.seofomo.co/agentic/#C05"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Breadcrumb structured data",
-     "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
-    },
-    {
-     "title": "Google: Pagination and incremental loading",
-     "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  }
- ]
 }

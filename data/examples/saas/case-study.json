@@ -1,526 +1,526 @@
 {
- "key": "saas-case",
- "sector": "saas",
- "slug": "case-study",
- "order": 16,
- "page_type": "case",
- "title": "Case study",
- "summary": "A customer story with measurable results and how they were measured.",
- "label_count": 9,
- "source": {
-  "url": "https://examples.seofomo.co/saas/case-study/",
-  "title": "SaaS Case Study Example for SEO &amp; AI Search | SEOFOMO",
-  "description": "A customer story with measurable results and how they were measured. An annotated saas case study with 9 labeled elements: why each matters, how to do it and the official sources.",
-  "checked": "2026-12-13"
- },
- "brand": {
-  "name": "Cairnlight",
-  "domain": "cairnlight.example",
-  "what": "a software tool that tracks AI search visibility"
- },
- "mock": {
-  "url": "https://cairnlight.example/customers/exampleton-outdoor/",
-  "blocks": [
-   {
-    "id": "url-bar",
-    "type": "url-bar",
-    "pins": [],
-    "html": "",
-    "url": "https://cairnlight.example/customers/exampleton-outdoor/"
-   },
-   {
-    "id": "z-promo",
-    "type": "z-promo",
-    "pins": [],
-    "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
-   },
-   {
-    "id": "z-head",
-    "type": "z-head",
-    "pins": [],
-    "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
-   },
-   {
-    "id": "page-wide",
-    "type": "page-wide",
-    "pins": [
-     1,
-     9
-    ],
-    "html": ""
-   },
-   {
-    "id": "s-crumb",
-    "type": "s-crumb",
-    "pins": [],
-    "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:saas-home}}\">Home</a> › <span class=\"xm-a\">Customers</span> › <span>Exampleton Outdoor</span></div>"
-   },
-   {
-    "id": "z-hero",
-    "type": "z-hero",
-    "pins": [
-     2,
-     3
-    ],
-    "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div><p class=\"xm-z-eyebrow\">Customer story</p><p class=\"xm-hd xm-hd-h1\">{{pin:2}}How Exampleton Outdoor got AI answers to show current prices for 15 of 18 products in six weeks</p>\n<p class=\"xm-s-meta\">{{pin:3}}Exampleton Outdoor · Outdoor retailer · 120 employees · Published with permission, 1 Nov 2026</p></div></div>"
-   },
-   {
-    "id": "s-sec",
-    "type": "s-sec",
-    "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><div class=\"xm-p-facts\"><div><b>250</b>prompts tracked</div><div><b>18</b>answers with old prices</div><div><b>15 of 18</b>fixed in 6 weeks</div><div><b>3</b>AI platforms</div></div><span class=\"xm-sim\">Illustrative · simulated data</span></div>"
-   },
-   {
-    "id": "s-sec-2",
-    "type": "s-sec",
-    "pins": [
-     4
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<div class=\"xm-z-cards\"><div><b>Challenge</b>Of 250 tracked prompts, 18 (one per key product, such as \"Storm Shell jacket price\") got answers with 2024 prices.</div><div><b>Approach</b>Fixed the 18 product pages and three outdated third-party sources.</div><div><b>Results</b>After 6 weeks, 15 of those 18 prompts showed the current price on all three platforms. <span class=\"xm-sim\">Illustrative · simulated data</span></div></div></div>"
-   },
-   {
-    "id": "s-sec-3",
-    "type": "s-sec",
-    "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">The challenge</p><p>Exampleton sells outdoor clothing in Spain and Portugal. In spring 2026 its customer service team noticed shoppers quoting prices that were a year out of date. Marta Ruiz's SEO team set up 250 prompts in Cairnlight covering its main products, comparisons and buying questions, and found that 18 product prompts got answers with 2024 prices.</p><p class=\"xm-hd xm-hd-h2\">What they changed</p><p>Citation monitoring showed the answers relied on three sources: the old product pages, which still showed last year's price in an unrendered price block; a comparison site that hadn't refreshed its feed; and a 2024 news article about a sale. The team:</p><ul><li>Moved prices into the server-rendered HTML and updated the Product markup to match.</li><li>Asked the comparison site to refresh its feed, and fixed the merchant feed it relied on.</li><li>Added the current price and date to the FAQ on each product page.</li></ul></div>"
-   },
-   {
-    "id": "s-sec-4",
-    "type": "s-sec",
-    "pins": [
-     5
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-z-req\"><b>How we measured:</b> each of the 18 prompts ran 5 times a week on each of ChatGPT, Google AI Mode and Perplexity (15 runs per prompt per week). A prompt counts as fixed when the current price appeared in at least 4 of its 5 runs on every platform in week 6. 15 of the 18 prompts met that bar; 3 still showed an old price on at least one platform. AI answers vary between runs, so treat results as ranges.</p></div>"
-   },
-   {
-    "id": "s-sec-5",
-    "type": "s-sec",
-    "pins": [
-     6
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<blockquote class=\"xm-z-quote\">\"We found the problem in a day and could show leadership exactly which answers changed.\" <cite>Marta Ruiz, Head of SEO, Exampleton Outdoor <span class=\"xm-sim\">Illustrative · simulated data</span></cite></blockquote></div>"
-   },
-   {
-    "id": "s-sec-6",
-    "type": "s-sec",
-    "pins": [],
-    "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">What's next</p><p>The three prompts that still show old prices all cite the same third-party review. Exampleton has asked the publisher to update it and is tracking the prompts weekly. The team is now adding prompts for its Portuguese site.</p></div>"
-   },
-   {
-    "id": "s-sec-7",
-    "type": "s-sec",
-    "pins": [
-     7
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p>Features used: <a href=\"{{go:saas-feature}}\">AI answer tracking</a> · <span class=\"xm-a\">Accuracy alerts</span> · <span class=\"xm-a\">Citation monitoring</span></p></div>"
-   },
-   {
-    "id": "s-sec-8",
-    "type": "s-sec",
-    "pins": [
-     8
-    ],
-    "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p class=\"xm-s-meta\">Exampleton received a 10% discount for taking part in this case study.</p></div>"
-   },
-   {
-    "id": "s-foot",
-    "type": "s-foot",
-    "pins": [],
-    "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><span class=\"xm-a\">Customers</span><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
-   }
-  ]
- },
- "example_markup": [],
- "labels": [
-  {
-   "id": "saas-case-01",
-   "number": 1,
-   "element": "A descriptive case study URL",
-   "short": "Descriptive case study URL",
-   "anchor": "page-wide",
-   "why": "Case studies are cited as evidence when people ask if a tool works.",
-   "how": "Use /customers/exampleton-outdoor/ and keep it stable.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A06",
-     "url": "https://checklists.seofomo.co/agentic/#A06"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: URL structure best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-02",
-   "number": 2,
-   "element": "Result, customer and timeframe in the headline",
-   "short": "Result, customer and timeframe in the headline",
-   "anchor": "z-hero",
-   "why": "Specific outcomes are more credible and easy to quote than \"transformed their SEO\".",
-   "how": "Put the measurable result, customer and timeframe in the H1.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C01",
-     "url": "https://checklists.seofomo.co/agentic/#C01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-03",
-   "number": 3,
-   "element": "A named customer, with permission",
-   "short": "Named customer, with permission",
-   "anchor": "z-hero",
-   "why": "Anonymous case studies are hard to verify.",
-   "how": "Name the company and industry, and only publish with their permission.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "US: a customer endorsement must reflect the customer's real experience.",
-     "sources": [
-      {
-       "title": "FTC: Endorsement Guides",
-       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-      }
-     ]
+    "key": "saas-case",
+    "sector": "saas",
+    "slug": "case-study",
+    "order": 16,
+    "page_type": "case",
+    "title": "Case study",
+    "summary": "A customer story with measurable results and how they were measured.",
+    "label_count": 9,
+    "source": {
+        "url": "https://examples.seofomo.co/saas/case-study/",
+        "title": "SaaS Case Study Example for SEO &amp; AI Search | SEOFOMO",
+        "description": "A customer story with measurable results and how they were measured. An annotated saas case study with 9 labeled elements: why each matters, how to do it and the official sources.",
+        "checked": "2026-12-13"
     },
-    {
-     "badge": "practice",
-     "text": "Get written permission before naming a customer (a contract and privacy matter).",
-     "sources": []
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
-    }
-   ],
-   "badge": "mixed-evidence",
-   "legal": true,
-   "sources": [
-    {
-     "title": "FTC: Endorsement Guides",
-     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-04",
-   "number": 4,
-   "element": "Challenge, approach and results",
-   "short": "Challenge, approach and results",
-   "anchor": "s-sec-2",
-   "why": "A clear structure makes the story easy to follow and summarize.",
-   "how": "Use challenge, approach and results with specifics.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check C03",
-     "url": "https://checklists.seofomo.co/agentic/#C03"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Creating helpful, people-first content",
-     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-05",
-   "number": 5,
-   "element": "How the results were measured",
-   "short": "How the results were measured",
-   "anchor": "s-sec-4",
-   "why": "Claims without method are unverifiable; AI visibility results vary by run.",
-   "how": "State sample, frequency, platforms and what counts as success.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "US: results claims need evidence, and atypical results need clear context.",
-     "sources": [
-      {
-       "title": "FTC: Endorsement Guides",
-       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-      }
-     ]
+    "brand": {
+        "name": "Cairnlight",
+        "domain": "cairnlight.example",
+        "what": "a software tool that tracks AI search visibility"
     },
-    {
-     "badge": "practice",
-     "text": "State the sample, frequency, platforms and what counts as success.",
-     "sources": []
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S04",
-     "url": "https://checklists.seofomo.co/agentic/#S04"
+    "mock": {
+        "url": "https://cairnlight.example/customers/exampleton-outdoor/",
+        "blocks": [
+            {
+                "id": "url-bar",
+                "type": "url-bar",
+                "pins": [],
+                "html": "",
+                "url": "https://cairnlight.example/customers/exampleton-outdoor/"
+            },
+            {
+                "id": "z-promo",
+                "type": "z-promo",
+                "pins": [],
+                "html": "<div class=\"xm-z-promo\">New: track Google AI Mode answers in 14 countries · <span class=\"xm-a\">Read the changelog</span></div>"
+            },
+            {
+                "id": "z-head",
+                "type": "z-head",
+                "pins": [],
+                "html": "<div class=\"xm-z-head xm-lm-header\"><span class=\"xm-z-logo xm-a\"><span aria-hidden=\"true\" class=\"xm-z-mark\">◎</span><span><b>Cairn</b>light</span></span>\n<div class=\"xm-z-nav xm-lm-nav\"><span class=\"xm-a\">Product</span><span class=\"xm-a\">Solutions</span><span class=\"xm-a\">Who it's for</span><a href=\"{{go:saas-pricing}}\">Pricing</a><a href=\"{{go:saas-comparison}}\">Compare</a><a href=\"{{go:saas-docs}}\">Docs</a><span class=\"xm-a\">Blog</span></div>\n<div class=\"xm-z-tools\"><span class=\"xm-a\">Log in</span><span class=\"xm-z-btn xm-sm xm-a\">Start free trial</span></div></div>"
+            },
+            {
+                "id": "page-wide",
+                "type": "page-wide",
+                "pins": [
+                    1,
+                    9
+                ],
+                "html": ""
+            },
+            {
+                "id": "s-crumb",
+                "type": "s-crumb",
+                "pins": [],
+                "html": "<div class=\"xm-s-crumb xm-lm-nav\"><a href=\"{{go:saas-home}}\">Home</a> › <span class=\"xm-a\">Customers</span> › <span>Exampleton Outdoor</span></div>"
+            },
+            {
+                "id": "z-hero",
+                "type": "z-hero",
+                "pins": [
+                    2,
+                    3
+                ],
+                "html": "<div class=\"xm-z-hero xm-one xm-lm-section\"><div><p class=\"xm-z-eyebrow\">Customer story</p><p class=\"xm-hd xm-hd-h1\">{{pin:2}}How Exampleton Outdoor got AI answers to show current prices for 15 of 18 products in six weeks</p>\n<p class=\"xm-s-meta\">{{pin:3}}Exampleton Outdoor · Outdoor retailer · 120 employees · Published with permission, 1 Nov 2026</p></div></div>"
+            },
+            {
+                "id": "s-sec",
+                "type": "s-sec",
+                "pins": [],
+                "html": "<div class=\"xm-s-sec xm-lm-section\"><div class=\"xm-p-facts\"><div><b>250</b>prompts tracked</div><div><b>18</b>answers with old prices</div><div><b>15 of 18</b>fixed in 6 weeks</div><div><b>3</b>AI platforms</div></div><span class=\"xm-sim\">Illustrative · simulated data</span></div>"
+            },
+            {
+                "id": "s-sec-2",
+                "type": "s-sec",
+                "pins": [
+                    4
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:4}}<div class=\"xm-z-cards\"><div><b>Challenge</b>Of 250 tracked prompts, 18 (one per key product, such as \"Storm Shell jacket price\") got answers with 2024 prices.</div><div><b>Approach</b>Fixed the 18 product pages and three outdated third-party sources.</div><div><b>Results</b>After 6 weeks, 15 of those 18 prompts showed the current price on all three platforms. <span class=\"xm-sim\">Illustrative · simulated data</span></div></div></div>"
+            },
+            {
+                "id": "s-sec-3",
+                "type": "s-sec",
+                "pins": [],
+                "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">The challenge</p><p>Exampleton sells outdoor clothing in Spain and Portugal. In spring 2026 its customer service team noticed shoppers quoting prices that were a year out of date. Marta Ruiz's SEO team set up 250 prompts in Cairnlight covering its main products, comparisons and buying questions, and found that 18 product prompts got answers with 2024 prices.</p><p class=\"xm-hd xm-hd-h2\">What they changed</p><p>Citation monitoring showed the answers relied on three sources: the old product pages, which still showed last year's price in an unrendered price block; a comparison site that hadn't refreshed its feed; and a 2024 news article about a sale. The team:</p><ul><li>Moved prices into the server-rendered HTML and updated the Product markup to match.</li><li>Asked the comparison site to refresh its feed, and fixed the merchant feed it relied on.</li><li>Added the current price and date to the FAQ on each product page.</li></ul></div>"
+            },
+            {
+                "id": "s-sec-4",
+                "type": "s-sec",
+                "pins": [
+                    5
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:5}}<p class=\"xm-z-req\"><b>How we measured:</b> each of the 18 prompts ran 5 times a week on each of ChatGPT, Google AI Mode and Perplexity (15 runs per prompt per week). A prompt counts as fixed when the current price appeared in at least 4 of its 5 runs on every platform in week 6. 15 of the 18 prompts met that bar; 3 still showed an old price on at least one platform. AI answers vary between runs, so treat results as ranges.</p></div>"
+            },
+            {
+                "id": "s-sec-5",
+                "type": "s-sec",
+                "pins": [
+                    6
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:6}}<blockquote class=\"xm-z-quote\">\"We found the problem in a day and could show leadership exactly which answers changed.\" <cite>Marta Ruiz, Head of SEO, Exampleton Outdoor <span class=\"xm-sim\">Illustrative · simulated data</span></cite></blockquote></div>"
+            },
+            {
+                "id": "s-sec-6",
+                "type": "s-sec",
+                "pins": [],
+                "html": "<div class=\"xm-s-sec xm-lm-section\"><p class=\"xm-hd xm-hd-h2\">What's next</p><p>The three prompts that still show old prices all cite the same third-party review. Exampleton has asked the publisher to update it and is tracking the prompts weekly. The team is now adding prompts for its Portuguese site.</p></div>"
+            },
+            {
+                "id": "s-sec-7",
+                "type": "s-sec",
+                "pins": [
+                    7
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:7}}<p>Features used: <a href=\"{{go:saas-feature}}\">AI answer tracking</a> · <span class=\"xm-a\">Accuracy alerts</span> · <span class=\"xm-a\">Citation monitoring</span></p></div>"
+            },
+            {
+                "id": "s-sec-8",
+                "type": "s-sec",
+                "pins": [
+                    8
+                ],
+                "html": "<div class=\"xm-s-sec xm-lm-section\">{{pin:8}}<p class=\"xm-s-meta\">Exampleton received a 10% discount for taking part in this case study.</p></div>"
+            },
+            {
+                "id": "s-foot",
+                "type": "s-foot",
+                "pins": [],
+                "html": "<div class=\"xm-s-foot xm-lm-footer\"><div><b>Product</b><a href=\"{{go:saas-feature}}\">AI answer tracking</a><span class=\"xm-a\">Citation monitoring</span><span class=\"xm-a\">Reports</span><a href=\"{{go:saas-pricing}}\">Pricing</a><span class=\"xm-a\">Changelog</span></div>\n<div><b>Resources</b><a href=\"{{go:saas-docs}}\">Docs and API</a><span class=\"xm-a\">Status</span><span class=\"xm-a\">Guides</span><a href=\"{{go:saas-comparison}}\">Compare</a></div>\n<div><b>Company</b><span class=\"xm-a\">About</span><span class=\"xm-a\">Security and trust</span><span class=\"xm-a\">Customers</span><span class=\"xm-a\">Contact</span></div>\n<div><b>Cairnlight Ltd. (fictional)</b><span>1 Example Street, Dublin, Ireland</span><span>hello@cairnlight.example</span><span>Privacy · Terms · DPA</span></div></div>"
+            }
+        ]
     },
-    {
-     "title": "Agentic check M06",
-     "url": "https://checklists.seofomo.co/agentic/#M06"
-    }
-   ],
-   "badge": "mixed-evidence",
-   "legal": true,
-   "sources": [
-    {
-     "title": "FTC: Endorsement Guides",
-     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-06",
-   "number": 6,
-   "element": "Attributed quotes",
-   "short": "Attributed quotes",
-   "anchor": "s-sec-5",
-   "why": "Real, attributed quotes are trust signals; fake testimonials are illegal.",
-   "how": "Quote real people with name and role, approved by them.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "US: fake testimonials are banned; quotes must be real and approved.",
-     "sources": [
-      {
-       "title": "FTC: Consumer Reviews and Testimonials Rule",
-       "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
-      },
-      {
-       "title": "FTC: Endorsement Guides",
-       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-      }
-     ]
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check S06",
-     "url": "https://checklists.seofomo.co/agentic/#S06"
-    }
-   ],
-   "badge": "law-regulation",
-   "legal": true,
-   "sources": [
-    {
-     "title": "FTC: Consumer Reviews and Testimonials Rule",
-     "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
-    },
-    {
-     "title": "FTC: Endorsement Guides",
-     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-07",
-   "number": 7,
-   "element": "Links to the features used",
-   "short": "Features used, linked",
-   "anchor": "s-sec-7",
-   "why": "Connects evidence to feature pages.",
-   "how": "Link each feature mentioned.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "practice",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-08",
-   "number": 8,
-   "element": "Disclosure of incentives",
-   "short": "Disclosure of any incentive",
-   "anchor": "s-sec-8",
-   "why": "Under FTC rules, any connection with the brand (such as discounts or payments) must be disclosed.",
-   "how": "Disclose any incentive given for the testimonial clearly.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": null,
-   "scope": null,
-   "evidence": [
-    {
-     "badge": "law-regulation",
-     "text": "US: disclose any connection with the brand, such as discounts or payments.",
-     "sources": [
-      {
-       "title": "FTC: Endorsement Guides",
-       "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-      }
-     ]
-    }
-   ],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check G02",
-     "url": "https://checklists.seofomo.co/agentic/#G02"
-    }
-   ],
-   "badge": "law-regulation",
-   "legal": true,
-   "sources": [
-    {
-     "title": "FTC: Endorsement Guides",
-     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  },
-  {
-   "id": "saas-case-09",
-   "number": 9,
-   "element": "Indexable and linked where it matters",
-   "short": "Indexable and linked from relevant pages",
-   "anchor": "page-wide",
-   "why": "Case studies hidden in PDFs or behind forms can't be found or cited.",
-   "how": "Publish as HTML, link from feature, audience and pricing pages, and include in the sitemap.",
-   "helps": [
-    "SEO",
-    "AI search"
-   ],
-   "seo_vs_ai": {
-    "kind": "differ",
-    "title": "SEO vs AI search",
-    "seo": "XML sitemaps help Google and Bing discover and recrawl URLs.",
-    "ai": "Bing's index also powers Microsoft Copilot answers; IndexNow notifies Bing and other participating engines of changes quickly (Google doesn't use IndexNow). For AI agents, an outdated price, stock level or delivery date can rule you out of a decision, so keep them current.",
-    "sources": [
-     {
-      "title": "Google: Sitemaps",
-      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
-     },
-     {
-      "title": "IndexNow documentation (Bing and others)",
-      "url": "https://www.indexnow.org/documentation"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
+    "example_markup": [],
+    "labels": [
+        {
+            "id": "saas-case-01",
+            "number": 1,
+            "element": "A descriptive case study URL",
+            "short": "Descriptive case study URL",
+            "anchor": "page-wide",
+            "why": "Case studies are cited as evidence when people ask if a tool works.",
+            "how": "Use /customers/exampleton-outdoor/ and keep it stable.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A06",
+                    "url": "https://checklists.seofomo.co/agentic/#A06"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: URL structure best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+                }
+            ],
+            "assessable": true,
+            "check_id": "url-static"
+        },
+        {
+            "id": "saas-case-02",
+            "number": 2,
+            "element": "Result, customer and timeframe in the headline",
+            "short": "Result, customer and timeframe in the headline",
+            "anchor": "z-hero",
+            "why": "Specific outcomes are more credible and easy to quote than \"transformed their SEO\".",
+            "how": "Put the measurable result, customer and timeframe in the H1.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C01",
+                    "url": "https://checklists.seofomo.co/agentic/#C01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": true,
+            "check_id": "h1"
+        },
+        {
+            "id": "saas-case-03",
+            "number": 3,
+            "element": "A named customer, with permission",
+            "short": "Named customer, with permission",
+            "anchor": "z-hero",
+            "why": "Anonymous case studies are hard to verify.",
+            "how": "Name the company and industry, and only publish with their permission.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "US: a customer endorsement must reflect the customer's real experience.",
+                    "sources": [
+                        {
+                            "title": "FTC: Endorsement Guides",
+                            "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                        }
+                    ]
+                },
+                {
+                    "badge": "practice",
+                    "text": "Get written permission before naming a customer (a contract and privacy matter).",
+                    "sources": []
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                }
+            ],
+            "badge": "mixed-evidence",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "FTC: Endorsement Guides",
+                    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-04",
+            "number": 4,
+            "element": "Challenge, approach and results",
+            "short": "Challenge, approach and results",
+            "anchor": "s-sec-2",
+            "why": "A clear structure makes the story easy to follow and summarize.",
+            "how": "Use challenge, approach and results with specifics.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check C03",
+                    "url": "https://checklists.seofomo.co/agentic/#C03"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Creating helpful, people-first content",
+                    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-05",
+            "number": 5,
+            "element": "How the results were measured",
+            "short": "How the results were measured",
+            "anchor": "s-sec-4",
+            "why": "Claims without method are unverifiable; AI visibility results vary by run.",
+            "how": "State sample, frequency, platforms and what counts as success.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "US: results claims need evidence, and atypical results need clear context.",
+                    "sources": [
+                        {
+                            "title": "FTC: Endorsement Guides",
+                            "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                        }
+                    ]
+                },
+                {
+                    "badge": "practice",
+                    "text": "State the sample, frequency, platforms and what counts as success.",
+                    "sources": []
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S04",
+                    "url": "https://checklists.seofomo.co/agentic/#S04"
+                },
+                {
+                    "title": "Agentic check M06",
+                    "url": "https://checklists.seofomo.co/agentic/#M06"
+                }
+            ],
+            "badge": "mixed-evidence",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "FTC: Endorsement Guides",
+                    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-06",
+            "number": 6,
+            "element": "Attributed quotes",
+            "short": "Attributed quotes",
+            "anchor": "s-sec-5",
+            "why": "Real, attributed quotes are trust signals; fake testimonials are illegal.",
+            "how": "Quote real people with name and role, approved by them.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "US: fake testimonials are banned; quotes must be real and approved.",
+                    "sources": [
+                        {
+                            "title": "FTC: Consumer Reviews and Testimonials Rule",
+                            "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+                        },
+                        {
+                            "title": "FTC: Endorsement Guides",
+                            "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                        }
+                    ]
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check S06",
+                    "url": "https://checklists.seofomo.co/agentic/#S06"
+                }
+            ],
+            "badge": "law-regulation",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "FTC: Consumer Reviews and Testimonials Rule",
+                    "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+                },
+                {
+                    "title": "FTC: Endorsement Guides",
+                    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-07",
+            "number": 7,
+            "element": "Links to the features used",
+            "short": "Features used, linked",
+            "anchor": "s-sec-7",
+            "why": "Connects evidence to feature pages.",
+            "how": "Link each feature mentioned.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "practice",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-08",
+            "number": 8,
+            "element": "Disclosure of incentives",
+            "short": "Disclosure of any incentive",
+            "anchor": "s-sec-8",
+            "why": "Under FTC rules, any connection with the brand (such as discounts or payments) must be disclosed.",
+            "how": "Disclose any incentive given for the testimonial clearly.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": null,
+            "scope": null,
+            "evidence": [
+                {
+                    "badge": "law-regulation",
+                    "text": "US: disclose any connection with the brand, such as discounts or payments.",
+                    "sources": [
+                        {
+                            "title": "FTC: Endorsement Guides",
+                            "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                        }
+                    ]
+                }
+            ],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check G02",
+                    "url": "https://checklists.seofomo.co/agentic/#G02"
+                }
+            ],
+            "badge": "law-regulation",
+            "legal": true,
+            "sources": [
+                {
+                    "title": "FTC: Endorsement Guides",
+                    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+                }
+            ],
+            "assessable": false,
+            "check_id": null
+        },
+        {
+            "id": "saas-case-09",
+            "number": 9,
+            "element": "Indexable and linked where it matters",
+            "short": "Indexable and linked from relevant pages",
+            "anchor": "page-wide",
+            "why": "Case studies hidden in PDFs or behind forms can't be found or cited.",
+            "how": "Publish as HTML, link from feature, audience and pricing pages, and include in the sitemap.",
+            "helps": [
+                "SEO",
+                "AI search"
+            ],
+            "seo_vs_ai": {
+                "kind": "differ",
+                "title": "SEO vs AI search",
+                "seo": "XML sitemaps help Google and Bing discover and recrawl URLs.",
+                "ai": "Bing's index also powers Microsoft Copilot answers; IndexNow notifies Bing and other participating engines of changes quickly (Google doesn't use IndexNow). For AI agents, an outdated price, stock level or delivery date can rule you out of a decision, so keep them current.",
+                "sources": [
+                    {
+                        "title": "Google: Sitemaps",
+                        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+                    },
+                    {
+                        "title": "IndexNow documentation (Bing and others)",
+                        "url": "https://www.indexnow.org/documentation"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            "scope": null,
+            "evidence": [],
+            "try_it": null,
+            "checks": [
+                {
+                    "title": "Agentic check A05",
+                    "url": "https://checklists.seofomo.co/agentic/#A05"
+                },
+                {
+                    "title": "Agentic check A01",
+                    "url": "https://checklists.seofomo.co/agentic/#A01"
+                }
+            ],
+            "badge": "google-guidance",
+            "legal": false,
+            "sources": [
+                {
+                    "title": "Google: Link best practices",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                },
+                {
+                    "title": "Google: Sitemaps",
+                    "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+                }
+            ],
+            "assessable": true,
+            "check_id": "indexable"
+        }
     ]
-   },
-   "scope": null,
-   "evidence": [],
-   "try_it": null,
-   "checks": [
-    {
-     "title": "Agentic check A05",
-     "url": "https://checklists.seofomo.co/agentic/#A05"
-    },
-    {
-     "title": "Agentic check A01",
-     "url": "https://checklists.seofomo.co/agentic/#A01"
-    }
-   ],
-   "badge": "google-guidance",
-   "legal": false,
-   "sources": [
-    {
-     "title": "Google: Link best practices",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-    },
-    {
-     "title": "Google: Sitemaps",
-     "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
-    }
-   ],
-   "assessable": false,
-   "check_id": null
-  }
- ]
 }

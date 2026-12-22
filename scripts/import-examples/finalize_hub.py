@@ -114,6 +114,6 @@ hub = {
         "Original images (including the Ranky mascot) are not reused; mock images are neutral placeholders with the original alt text adapted.",
     ],
 }
-json.dump(hub, open(sys.argv[2], "w"), ensure_ascii=False, indent=1)
+json.dump(hub, open(sys.argv[2], "w"), ensure_ascii=False, indent=4)
 open(sys.argv[2], "a").write("\n")
 print("faqs", len(faqs))

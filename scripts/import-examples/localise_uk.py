@@ -236,7 +236,7 @@ for sector, pairs in SECTOR_PAIRS.items():
                 label["adapted"] = NOTE
                 done += 1
         with open(path, "w") as fh:
-            json.dump(page, fh, ensure_ascii=False, indent=1)
+            json.dump(page, fh, ensure_ascii=False, indent=4)
             fh.write("\n")
 
 # Record the change in the hub's list of adaptations.
@@ -247,6 +247,6 @@ line = ("Localised to the UK: prices in pounds, UK addresses and times; the six 
 if line not in hub["adaptations"]:
     hub["adaptations"].append(line)
 with open(hub_path, "w") as fh:
-    json.dump(hub, fh, ensure_ascii=False, indent=1)
+    json.dump(hub, fh, ensure_ascii=False, indent=4)
     fh.write("\n")
 print("labels adapted", done)

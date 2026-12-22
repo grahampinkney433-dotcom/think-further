@@ -1,555 +1,555 @@
 {
- "source": {
-  "url": "https://examples.seofomo.co/",
-  "title": "SEOFOMO Optimized Pages Examples",
-  "author": "Aleyda Solis",
-  "author_url": "https://www.aleydasolis.com/en/",
-  "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-  "sources_checked": "2026-12-11",
-  "reviewed": "2026-12-12",
-  "extracted": "2026-12-14"
- },
- "attribution": {
-  "text": "Adapted from SEOFOMO Optimized Pages Examples by Aleyda Solis, licensed CC BY 4.0. Changes made: redesigned, rebranded, URL assessor added.",
-  "source_url": "https://examples.seofomo.co/",
-  "source_title": "SEOFOMO Optimized Pages Examples",
-  "author": "Aleyda Solis",
-  "author_url": "https://www.aleydasolis.com/en/",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0/"
- },
- "hero": {
-  "eyebrow": "Optimised page examples",
-  "h1": "What well-optimized pages look like for SEO and AI search",
-  "intro": "Annotated example pages that follow SEO and AI search best practices together, and work for AI agents too. Select any numbered marker to see why the element matters, how to do it, where SEO and AI search differ, which checks verify it and the official sources behind it."
- },
- "what_youll_find": {
-  "intro": "Fictional but realistic pages for an online store, a software company and a publication, built to rank in Google and Bing (SEO) and to be found, cited and used by AI search platforms like ChatGPT, Perplexity and Google AI Mode, and by AI agents. Most recommendations serve both; where they differ, each label explains how.",
-  "cards": [
-   {
-    "title": "24 annotated pages",
-    "body": "From home to checkout, pricing to case studies, news to how-tos."
-   },
-   {
-    "title": "Every element labelled",
-    "body": "Select a marker to see what it is and where it sits on the page."
-   },
-   {
-    "title": "SEO, AI search and AI agents",
-    "body": "Each label shows which channel it helps: SEO, AI search, AI agents or a mix, how they differ, and why when it's only one."
-   },
-   {
-    "title": "Official sources",
-    "body": "Links to Google, Bing, OpenAI, Perplexity, W3C and regulator documents, plus the checks to audit your own pages."
-   }
-  ]
- },
- "sectors_intro": "Each sector is a complete fictional site. Pick any page to explore it, or start the guided tour from the first page.",
- "comparison": {
-  "title": "SEO and AI search: the same foundations, a few differences",
-  "intro": [
-   "To provide more accurate and up-to-date answers, AI search platforms can complement what their models learned during training with information retrieved from the web, a process that supports what is known as grounding.",
-   "This information can be retrieved from search indexes (Google’s for AI Overviews and AI Mode, Bing’s for web-grounded Copilot answers), through direct page fetching or from other data sources, depending on the platform. This is why both Google and Bing emphasize that SEO best practices remain foundational to AI search visibility.",
-   "What differs is how content can be retrieved and used to generate answers: AI systems can expand a question into multiple related queries (query fan-out), extract relevant passages and facts from pages, and synthesize information from multiple sources. This makes it particularly important for content to be accurate, up to date, easy to extract and clear about the context and conditions of the information provided.",
-   "Additionally, not all AI crawlers and content retrieval systems execute JavaScript, and the available content access controls and performance reporting capabilities vary by platform. The table below highlights these areas, with supporting sources."
-  ],
-  "rows": [
-   {
-    "area": "Foundations",
-    "seo": "Crawl, index and rank: crawlable, indexable pages, sitemaps, internal links, titles and descriptions, and links from other sites.",
-    "ai_search": "The same. Google says optimizing for its generative AI features is still SEO: they’re built on its core ranking and quality systems, and a page must be indexed, eligible for a snippet and included through Search Console’s generative AI control. Bing says the same fundamentals still matter and flags three common blockers: robots.txt rules, CDN or firewall settings, and stray noindex tags.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google: Search generative AI control",
-      "url": "https://support.google.com/webmasters/answer/16908024"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "Bing Webmaster Guidelines",
-      "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
+    "source": {
+        "url": "https://examples.seofomo.co/",
+        "title": "SEOFOMO Optimized Pages Examples",
+        "author": "Aleyda Solis",
+        "author_url": "https://www.aleydasolis.com/en/",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sources_checked": "2026-12-11",
+        "reviewed": "2026-12-12",
+        "extracted": "2026-12-14"
+    },
+    "attribution": {
+        "text": "Adapted from SEOFOMO Optimized Pages Examples by Aleyda Solis, licensed CC BY 4.0. Changes made: redesigned, rebranded, URL assessor added.",
+        "source_url": "https://examples.seofomo.co/",
+        "source_title": "SEOFOMO Optimized Pages Examples",
+        "author": "Aleyda Solis",
+        "author_url": "https://www.aleydasolis.com/en/",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hero": {
+        "eyebrow": "Optimised page examples",
+        "h1": "What well-optimized pages look like for SEO and AI search",
+        "intro": "Annotated example pages that follow SEO and AI search best practices together, and work for AI agents too. Select any numbered marker to see why the element matters, how to do it, where SEO and AI search differ, which checks verify it and the official sources behind it."
+    },
+    "what_youll_find": {
+        "intro": "Fictional but realistic pages for an online store, a software company and a publication, built to rank in Google and Bing (SEO) and to be found, cited and used by AI search platforms like ChatGPT, Perplexity and Google AI Mode, and by AI agents. Most recommendations serve both; where they differ, each label explains how.",
+        "cards": [
+            {
+                "title": "24 annotated pages",
+                "body": "From home to checkout, pricing to case studies, news to how-tos."
+            },
+            {
+                "title": "Every element labelled",
+                "body": "Select a marker to see what it is and where it sits on the page."
+            },
+            {
+                "title": "SEO, AI search and AI agents",
+                "body": "Each label shows which channel it helps: SEO, AI search, AI agents or a mix, how they differ, and why when it's only one."
+            },
+            {
+                "title": "Official sources",
+                "body": "Links to Google, Bing, OpenAI, Perplexity, W3C and regulator documents, plus the checks to audit your own pages."
+            }
+        ]
+    },
+    "sectors_intro": "Each sector is a complete fictional site. Pick any page to explore it, or start the guided tour from the first page.",
+    "comparison": {
+        "title": "SEO and AI search: the same foundations, a few differences",
+        "intro": [
+            "To provide more accurate and up-to-date answers, AI search platforms can complement what their models learned during training with information retrieved from the web, a process that supports what is known as grounding.",
+            "This information can be retrieved from search indexes (Google’s for AI Overviews and AI Mode, Bing’s for web-grounded Copilot answers), through direct page fetching or from other data sources, depending on the platform. This is why both Google and Bing emphasize that SEO best practices remain foundational to AI search visibility.",
+            "What differs is how content can be retrieved and used to generate answers: AI systems can expand a question into multiple related queries (query fan-out), extract relevant passages and facts from pages, and synthesize information from multiple sources. This makes it particularly important for content to be accurate, up to date, easy to extract and clear about the context and conditions of the information provided.",
+            "Additionally, not all AI crawlers and content retrieval systems execute JavaScript, and the available content access controls and performance reporting capabilities vary by platform. The table below highlights these areas, with supporting sources."
+        ],
+        "rows": [
+            {
+                "area": "Foundations",
+                "seo": "Crawl, index and rank: crawlable, indexable pages, sitemaps, internal links, titles and descriptions, and links from other sites.",
+                "ai_search": "The same. Google says optimizing for its generative AI features is still SEO: they’re built on its core ranking and quality systems, and a page must be indexed, eligible for a snippet and included through Search Console’s generative AI control. Bing says the same fundamentals still matter and flags three common blockers: robots.txt rules, CDN or firewall settings, and stray noindex tags.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google: Search generative AI control",
+                        "url": "https://support.google.com/webmasters/answer/16908024"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "Bing Webmaster Guidelines",
+                        "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            },
+            {
+                "area": "No AI-only shortcuts",
+                "seo": "Follow Google Search Essentials and Bing Webmaster Guidelines.",
+                "ai_search": "Google Search ignores llms.txt and other AI-specific files or markup, and you don’t need to chunk content or write differently for AI. Bing recommends clear headings, Q&A formats, lists, tables and concise answers, the same structure that helps readers.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            {
+                "area": "JavaScript",
+                "seo": "Googlebot renders JavaScript, with a delay; follow JavaScript SEO practices.",
+                "ai_search": "Google’s AI features use the same processing. Many AI assistants don’t: in a test of the live “read this URL” path (Search Engine World, June 2026; one pass per assistant), ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML, while DeepSeek, ERNIE, Qwen, Kimi and Mistral ran the JavaScript. Keep key content and links in the server-rendered HTML.",
+                "sources": [
+                    {
+                        "title": "Google: JavaScript SEO basics",
+                        "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test)",
+                        "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
+                    }
+                ]
+            },
+            {
+                "area": "Crawler access and AI controls",
+                "seo": "Googlebot and Bingbot; robots.txt and noindex decide what can appear.",
+                "ai_search": "Google: the Search Console generative AI control includes or excludes your site from AI Overviews, AI Mode and Discover’s AI features (not training); nosnippet, data-nosnippet and max-snippet limit what’s shown, in AI features too; Google-Extended covers training and grounding outside Search, not Search inclusion. Bing: separate AI training and grounding preferences (Allow, DisallowExtended, Disallow) that don’t change Bing search eligibility, honored from 1 February 2027. ChatGPT and Perplexity use their own crawlers (OAI-SearchBot, PerplexityBot).",
+                "sources": [
+                    {
+                        "title": "Google: Search generative AI control",
+                        "url": "https://support.google.com/webmasters/answer/16908024"
+                    },
+                    {
+                        "title": "Google: Robots meta tag, data-nosnippet and X-Robots-Tag",
+                        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+                    },
+                    {
+                        "title": "Google: Google-Extended",
+                        "url": "https://developers.google.com/crawling/docs/google-extended"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "OpenAI: Crawlers",
+                        "url": "https://developers.openai.com/api/docs/bots"
+                    },
+                    {
+                        "title": "Perplexity: Crawlers",
+                        "url": "https://docs.perplexity.ai/guides/bots"
+                    }
+                ]
+            },
+            {
+                "area": "Structured data",
+                "seo": "Makes pages eligible for rich results in Google and Bing.",
+                "ai_search": "Not required for Google’s generative AI features and there’s no special AI schema, but Google uses it: at Search Central Live Zurich it explained that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which matters for exact facts such as price, currency, dates and IDs. Keep it accurate, matching the page and outside any section excluded from AI features. Other AI platforms don’t document its use.",
+                "sources": [
+                    {
+                        "title": "Google: Intro to structured data",
+                        "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    },
+                    {
+                        "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
+                        "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
+                    }
+                ]
+            },
+            {
+                "area": "Content",
+                "seo": "Helpful, reliable, people-first content.",
+                "ai_search": "The same bar, with more weight on non-commodity content: a unique point of view, first-hand experience, original data, accuracy and up-to-date facts, because answers already cover common knowledge. Bing adds that agents need evidence they can trust to decide. Mass-producing pages for fan-out queries can break Google’s scaled content abuse policy.",
+                "sources": [
+                    {
+                        "title": "Google: Creating helpful content",
+                        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            },
+            {
+                "area": "How content is used",
+                "seo": "A title link and a snippet; people open the page and read the surrounding context.",
+                "ai_search": "Answers show prominent links to the pages that support them, and AI systems retrieve passages on their own to support an answer or a decision. Keep conditions next to claims (“quiet on carpet; audible on hard floors”) and key facts in HTML text, not only in images or PDFs.",
+                "sources": [
+                    {
+                        "title": "Google: Title links",
+                        "url": "https://developers.google.com/search/docs/appearance/title-link"
+                    },
+                    {
+                        "title": "Google: Snippets and meta descriptions",
+                        "url": "https://developers.google.com/search/docs/appearance/snippet"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            {
+                "area": "Queries and coverage",
+                "seo": "Pages target the queries people type.",
+                "ai_search": "Queries are longer and more conversational (about three times longer in AI Mode, per Google in Zurich), and one request fans out into several related queries the system writes itself (Google and Bing both describe this). Cover the attributes and questions people use to decide, without creating a page per fan-out query.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            },
+            {
+                "area": "Images and video",
+                "seo": "Image and video SEO for Google Images, video results and key moments.",
+                "ai_search": "The same practices apply: relevant, high-quality images and videos can appear in generative AI results, and more searches start from voice, images or documents.",
+                "sources": [
+                    {
+                        "title": "Google: Image SEO",
+                        "url": "https://developers.google.com/search/docs/appearance/google-images"
+                    },
+                    {
+                        "title": "Google: Video SEO",
+                        "url": "https://developers.google.com/search/docs/appearance/video"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            },
+            {
+                "area": "Discovery and freshness",
+                "seo": "Sitemaps and internal links; outdated details cost clicks.",
+                "ai_search": "The same, plus Bing’s index, which grounds Copilot answers, and IndexNow for faster updates on Bing and other participating engines. Google asks you to keep facts accurate and update pages when information changes; for AI agents, an outdated price, stock level or delivery date can rule you out of a decision.",
+                "sources": [
+                    {
+                        "title": "Google: Sitemaps",
+                        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+                    },
+                    {
+                        "title": "Google: Link best practices",
+                        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "IndexNow documentation",
+                        "url": "https://www.indexnow.org/documentation"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    }
+                ]
+            },
+            {
+                "area": "Product and business info",
+                "seo": "Merchant listings, product rich results and your Google Business Profile in search results.",
+                "ai_search": "Product and local business information can appear in AI responses: Google points to Merchant Center feeds and Business Profiles, Bing to clear product specifications, availability and conditions and ChatGPT’s Business Hub gives verified businesses a view of how ChatGPT presents them.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google: Merchant listing structured data",
+                        "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "OpenAI: ChatGPT Business Hub",
+                        "url": "https://chatgpt.com/business-hub/"
+                    }
+                ]
+            },
+            {
+                "area": "Page experience",
+                "seo": "Core Web Vitals are part of page experience.",
+                "ai_search": "Google gives the same advice for AI features: display well on all devices, reduce latency and make the main content easy to tell apart.",
+                "sources": [
+                    {
+                        "title": "Google: Core Web Vitals",
+                        "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+                    },
+                    {
+                        "title": "Google: Page experience",
+                        "url": "https://developers.google.com/search/docs/appearance/page-experience"
+                    },
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    }
+                ]
+            },
+            {
+                "area": "AI agents",
+                "seo": "Search engines crawl, index and rank pages, but don’t act on them for users. Accessible HTML, working forms and clear product information are usability and accessibility best practices.",
+                "ai_search": "Beyond finding and citing pages, AI agents can complete tasks on them: they may read pages through screenshots, the DOM or the accessibility tree, and act on them, so forms, buttons and checkout must work for them. Google points to agent-friendly design and the emerging Universal Commerce Protocol and expects more agentic guidance in 2027; Bing asks for clear product specifications, availability and conditions so agents can check whether a product fits.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            },
+            {
+                "area": "Measurement",
+                "seo": "Search Console Performance: clicks, impressions, CTR and position. The default view includes clicks from Google’s AI features.",
+                "ai_search": "Google: AI Overviews and AI Mode clicks, impressions and CTR, AI query groups and impression share (how often AI responses link to you) in Search Console. Bing Webmaster Tools’ AI Performance report shows cited pages, grounding queries and Citation Share. ChatGPT’s Business Hub (beta) shows verified businesses their mentions, website clicks and discovery topics for the last 28 days. These show you were mentioned or used as a source, not your ranking or answer accuracy; track that and other platforms with prompt tracking and your analytics.",
+                "sources": [
+                    {
+                        "title": "Google: Optimizing for generative AI features (Dec 2026)",
+                        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+                    },
+                    {
+                        "title": "Google: Search Analytics API",
+                        "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
+                    },
+                    {
+                        "title": "Bing: AI Performance in Webmaster Tools",
+                        "url": "https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview"
+                    },
+                    {
+                        "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
+                        "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
+                    },
+                    {
+                        "title": "OpenAI: ChatGPT Business Hub",
+                        "url": "https://chatgpt.com/business-hub/"
+                    },
+                    {
+                        "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
+                        "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
+                    }
+                ]
+            }
+        ],
+        "note": "Official documentation first; event statements and independent tests are linked to recaps, coverage and the test write-ups. Sources checked on 13 December 2026."
+    },
+    "how_to_use": [
+        {
+            "title": "Pick a page type",
+            "body": "Choose the one closest to the page you're working on."
+        },
+        {
+            "title": "Select the numbered markers",
+            "body": "Or take the tour to go through them in order."
+        },
+        {
+            "title": "Read why, how and sources",
+            "body": "Each label explains the recommendation and what it rests on."
+        },
+        {
+            "title": "Audit your own page",
+            "body": "Follow the links to the matching checks in the original SEOFOMO Checklists, or run your own URL through the Alugence URL Assessor."
+        }
+    ],
+    "helps": [
+        {
+            "id": "SEO",
+            "text": "rankings and rich results in Google and Bing"
+        },
+        {
+            "id": "AI search",
+            "text": "being found, cited and described correctly in AI answers"
+        },
+        {
+            "id": "AI agents",
+            "text": "completing tasks on your pages"
+        }
+    ],
+    "helps_note": "Most help SEO and AI search together; when one helps only some of them, the label says why and links the source.",
+    "badges": [
+        {
+            "id": "google-requirement",
+            "label": "Google requirement",
+            "description": "Required for a Google feature, such as merchant listings.",
+            "weight": 3,
+            "shape": "square"
+        },
+        {
+            "id": "google-guidance",
+            "label": "Google guidance",
+            "description": "Recommended in Google's documentation.",
+            "weight": 2,
+            "shape": "circle"
+        },
+        {
+            "id": "web-standard",
+            "label": "Web standard",
+            "description": "W3C or accessibility standard.",
+            "weight": 2,
+            "shape": "diamond"
+        },
+        {
+            "id": "law-regulation",
+            "label": "Law or regulation",
+            "description": "Consumer protection rules from the FTC (US), the EU or the UK CMA. Google guidance may apply too.",
+            "weight": 2,
+            "shape": "shield"
+        },
+        {
+            "id": "practice",
+            "label": "Practice",
+            "description": "Good practice; no search engine requires it specifically.",
+            "weight": 1,
+            "shape": "triangle"
+        },
+        {
+            "id": "mixed-evidence",
+            "label": "Mixed evidence",
+            "description": "Different parts rest on different sources; each part is labeled in the details.",
+            "weight": 0.5,
+            "shape": "half"
+        }
+    ],
+    "faqs": [
+        {
+            "q": "What are these optimised page examples?",
+            "a_html": "Annotated example pages showing what well-optimized pages look like for SEO, AI search and AI agents. Each element is labeled with why it matters, how to do it, the official sources behind it and the checks to audit it. This library is Alugence's redesigned adaptation of <a href=\"https://examples.seofomo.co/\">SEOFOMO Optimized Pages Examples</a> by <a href=\"https://www.aleydasolis.com/en/\">Aleyda Solis</a>.",
+            "adapted": true,
+            "source_q": "What are the SEOFOMO Optimized Pages Examples?"
+        },
+        {
+            "q": "Who's behind these examples?",
+            "a_html": "The original examples were created by <a href=\"https://www.aleydasolis.com/en/\">Aleyda Solis</a>, SEO &amp; AI Search Consultant and founder of the SEO and AI search consultancy <a href=\"https://www.orainti.com/\">Orainti</a>, and published by ORAINTI, S.L. This adaptation (new design, new fictional brands and the URL Assessor) is by Alugence. Neither is affiliated with or endorsed by Google, Microsoft, OpenAI, Perplexity or any other platform mentioned, and Alugence's adaptation isn't endorsed by the original author.",
+            "adapted": true,
+            "source_q": "Who's behind the SEOFOMO Optimized Pages Examples?"
+        },
+        {
+            "q": "Are these real websites or products?",
+            "a_html": "No. Calder &amp; Fell, Cairnlight, The Ashdown Review and every price, review, quote and statistic in them are made up to show the format. Use them as a pattern, not as data.",
+            "adapted": true,
+            "source_q": "Are these real websites or products?"
+        },
+        {
+            "q": "Are the examples free?",
+            "a_html": "Yes. They're free to explore and share. The original is licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0 (CC BY 4.0)</a>, and so is this adaptation of its content: you can reuse and adapt it, including for client work, as long as you credit \"SEOFOMO Optimized Pages Examples by Aleyda Solis\" with a link, and say what you changed.",
+            "adapted": true,
+            "source_q": "Are the examples free?"
+        },
+        {
+            "q": "Do my pages need every element shown?",
+            "a_html": "No. Start with the foundations: crawlable URLs, content in the raw HTML, descriptive titles and headings, accurate commercial facts and consistent data. Then add what your users need most. The badges show which items are requirements and which are good practice.",
+            "adapted": false,
+            "source_q": "Do my pages need every element shown?"
+        },
+        {
+            "q": "Will following these guarantee rankings or AI citations?",
+            "a_html": "No. Search engines and AI platforms don't guarantee inclusion even when requirements are met. These examples remove common barriers and make your pages easier to find, understand, trust and use.",
+            "adapted": false,
+            "source_q": "Will following these guarantee rankings or AI citations?"
+        },
+        {
+            "q": "Do I need llms.txt files or special markup for AI search?",
+            "a_html": "Not for Google: Google Search doesn't use llms.txt or AI-specific markup, and structured data isn't required for its AI features, though Google says it extracts and indexes accurate markup for AI Overviews and AI Mode, and it still earns rich results. Pages need to be indexed and eligible for a snippet. Decide crawler access per platform (for example OAI-SearchBot or PerplexityBot) in robots.txt. See the crawler-access labels on the home page examples.",
+            "adapted": false,
+            "source_q": "Do I need llms.txt files or special markup for AI search?"
+        },
+        {
+            "q": "What do the badges on each recommendation mean?",
+            "a_html": "They show what a recommendation rests on: a Google requirement, Google guidance, a web standard, a legal rule (FTC, EU or UK), or good practice that no search engine requires specifically. \"Mixed evidence\" means different parts rest on different sources, and each part is labeled. Every recommendation links to its sources.",
+            "adapted": false,
+            "source_q": "What do the badges on each recommendation mean?"
+        },
+        {
+            "q": "Is this legal advice?",
+            "a_html": "No. Items with the \"Law or regulation\" badge summarize EU, UK and US consumer rules (such as fake review bans, price transparency and comparative advertising) as of December 2026, and link the official texts. Rules differ by country and change, so check with a lawyer before relying on them for your business.",
+            "adapted": false,
+            "source_q": "Is this legal advice?"
+        },
+        {
+            "q": "How up to date are the examples?",
+            "a_html": "Sources were checked on 11 December 2026 and the recommendations were last reviewed on 12 December 2026. Search and AI platforms change often, so check the linked documents before acting on a specific requirement.",
+            "adapted": false,
+            "source_q": "How up to date are the examples?"
+        },
+        {
+            "q": "How do the examples relate to the SEOFOMO Checklists and the URL Assessor?",
+            "a_html": "The examples show the result; the original <a href=\"https://checklists.seofomo.co/\">SEOFOMO Checklists</a> help you assess and fix your own pages, and each label links to the matching checks, mostly in the Agentic Findability &amp; Experience Checklist and the AI Search Optimization Checklist. Alugence's <a href=\"{{assess}}\">URL Assessor</a> runs the machine-checkable recommendations against your own URL.",
+            "adapted": true,
+            "source_q": "How do the examples relate to the SEOFOMO Checklists?"
+        },
+        {
+            "q": "How can I suggest a correction or a new example?",
+            "a_html": "Please <a href=\"{{contact}}\">get in touch with Alugence</a> about anything in this adaptation. Corrections and ideas for new sectors or page types are very welcome. For the original examples, contact their author via <a href=\"https://hub.seofomo.co/contact/\">SEOFOMO</a>.",
+            "adapted": true,
+            "source_q": "How can I suggest a correction or a new example?"
+        },
+        {
+            "q": "How can I keep up with AI search changes?",
+            "a_html": "Read the <a href=\"{{insights}}\">Alugence insights</a> on AI search, or <a href=\"{{cta}}\">book an AI search audit</a> to have your own pages reviewed against these recommendations.",
+            "adapted": true,
+            "source_q": "How can I keep up with AI search changes?"
+        }
+    ],
+    "disclaimer": {
+        "fictional": "Fictional example: brands, prices, reviews and quotes are made up. The stores, products, companies, people, prices, reviews and statistics shown are fictional. These are illustrative reference pages for information only: not legal, security, accessibility-compliance or financial advice, and they don't guarantee visibility, citation, ranking or traffic.",
+        "independence": "These examples are independent and aren't affiliated with or endorsed by Google, Microsoft, OpenAI, Perplexity, the W3C or any other company or organization named. Product and company names are trademarks of their respective owners.",
+        "legal": "Not legal advice. This covers EU, UK and US consumer rules as of December 2026. Check the rules for your market with a lawyer.",
+        "demo": "The checkout example is a demo that doesn't submit orders or collect payment details.",
+        "dates": "Sources were checked on 11 December 2026 (comparison table: 13 December 2026) and the recommendations were last reviewed on 12 December 2026."
+    },
+    "adaptations": [
+        "Hero intro and how-to step 2: 'pink numbered label' changed to 'numbered marker'.",
+        "How-to step 4: adds the Alugence URL Assessor.",
+        "FAQs 1, 2, 3, 4, 11, 12, 13: SEOFOMO branding, newsletter and contact references replaced with Alugence equivalents; fictional brand names updated.",
+        "SEOFOMO newsletter block, footer and social links removed; replaced by the Alugence CTA and footer.",
+        "Fictional brands renamed: SEOFOMO Store -> Calder & Fell, RankyRadar -> Cairnlight, The Ranky Review -> The Ashdown Review.",
+        "Original images (including the Ranky mascot) are not reused; mock images are neutral placeholders with the original alt text adapted.",
+        "Localised to the UK: prices in pounds, UK addresses and times; the six ecommerce labels that cited EU or Spanish consumer law now cite the Consumer Contracts Regulations 2013 and the Consumer Rights Act 2015."
     ]
-   },
-   {
-    "area": "No AI-only shortcuts",
-    "seo": "Follow Google Search Essentials and Bing Webmaster Guidelines.",
-    "ai_search": "Google Search ignores llms.txt and other AI-specific files or markup, and you don’t need to chunk content or write differently for AI. Bing recommends clear headings, Q&A formats, lists, tables and concise answers, the same structure that helps readers.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
-    ]
-   },
-   {
-    "area": "JavaScript",
-    "seo": "Googlebot renders JavaScript, with a delay; follow JavaScript SEO practices.",
-    "ai_search": "Google’s AI features use the same processing. Many AI assistants don’t: in a test of the live “read this URL” path (Search Engine World, June 2026; one pass per assistant), ChatGPT, Claude, Gemini, Perplexity, Meta AI and Copilot answered from the raw HTML, while DeepSeek, ERNIE, Qwen, Kimi and Mistral ran the JavaScript. Keep key content and links in the server-rendered HTML.",
-    "sources": [
-     {
-      "title": "Google: JavaScript SEO basics",
-      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Search Engine World: Do AI assistants actually render your JavaScript when grounding? (test)",
-      "url": "https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test"
-     }
-    ]
-   },
-   {
-    "area": "Crawler access and AI controls",
-    "seo": "Googlebot and Bingbot; robots.txt and noindex decide what can appear.",
-    "ai_search": "Google: the Search Console generative AI control includes or excludes your site from AI Overviews, AI Mode and Discover’s AI features (not training); nosnippet, data-nosnippet and max-snippet limit what’s shown, in AI features too; Google-Extended covers training and grounding outside Search, not Search inclusion. Bing: separate AI training and grounding preferences (Allow, DisallowExtended, Disallow) that don’t change Bing search eligibility, honored from 1 February 2027. ChatGPT and Perplexity use their own crawlers (OAI-SearchBot, PerplexityBot).",
-    "sources": [
-     {
-      "title": "Google: Search generative AI control",
-      "url": "https://support.google.com/webmasters/answer/16908024"
-     },
-     {
-      "title": "Google: Robots meta tag, data-nosnippet and X-Robots-Tag",
-      "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
-     },
-     {
-      "title": "Google: Google-Extended",
-      "url": "https://developers.google.com/crawling/docs/google-extended"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "OpenAI: Crawlers",
-      "url": "https://developers.openai.com/api/docs/bots"
-     },
-     {
-      "title": "Perplexity: Crawlers",
-      "url": "https://docs.perplexity.ai/guides/bots"
-     }
-    ]
-   },
-   {
-    "area": "Structured data",
-    "seo": "Makes pages eligible for rich results in Google and Bing.",
-    "ai_search": "Not required for Google’s generative AI features and there’s no special AI schema, but Google uses it: at Search Central Live Zurich it explained that markup is extracted, cleaned and indexed as entities that AI Overviews and AI Mode draw on, which matters for exact facts such as price, currency, dates and IDs. Keep it accurate, matching the page and outside any section excluded from AI features. Other AI platforms don’t document its use.",
-    "sources": [
-     {
-      "title": "Google: Intro to structured data",
-      "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     },
-     {
-      "title": "Search Engine Journal: Google shows how structured data reaches AI Mode answers",
-      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/"
-     }
-    ]
-   },
-   {
-    "area": "Content",
-    "seo": "Helpful, reliable, people-first content.",
-    "ai_search": "The same bar, with more weight on non-commodity content: a unique point of view, first-hand experience, original data, accuracy and up-to-date facts, because answers already cover common knowledge. Bing adds that agents need evidence they can trust to decide. Mass-producing pages for fan-out queries can break Google’s scaled content abuse policy.",
-    "sources": [
-     {
-      "title": "Google: Creating helpful content",
-      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
-    ]
-   },
-   {
-    "area": "How content is used",
-    "seo": "A title link and a snippet; people open the page and read the surrounding context.",
-    "ai_search": "Answers show prominent links to the pages that support them, and AI systems retrieve passages on their own to support an answer or a decision. Keep conditions next to claims (“quiet on carpet; audible on hard floors”) and key facts in HTML text, not only in images or PDFs.",
-    "sources": [
-     {
-      "title": "Google: Title links",
-      "url": "https://developers.google.com/search/docs/appearance/title-link"
-     },
-     {
-      "title": "Google: Snippets and meta descriptions",
-      "url": "https://developers.google.com/search/docs/appearance/snippet"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
-    ]
-   },
-   {
-    "area": "Queries and coverage",
-    "seo": "Pages target the queries people type.",
-    "ai_search": "Queries are longer and more conversational (about three times longer in AI Mode, per Google in Zurich), and one request fans out into several related queries the system writes itself (Google and Bing both describe this). Cover the attributes and questions people use to decide, without creating a page per fan-out query.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
-    ]
-   },
-   {
-    "area": "Images and video",
-    "seo": "Image and video SEO for Google Images, video results and key moments.",
-    "ai_search": "The same practices apply: relevant, high-quality images and videos can appear in generative AI results, and more searches start from voice, images or documents.",
-    "sources": [
-     {
-      "title": "Google: Image SEO",
-      "url": "https://developers.google.com/search/docs/appearance/google-images"
-     },
-     {
-      "title": "Google: Video SEO",
-      "url": "https://developers.google.com/search/docs/appearance/video"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
-    ]
-   },
-   {
-    "area": "Discovery and freshness",
-    "seo": "Sitemaps and internal links; outdated details cost clicks.",
-    "ai_search": "The same, plus Bing’s index, which grounds Copilot answers, and IndexNow for faster updates on Bing and other participating engines. Google asks you to keep facts accurate and update pages when information changes; for AI agents, an outdated price, stock level or delivery date can rule you out of a decision.",
-    "sources": [
-     {
-      "title": "Google: Sitemaps",
-      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
-     },
-     {
-      "title": "Google: Link best practices",
-      "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "IndexNow documentation",
-      "url": "https://www.indexnow.org/documentation"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     }
-    ]
-   },
-   {
-    "area": "Product and business info",
-    "seo": "Merchant listings, product rich results and your Google Business Profile in search results.",
-    "ai_search": "Product and local business information can appear in AI responses: Google points to Merchant Center feeds and Business Profiles, Bing to clear product specifications, availability and conditions and ChatGPT’s Business Hub gives verified businesses a view of how ChatGPT presents them.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google: Merchant listing structured data",
-      "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "OpenAI: ChatGPT Business Hub",
-      "url": "https://chatgpt.com/business-hub/"
-     }
-    ]
-   },
-   {
-    "area": "Page experience",
-    "seo": "Core Web Vitals are part of page experience.",
-    "ai_search": "Google gives the same advice for AI features: display well on all devices, reduce latency and make the main content easy to tell apart.",
-    "sources": [
-     {
-      "title": "Google: Core Web Vitals",
-      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
-     },
-     {
-      "title": "Google: Page experience",
-      "url": "https://developers.google.com/search/docs/appearance/page-experience"
-     },
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     }
-    ]
-   },
-   {
-    "area": "AI agents",
-    "seo": "Search engines crawl, index and rank pages, but don’t act on them for users. Accessible HTML, working forms and clear product information are usability and accessibility best practices.",
-    "ai_search": "Beyond finding and citing pages, AI agents can complete tasks on them: they may read pages through screenshots, the DOM or the accessibility tree, and act on them, so forms, buttons and checkout must work for them. Google points to agent-friendly design and the emerging Universal Commerce Protocol and expects more agentic guidance in 2027; Bing asks for clear product specifications, availability and conditions so agents can check whether a product fits.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
-    ]
-   },
-   {
-    "area": "Measurement",
-    "seo": "Search Console Performance: clicks, impressions, CTR and position. The default view includes clicks from Google’s AI features.",
-    "ai_search": "Google: AI Overviews and AI Mode clicks, impressions and CTR, AI query groups and impression share (how often AI responses link to you) in Search Console. Bing Webmaster Tools’ AI Performance report shows cited pages, grounding queries and Citation Share. ChatGPT’s Business Hub (beta) shows verified businesses their mentions, website clicks and discovery topics for the last 28 days. These show you were mentioned or used as a source, not your ranking or answer accuracy; track that and other platforms with prompt tracking and your analytics.",
-    "sources": [
-     {
-      "title": "Google: Optimizing for generative AI features (Dec 2026)",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-     },
-     {
-      "title": "Google: Search Analytics API",
-      "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
-     },
-     {
-      "title": "Bing: AI Performance in Webmaster Tools",
-      "url": "https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview"
-     },
-     {
-      "title": "Microsoft: GEO in 2026, what’s changed and what still works (Dec 2026)",
-      "url": "https://about.ads.microsoft.com/en/blog/post/december-2026/geo-in-2026-whats-changed-what-still-works"
-     },
-     {
-      "title": "OpenAI: ChatGPT Business Hub",
-      "url": "https://chatgpt.com/business-hub/"
-     },
-     {
-      "title": "Google Search Central Live Zurich (4 Dec 2026): recap by Aleyda Solis",
-      "url": "https://www.aleydasolis.com/en/ai-search/key-ai-search-insights-google-search-central-zurich-2026/"
-     }
-    ]
-   }
-  ],
-  "note": "Official documentation first; event statements and independent tests are linked to recaps, coverage and the test write-ups. Sources checked on 13 December 2026."
- },
- "how_to_use": [
-  {
-   "title": "Pick a page type",
-   "body": "Choose the one closest to the page you're working on."
-  },
-  {
-   "title": "Select the numbered markers",
-   "body": "Or take the tour to go through them in order."
-  },
-  {
-   "title": "Read why, how and sources",
-   "body": "Each label explains the recommendation and what it rests on."
-  },
-  {
-   "title": "Audit your own page",
-   "body": "Follow the links to the matching checks in the original SEOFOMO Checklists, or run your own URL through the Alugence URL Assessor."
-  }
- ],
- "helps": [
-  {
-   "id": "SEO",
-   "text": "rankings and rich results in Google and Bing"
-  },
-  {
-   "id": "AI search",
-   "text": "being found, cited and described correctly in AI answers"
-  },
-  {
-   "id": "AI agents",
-   "text": "completing tasks on your pages"
-  }
- ],
- "helps_note": "Most help SEO and AI search together; when one helps only some of them, the label says why and links the source.",
- "badges": [
-  {
-   "id": "google-requirement",
-   "label": "Google requirement",
-   "description": "Required for a Google feature, such as merchant listings.",
-   "weight": 3,
-   "shape": "square"
-  },
-  {
-   "id": "google-guidance",
-   "label": "Google guidance",
-   "description": "Recommended in Google's documentation.",
-   "weight": 2,
-   "shape": "circle"
-  },
-  {
-   "id": "web-standard",
-   "label": "Web standard",
-   "description": "W3C or accessibility standard.",
-   "weight": 2,
-   "shape": "diamond"
-  },
-  {
-   "id": "law-regulation",
-   "label": "Law or regulation",
-   "description": "Consumer protection rules from the FTC (US), the EU or the UK CMA. Google guidance may apply too.",
-   "weight": 2,
-   "shape": "shield"
-  },
-  {
-   "id": "practice",
-   "label": "Practice",
-   "description": "Good practice; no search engine requires it specifically.",
-   "weight": 1,
-   "shape": "triangle"
-  },
-  {
-   "id": "mixed-evidence",
-   "label": "Mixed evidence",
-   "description": "Different parts rest on different sources; each part is labeled in the details.",
-   "weight": 0.5,
-   "shape": "half"
-  }
- ],
- "faqs": [
-  {
-   "q": "What are these optimised page examples?",
-   "a_html": "Annotated example pages showing what well-optimized pages look like for SEO, AI search and AI agents. Each element is labeled with why it matters, how to do it, the official sources behind it and the checks to audit it. This library is Alugence's redesigned adaptation of <a href=\"https://examples.seofomo.co/\">SEOFOMO Optimized Pages Examples</a> by <a href=\"https://www.aleydasolis.com/en/\">Aleyda Solis</a>.",
-   "adapted": true,
-   "source_q": "What are the SEOFOMO Optimized Pages Examples?"
-  },
-  {
-   "q": "Who's behind these examples?",
-   "a_html": "The original examples were created by <a href=\"https://www.aleydasolis.com/en/\">Aleyda Solis</a>, SEO &amp; AI Search Consultant and founder of the SEO and AI search consultancy <a href=\"https://www.orainti.com/\">Orainti</a>, and published by ORAINTI, S.L. This adaptation (new design, new fictional brands and the URL Assessor) is by Alugence. Neither is affiliated with or endorsed by Google, Microsoft, OpenAI, Perplexity or any other platform mentioned, and Alugence's adaptation isn't endorsed by the original author.",
-   "adapted": true,
-   "source_q": "Who's behind the SEOFOMO Optimized Pages Examples?"
-  },
-  {
-   "q": "Are these real websites or products?",
-   "a_html": "No. Calder &amp; Fell, Cairnlight, The Ashdown Review and every price, review, quote and statistic in them are made up to show the format. Use them as a pattern, not as data.",
-   "adapted": true,
-   "source_q": "Are these real websites or products?"
-  },
-  {
-   "q": "Are the examples free?",
-   "a_html": "Yes. They're free to explore and share. The original is licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0 (CC BY 4.0)</a>, and so is this adaptation of its content: you can reuse and adapt it, including for client work, as long as you credit \"SEOFOMO Optimized Pages Examples by Aleyda Solis\" with a link, and say what you changed.",
-   "adapted": true,
-   "source_q": "Are the examples free?"
-  },
-  {
-   "q": "Do my pages need every element shown?",
-   "a_html": "No. Start with the foundations: crawlable URLs, content in the raw HTML, descriptive titles and headings, accurate commercial facts and consistent data. Then add what your users need most. The badges show which items are requirements and which are good practice.",
-   "adapted": false,
-   "source_q": "Do my pages need every element shown?"
-  },
-  {
-   "q": "Will following these guarantee rankings or AI citations?",
-   "a_html": "No. Search engines and AI platforms don't guarantee inclusion even when requirements are met. These examples remove common barriers and make your pages easier to find, understand, trust and use.",
-   "adapted": false,
-   "source_q": "Will following these guarantee rankings or AI citations?"
-  },
-  {
-   "q": "Do I need llms.txt files or special markup for AI search?",
-   "a_html": "Not for Google: Google Search doesn't use llms.txt or AI-specific markup, and structured data isn't required for its AI features, though Google says it extracts and indexes accurate markup for AI Overviews and AI Mode, and it still earns rich results. Pages need to be indexed and eligible for a snippet. Decide crawler access per platform (for example OAI-SearchBot or PerplexityBot) in robots.txt. See the crawler-access labels on the home page examples.",
-   "adapted": false,
-   "source_q": "Do I need llms.txt files or special markup for AI search?"
-  },
-  {
-   "q": "What do the badges on each recommendation mean?",
-   "a_html": "They show what a recommendation rests on: a Google requirement, Google guidance, a web standard, a legal rule (FTC, EU or UK), or good practice that no search engine requires specifically. \"Mixed evidence\" means different parts rest on different sources, and each part is labeled. Every recommendation links to its sources.",
-   "adapted": false,
-   "source_q": "What do the badges on each recommendation mean?"
-  },
-  {
-   "q": "Is this legal advice?",
-   "a_html": "No. Items with the \"Law or regulation\" badge summarize EU, UK and US consumer rules (such as fake review bans, price transparency and comparative advertising) as of December 2026, and link the official texts. Rules differ by country and change, so check with a lawyer before relying on them for your business.",
-   "adapted": false,
-   "source_q": "Is this legal advice?"
-  },
-  {
-   "q": "How up to date are the examples?",
-   "a_html": "Sources were checked on 11 December 2026 and the recommendations were last reviewed on 12 December 2026. Search and AI platforms change often, so check the linked documents before acting on a specific requirement.",
-   "adapted": false,
-   "source_q": "How up to date are the examples?"
-  },
-  {
-   "q": "How do the examples relate to the SEOFOMO Checklists and the URL Assessor?",
-   "a_html": "The examples show the result; the original <a href=\"https://checklists.seofomo.co/\">SEOFOMO Checklists</a> help you assess and fix your own pages, and each label links to the matching checks, mostly in the Agentic Findability &amp; Experience Checklist and the AI Search Optimization Checklist. Alugence's <a href=\"{{assess}}\">URL Assessor</a> runs the machine-checkable recommendations against your own URL.",
-   "adapted": true,
-   "source_q": "How do the examples relate to the SEOFOMO Checklists?"
-  },
-  {
-   "q": "How can I suggest a correction or a new example?",
-   "a_html": "Please <a href=\"{{contact}}\">get in touch with Alugence</a> about anything in this adaptation. Corrections and ideas for new sectors or page types are very welcome. For the original examples, contact their author via <a href=\"https://hub.seofomo.co/contact/\">SEOFOMO</a>.",
-   "adapted": true,
-   "source_q": "How can I suggest a correction or a new example?"
-  },
-  {
-   "q": "How can I keep up with AI search changes?",
-   "a_html": "Read the <a href=\"{{insights}}\">Alugence insights</a> on AI search, or <a href=\"{{cta}}\">book an AI search audit</a> to have your own pages reviewed against these recommendations.",
-   "adapted": true,
-   "source_q": "How can I keep up with AI search changes?"
-  }
- ],
- "disclaimer": {
-  "fictional": "Fictional example: brands, prices, reviews and quotes are made up. The stores, products, companies, people, prices, reviews and statistics shown are fictional. These are illustrative reference pages for information only: not legal, security, accessibility-compliance or financial advice, and they don't guarantee visibility, citation, ranking or traffic.",
-  "independence": "These examples are independent and aren't affiliated with or endorsed by Google, Microsoft, OpenAI, Perplexity, the W3C or any other company or organization named. Product and company names are trademarks of their respective owners.",
-  "legal": "Not legal advice. This covers EU, UK and US consumer rules as of December 2026. Check the rules for your market with a lawyer.",
-  "demo": "The checkout example is a demo that doesn't submit orders or collect payment details.",
-  "dates": "Sources were checked on 11 December 2026 (comparison table: 13 December 2026) and the recommendations were last reviewed on 12 December 2026."
- },
- "adaptations": [
-  "Hero intro and how-to step 2: 'pink numbered label' changed to 'numbered marker'.",
-  "How-to step 4: adds the Alugence URL Assessor.",
-  "FAQs 1, 2, 3, 4, 11, 12, 13: SEOFOMO branding, newsletter and contact references replaced with Alugence equivalents; fictional brand names updated.",
-  "SEOFOMO newsletter block, footer and social links removed; replaced by the Alugence CTA and footer.",
-  "Fictional brands renamed: SEOFOMO Store -> Calder & Fell, RankyRadar -> Cairnlight, The Ranky Review -> The Ashdown Review.",
-  "Original images (including the Ranky mascot) are not reused; mock images are neutral placeholders with the original alt text adapted.",
-  "Localised to the UK: prices in pounds, UK addresses and times; the six ecommerce labels that cited EU or Spanish consumer law now cite the Consumer Contracts Regulations 2013 and the Consumer Rights Act 2015."
- ]
 }

@@ -108,6 +108,19 @@ function tf_ex_mock_html( $html, $short ) {
 		},
 		$html
 	);
+	// A marker placed straight inside a list would make an invalid list: wrap it in a list item.
+	$html = preg_replace( '/(<(?:ul|ol)\b[^>]*>)(\s*)(\{\{pin:\d+\}\})/', '$1$2<li class="xm-pinli">$3</li>', $html );
+	// Mock controls are drawn as spans: drop button-only attributes and keep the selected state as text.
+	$html = preg_replace_callback(
+		'/<span\b[^>]*>/',
+		function ( $m ) {
+			$tag      = $m[0];
+			$selected = (bool) preg_match( '/\saria-pressed="true"/', $tag );
+			$tag      = preg_replace( '/\s(?:type="button"|aria-(?:pressed|disabled)="[^"]*")/', '', $tag );
+			return $selected ? $tag . '<span class="xm-sr">Selected: </span>' : $tag;
+		},
+		$html
+	);
 	return preg_replace_callback(
 		'/\{\{pin:(\d+)\}\}/',
 		function ( $m ) use ( $short ) {

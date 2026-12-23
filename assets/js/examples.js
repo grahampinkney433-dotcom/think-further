@@ -75,6 +75,7 @@
 		var strip = marker.closest('.exm-pagewide, .exm-browser__bar');
 		if (strip) { return strip; }
 		var p = marker.parentElement;
+		if (p && p.classList.contains('xm-pinli')) { p = p.parentElement; }
 		if (p && p.classList.contains('exm-block')) { return p.firstElementChild && p.firstElementChild !== marker ? p.firstElementChild : p; }
 		return p;
 	}

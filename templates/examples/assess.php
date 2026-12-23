@@ -78,7 +78,7 @@ $tf_sectors = tf_ex_sectors();
 				<div>
 					<p class="avc-eyebrow" data-r="kind"></p>
 					<h2 class="exm-report__title" id="exm-report-title"><?php esc_html_e( 'Your results', 'thinkfurther' ); ?> <span class="screen-reader-text" data-r="score-sr"></span></h2>
-					<p class="exm-report__url"><a data-r="url" rel="nofollow noopener" target="_blank"></a></p>
+					<p class="exm-report__url"><a data-r="url" href="#results" rel="nofollow noopener" target="_blank"></a></p>
 					<ul class="exm-report__counts" data-r="counts"></ul>
 					<p class="exm-report__meta" data-r="meta"></p>
 				</div>

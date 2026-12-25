@@ -1,0 +1,137 @@
+/* Alugence brand system v1.0. The only place colours are defined. Mirrored for emails, PDFs and images in brand/tokens.ts. */
+@theme static {
+  --color-*: initial;
+  --color-ink: #0b0d12;
+  --color-ink-2: #20242e;
+  --color-paper: #f6f7f9;
+  --color-white: #ffffff;
+  --color-mist: #e6e8ee;
+  --color-indigo: #2b34e0;
+  --color-indigo-deep: #1b1f8f;
+  --color-volt: #cdf94e;
+  --color-volt-deep: #bdec3c;
+  --color-beam-bright: #29d3c2;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-link: var(--link);
+  --color-beam: var(--beam);
+  --color-beam-soft: var(--beam-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-*: initial;
+  --radius-control: 6px;
+  --radius-card: 16px;
+  --radius-full: 999px;
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgba(11, 13, 18, 0.04), 0 12px 32px -18px rgba(11, 13, 18, 0.18);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --card: #ffffff;
+  --sunk: #eef0f4;
+  --line: #e6e8ee;
+  --control: #7d8494;
+  --text: #0b0d12;
+  --muted: #464c59;
+  --action: #2b34e0;
+  --action-hover: #1b1f8f;
+  --on-action: #ffffff;
+  --link: #2b34e0;
+  --beam: #0b7768;
+  --beam-soft: #e0f5f2;
+  --good: #1a6b2e;
+  --good-soft: #e3f3e6;
+  --warn: #7a4a00;
+  --warn-soft: #fcefd6;
+  --bad: #a3201d;
+  --bad-soft: #fbe6e5;
+  --series-1: #0b7768;
+  --series-2: #2b34e0;
+  --series-3: #6b7180;
+  --series-4: #8e94f2;
+  --series-5: #3a3f4b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0d12;
+    --card: #20242e;
+    --sunk: #161920;
+    --line: #353a47;
+    --control: #7d8494;
+    --text: #f6f7f9;
+    --muted: #a9afbc;
+    --action: #2b34e0;
+    --action-hover: #4a52ea;
+    --on-action: #ffffff;
+    --link: #29d3c2;
+    --beam: #29d3c2;
+    --beam-soft: #123b3a;
+    --good: #7ddb93;
+    --good-soft: #17351f;
+    --warn: #f3c06a;
+    --warn-soft: #3d2f12;
+    --bad: #ff9c97;
+    --bad-soft: #44201f;
+    --series-1: #29d3c2;
+    --series-2: #8a90f0;
+    --series-3: #e6e8ee;
+    --series-4: #5c64f0;
+    --series-5: #7d8494;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0d12;
+  --card: #20242e;
+  --sunk: #161920;
+  --line: #353a47;
+  --control: #7d8494;
+  --text: #f6f7f9;
+  --muted: #a9afbc;
+  --action: #2b34e0;
+  --action-hover: #4a52ea;
+  --on-action: #ffffff;
+  --link: #29d3c2;
+  --beam: #29d3c2;
+  --beam-soft: #123b3a;
+  --good: #7ddb93;
+  --good-soft: #17351f;
+  --warn: #f3c06a;
+  --warn-soft: #3d2f12;
+  --bad: #ff9c97;
+  --bad-soft: #44201f;
+  --series-1: #29d3c2;
+  --series-2: #8a90f0;
+  --series-3: #e6e8ee;
+  --series-4: #5c64f0;
+  --series-5: #7d8494;
+}

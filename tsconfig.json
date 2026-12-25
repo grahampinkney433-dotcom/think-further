@@ -15,8 +15,8 @@
     "incremental": true,
     "types": ["node"],
     "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"], "@config/*": ["./config/*"] }
+    "paths": { "@/*": ["./src/*"], "@config/*": ["./config/*"], "@brand/*": ["./brand/*"] }
   },
-  "include": ["next-env.d.ts", "src", "scripts", "tests", "extension/src", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "*.ts"],
+  "include": ["brand", "next-env.d.ts", "src", "scripts", "tests", "extension/src", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "*.ts"],
   "exclude": ["node_modules"]
 }

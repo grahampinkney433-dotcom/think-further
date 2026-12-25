@@ -10,3 +10,20 @@ What works, what does not, and the test results at each phase gate. Cost figures
 - The cost model reproduces the spec's table: Starter $5.51, a 44.9% margin. On live mode it would cost $12.23.
 - **Found:** DataForSEO needs a separate written agreement before answer data can go out through an API or MCP server. Those routes return only our own metrics until then.
 - **Gate:** passed on Graham's instruction to continue without approval.
+
+## Phase 1: foundation
+
+**Works**
+- Sign-up, email confirmation, log in, password reset, invitations, five roles including view-only clients. Tested against the real Supabase Auth server running locally.
+- Row-level security on every table. A test fills more than 50 tables for one customer and proves another cannot read or change any of them as a user, API key or shared link.
+- Stripe trial with a card, paid, failed payment (tracking stops after day 3, read-only after day 7), cancelled. Webhooks are signed, safe to repeat and safe out of order. One trial per website and per card.
+- Prompt, project, country, page-check and credit limits. A cost ledger, a cap per customer, a global daily cap and a kill switch.
+- Admin page, style guide in light and dark, branded emails.
+
+**Not proven yet**
+- Stripe was tested against a stand-in written from its docs, not a real test account. The same goes for Resend.
+- Google sign-in and SAML need accounts, so only the code paths exist.
+- alugence.ai could not be opened from the build environment, so the style guide was checked against the theme's CSS tokens, not beside the live homepage.
+
+**Tests:** 37 unit, 23 database, 5 browser. **Found and fixed:** people who accepted an invitation were sent back to it; hidden tooltips made pages scroll sideways.
+**Cost against model:** nothing measured, because no paid calls were made.

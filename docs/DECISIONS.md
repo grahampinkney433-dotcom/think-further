@@ -23,3 +23,8 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 17 | SAML single sign-on goes through Supabase Auth | Writing our own SAML is a security risk with no benefit | Yes |
 | 18 | The WordPress plugin is GPL | WordPress.org expects it. It was written for this project and contains no theme code | n/a |
 | 19 | `docs/SPEC.md` is in the public repo | Graham asked for it. It shows plan margins and strategy to anyone who looks. See `NEEDS_GRAHAM.md` | Yes, but history stays |
+| 20 | A second trial on the same card is cancelled, not charged | The customer was told they would pay nothing today, so charging at once would break that promise. They can still subscribe without a trial | Yes |
+| 21 | Stripe prices are found by lookup key, such as `starter_gbp_month` | `scripts/stripe-setup.ts` makes them from `config/plans.json`, so no price IDs need copying into settings | Yes |
+| 22 | Owners can still use a password when single sign-on is required | A broken identity provider would otherwise lock everyone out | Yes |
+| 23 | Sign-in, sign-up and data access all run on the server | The browser never holds a Supabase key or session it can use to reach data directly | Yes |
+| 24 | Playwright is pinned to 1.63.0 | It matches the browser already installed in the build environment | Yes |

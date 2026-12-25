@@ -1,0 +1,124 @@
+# Parity
+
+Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
+
+**0 done, 0 blocked, 0 in progress, 76 to do.**
+
+- **done**: works end to end on data that does not need an outside account, with a passing test.
+- **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
+
+P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 after re-checking the market; sources are at the end.
+
+| ID | Feature | Seen in | Status | Built in | Proved by | Note |
+|---|---|---|---|---|---|---|
+| P01 | Scheduled prompt tracking across engines, daily or weekly | All | todo |  |  |  |
+| P02 | Engines from section 3, chosen per project | All | todo |  |  |  |
+| P03 | Country, region and language targeting; local (city-level) tracking | Peec, Profound, ZipTie | todo |  |  |  |
+| P04 | Full stored answer with history, highlighted mentions and a diff between runs | ZipTie, Surfer | todo |  |  |  |
+| P05 | Downloadable answer snapshot image rendered from the stored answer, labelled as a render | ZipTie | todo |  |  |  |
+| P06 | Topics, tags, categories, branded/non-branded and intent classification, funnel stage | Peec, ZipTie | todo |  |  |  |
+| P07 | Bulk import (CSV, paste), bulk edit, pause, archive | Peec, Scrunch | todo |  |  |  |
+| P08 | Sub-brands, product lines and multiple owned domains | Peec, Semrush Enterprise AIO | todo |  |  |  |
+| P09 | On-demand re-check | Market standard | todo |  |  |  |
+| P10 | Anonymous public snapshot check for lead generation | Searchable, Semrush | todo |  |  |  |
+| P11 | Visibility score, mention rate, share of voice, position, trends | All | todo |  |  |  |
+| P12 | Sentiment with evidence | Peec, Otterly, Surfer, Semrush | todo |  |  |  |
+| P13 | Unlimited competitors, auto-suggested, with benchmark and head-to-head views | Peec, Adobe, Semrush | todo |  |  |  |
+| P14 | Composite per-prompt priority score | ZipTie | todo |  |  |  |
+| P15 | Brand perception: attributes AI associates with the brand, custom attributes | Peec, Semrush | todo |  |  |  |
+| P16 | Objections AI raises about the brand | Peec | todo |  |  |  |
+| P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | todo |  |  |  |
+| P18 | Lift analysis: before/after a change, with a predictor | Peec, Semrush Enterprise AIO | todo |  |  |  |
+| P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | todo |  |  |  |
+| P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | todo |  |  |  |
+| P21 | Research any brand or topic without setup, using a licensed mentions database | Ahrefs, Semrush | todo |  |  |  |
+| P22 | Prompt suggestions from URL, keywords, Search Console and competitors | ZipTie, Adobe, Peec | todo |  |  |  |
+| P23 | Personas applied to prompts | Peec, Scrunch, Bluefish | todo |  |  |  |
+| P24 | Query fan-out: the sub-queries engines run, with coverage per sub-query | Surfer, Peec, Semrush Enterprise AIO | todo |  |  |  |
+| P25 | Domain-, subdomain- and URL-level citation analytics, citation share | All | todo |  |  |  |
+| P26 | Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace | Peec | todo |  |  |  |
+| P27 | Mention gap and citation gap versus competitors | Surfer, Peec, Ahrefs | todo |  |  |  |
+| P28 | Outreach list from gap sources, with status tracking and draft pitches | Market extension | todo |  |  |  |
+| P29 | YouTube, Reddit and TikTok brand-mention monitoring | Ahrefs | todo |  |  |  |
+| P30 | Search demand and web mentions alongside AI visibility | Ahrefs, Semrush | todo |  |  |  |
+| P31 | Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript | Otterly, Searchable, Semrush | todo |  |  |  |
+| P32 | Site-wide crawl, issue list, scheduled re-crawl, fix verification | Searchable, Semrush | todo |  |  |  |
+| P33 | AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks | Peec | todo |  |  |  |
+| P34 | Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone | Profound, Peec, Adobe, Otterly | todo |  |  |  |
+| P35 | AI referral traffic from GA4 and logs | Searchable, Peec, Adobe | todo |  |  |  |
+| P36 | Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility | Market standard | todo |  |  |  |
+| P37 | Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log | Adobe, Scrunch | todo |  |  |  |
+| P38 | Browser extension: is this page citable? | Adobe | todo |  |  |  |
+| P39 | Prioritised recommendations across site, owned content, earned media and wrong claims | Peec, Adobe, Otterly | todo |  |  |  |
+| P40 | Content briefs per page and section | ZipTie, Peec | todo |  |  |  |
+| P41 | Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables | Searchable, Profound, Adobe | todo |  |  |  |
+| P42 | Content editor with live score, entity and question coverage | Surfer | todo |  |  |  |
+| P43 | Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export | Profound, Surfer | todo |  |  |  |
+| P44 | AI agent chat over the workspace: company context, memory, reusable skills | Peec, Searchable, Profound | todo |  |  |  |
+| P45 | Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid | Profound | todo |  |  |  |
+| P46 | Task board with owner, due date and proof of completion; Trello export | Market standard | todo |  |  |  |
+| P47 | Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV | Peec | todo |  |  |  |
+| P48 | SKU-level visibility, price shown, merchant shown, position, shopping fan-outs | Profound, Peec, Searchable, Semrush Enterprise AIO | todo |  |  |  |
+| P49 | AI shopping agent readiness audit | Searchable | todo |  |  |  |
+| P50 | Library of ads shown in AI answers for tracked prompts | Peec, Searchable | todo |  |  |  |
+| P51 | Custom dashboards, saved views, date comparison, annotations | Peec | todo |  |  |  |
+| P52 | Shareable read-only links with expiry and password | Peec | todo |  |  |  |
+| P53 | Scheduled PDF and email reports, white label | Searchable | todo |  |  |  |
+| P54 | Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked | Market standard | todo |  |  |  |
+| P55 | CSV and JSON export, REST API, MCP server, Looker Studio connector | Peec, Otterly, Searchable, Profound | todo |  |  |  |
+| P56 | Projects/workspaces, unlimited seats, roles, client-only role, agency overview | Searchable, Peec | todo |  |  |  |
+| P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | todo |  |  |  |
+| P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | todo |  |  |  |
+| P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | todo |  |  |  |
+| P60 | Local business and map cards shown in answers | Peec | todo |  |  |  |
+| P61 | Answer feature flags (shopping, ads, maps, tables) with filters | Peec | todo |  |  |  |
+| P62 | Disambiguation for brand names that are also ordinary words | Ahrefs | todo |  |  |  |
+| P63 | Agent routines on a schedule that deliver a finished report | Peec | todo |  |  |  |
+| P64 | Human review step and team activity view | Profound | todo |  |  |  |
+| P65 | Agency pitch workspace for a prospect | Searchable, AthenaHQ | todo |  |  |  |
+| P66 | Telling AI agents from people by on-page behaviour | Profound | todo |  |  |  |
+| P67 | Buying ads or partner placements on the pages AI cites | Evertune | todo |  |  |  |
+| P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | todo |  |  |  |
+| P69 | Severity score on wrong claims | Bluefish | todo |  |  |  |
+| D1 | AI Revenue and Lead Share | Alugence | todo |  |  |  |
+| D2 | First-party personalisation | Alugence | todo |  |  |  |
+| D3 | Paid and AI together | Alugence | todo |  |  |  |
+| D4 | Customer branding on reports, brand kit, role-based home | Alugence | todo |  |  |  |
+| D5 | Proof: change log to outcome, evidence trail, confidence labels | Alugence | todo |  |  |  |
+| D6 | Correction desk | Alugence | todo |  |  |  |
+| D7 | The Monday brief | Alugence | todo |  |  |  |
+
+## Market check, 25 December 2026
+
+The build environment's network blocks almost every vendor site, so these notes come from **search extracts, not from reading each page**. Re-check any row before using it in marketing.
+
+| Product | What was found | Source | Effect on the list |
+|---|---|---|---|
+| Peec AI | Shopping analytics (17 June 2026); Peec Agent and expanded actions (October); chart, form and map rendering in stored chats, with filters (5 November); finished reports from scheduled routines (11 December); Meta AI added | [Changelog](https://peec.ai/changelog), [API changelog](https://docs.peec.ai/api/changelog) | P60, P61, P63 |
+| Profound | Workflows renamed Agents (February); Agent API (April); marketplace (June); human review step and team view (31 July); shopping nodes (28 August); on-page agent detection | [Changelog](https://www.tryprofound.com/changelog) | P64, P66 |
+| Ahrefs Brand Radar | Entity matching (August); sentiment report and separate track and explore views (October); Reddit-in-search index (3 December); YouTube video visibility | [Changelog](https://ahrefs.com/blog/new-features) | P62, P68 |
+| Adobe Brand Visibility | Renamed from LLM Optimizer (August); brand claims (October); opportunities (November); MCP server and assistant | [Release notes](https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/release-notes) | Covered by P17, P39, P44, P55 |
+| Semrush | AI Visibility Toolkit and Enterprise AIO: share of voice, sentiment, prompt research, GA4 link, forecasting | [Help page](https://www.semrush.com/kb/1626-ai-visibility-features) | Covered |
+| Searchable | Ads in answers, agentic commerce audit, pitch workspaces, white-label reports. From $125 a month | [Features](https://www.searchable.com/features) | P65 |
+| Otterly AI | Grok, DeepSeek, Meta AI and Naver added (2 December); Bing AI Mode replaced Copilot (1 December); agent analytics (August); MCP server (June); ChatGPT ad reporting paused. From $29 a month | [Changelog](https://help.otterly.ai/changelog) | Covered. Note the ads risk on P50 |
+| Surfer | Gemini tracking, mention gap, sentiment, workspaces, MCP | [Updates](https://surferseo.com/updates) | Covered |
+| ZipTie | Composite score, page and section advice, query generator | [Site](https://ziptie.dev/) | Covered |
+| Scrunch | Separate page version for agents, influencer signals | [Comparison](https://scrunch.com/blog/best-answer-engine-optimization-aeo-generative-engine-optimization-geo-tools-2026) | Covered by P37 |
+| AthenaHQ | Pitch workspaces, HubSpot and Shopify links | [Comparison](https://athenahq.ai/articles/scrunchai-vs-athenahq-comparison/) | P65 |
+| Evertune | 25 million person panel; ads on cited pages and partner placements | [Comparison](https://www.evertune.ai/resources/insights-on-ai/top-15-generative-engine-optimization-geo-platforms-for-2026) | P67 |
+| Bluefish | Claim checking with severity (May) | [Blog](https://www.bluefishai.com/blog/the-10-best-geo-platforms) | P69 |
+| HubSpot AEO | $50 a month alone; CRM-informed prompts in Marketing Hub | [Product page](https://www.hubspot.com/products/aeo) | Covered by D2 |
+| Goodie, Promptwatch, AirOps, Similarweb, SE Ranking | Revenue attribution, crawler logs, page-level joins with Search Console and GA4 | [Goodie](https://higoodie.com/blog/best-aeo-software-tools/), [Promptwatch](https://promptwatch.com/best-geo-and-ai-visibility-platforms-compared-2026), [AirOps](https://www.airops.com/blog/ai-search-visibility-tools) | Covered |
+
+### Prices and facts checked against the spec
+
+| Item | Spec | Found | Source |
+|---|---|---|---|
+| DataForSEO LLM Scraper | $0.0012 standard, $0.004 live | Same. Standard can take up to 45 minutes | [Pricing](https://dataforseo.com/pricing/ai-optimization/llm-scraper) (search extract) |
+| Google AI Mode | $0.0012 standard | Same | [API docs example](https://docs.dataforseo.com/v3/serp/google/ai_mode/task_post/) |
+| AI Overviews | $0.0012 | $0.0006 plus $0.0006 for loading the overview, refunded when there is none | [API docs](https://docs.dataforseo.com/v3/serp/google/organic/task_post/) |
+| Perplexity search | About $0.006 per answer | Search fell to $2.50 per 1,000 calls. Tokens are extra | [Official pricing](https://docs.perplexity.ai/docs/getting-started/pricing) (read directly) |
+| Claude search | $5 to $10 per 1,000 | $10 per 1,000 plus tokens | [Official pricing](https://platform.claude.com/docs/en/about-claude/pricing) (read directly) |
+| Grok search | $5 to $10 per 1,000 | $5 per 1,000 plus tokens | [Pricing](https://docs.x.ai/developers/pricing) (search extract) |
+| GA4 AI Assistant channel | May 2026 | Confirmed, and AI Overviews and AI Mode are in Organic Search | [Google help](https://support.google.com/analytics/answer/9756891) (read directly) |
+| Mentions database | About $0.10 per request | Documented example charges $0.103 for 3 rows | [API docs](https://docs.dataforseo.com/v3/ai_optimization/llm_mentions/search/live/) |

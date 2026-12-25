@@ -1,0 +1,25 @@
+# Decisions
+
+Newest last. "Reversible" means it can change without moving customer data.
+
+| # | Decision | Why | Reversible |
+|---|---|---|---|
+| 1 | Built on the orphan branch `ai-visibility-app` | The spec asks for it. The environment allowed the name, so the `claude/` fallback was not needed | Yes |
+| 2 | Gates did not stop for approval | Graham's instruction for this build overrides the spec's gates. Each gate's result is in `PROGRESS.md` | n/a |
+| 3 | Inngest for jobs, not Trigger.dev | Both offer retries, concurrency and cron. Inngest needs no separate worker deployment, and its functions are thin wrappers, so moving is a one-file change. Official pricing pages could not be opened from the build environment; third-party figures disagree. Confirm before launch | Yes |
+| 4 | The app connects to Postgres directly and switches to its own `app_user` role | Supabase's Data API lets any signed-in browser query tables directly, which would bypass the paywall. `anon` and `authenticated` get no grants here, so the only way in is through server code | Yes |
+| 5 | `brands` holds owned brands, sub-brands, product lines and competitors, with a `kind` column | The spec's separate tables would duplicate alias, domain and metric handling | Costly later |
+| 6 | Raw answers sit in one shared table; each tenant has its own analysis row | Gives the deduplication the spec wants. Tenants can only read a raw answer they have an analysis row for, and nothing tells them it was shared | Costly later |
+| 7 | A shared raw answer is charged to the first tenant that asked for it | The ledger then adds up to the provider's invoice | Yes |
+| 8 | Raw answer text is withheld from the API, MCP server and Looker Studio by default | DataForSEO's published legal FAQ allows showing processed data to paying users inside our product, but says redistribution, white-label API access and MCP endpoints need a separate written agreement. The switch is `rawRedistribution` in `config/providers.json` | Yes |
+| 9 | Model IDs come from `LLM_SMALL_MODEL` and `LLM_STRONG_MODEL` | Keeps them out of code and lets them change without a deploy | Yes |
+| 10 | No sentiment, recommendation or claims without an LLM key | Those need judgement. The product shows "not analysed" instead of guessing | Yes |
+| 11 | Perplexity uses the Agent API's `low` effort setting with standard web search | Its search price fell to $2.50 per 1,000 calls in July 2026. The cost model keeps the spec's more cautious $0.0057 per answer until real usage is measured | Yes |
+| 12 | Brand research costs 20 credits | One lookup costs about $0.12. This keeps a fully spent allowance inside every plan's cap, and a trial can still afford one lookup | Yes |
+| 13 | Growth and Agency cost caps are $21 and $55 | The spec only sets Starter's $6. These sit just above each plan's worst case before card fees | Yes |
+| 14 | DeepSeek, Meta AI, Mistral, Qwen, Naver, ERNIE and Copilot are adapter slots | No compliant search-backed route is confirmed. They appear in settings as unavailable, with the reason | Yes |
+| 15 | HTML parsing uses `htmlparser2` and `css-select` directly, not Cheerio | Cheerio's current release pulls in parser versions with known denial-of-service issues, and this app parses untrusted pages | Yes |
+| 16 | Charts are our own SVG components | They follow the brand's chart rules, work without JavaScript and render in PDFs | Yes |
+| 17 | SAML single sign-on goes through Supabase Auth | Writing our own SAML is a security risk with no benefit | Yes |
+| 18 | The WordPress plugin is GPL | WordPress.org expects it. It was written for this project and contains no theme code | n/a |
+| 19 | `docs/SPEC.md` is in the public repo | Graham asked for it. It shows plan margins and strategy to anyone who looks. See `NEEDS_GRAHAM.md` | Yes, but history stays |

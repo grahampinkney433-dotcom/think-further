@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-25",
+  "dataforseo": {
+    "baseUrl": "https://api.dataforseo.com",
+    "maxTasksPerPost": 100,
+    "prices": {
+      "chatgpt": { "standard": 0.0012, "live": 0.004 },
+      "gemini": { "standard": 0.0012, "live": 0.004 },
+      "ai_mode": { "standard": 0.0012, "live": 0.004 },
+      "ai_overviews": { "standard": 0.0012, "live": 0.004 },
+      "llm_mentions_request": 0.1, "llm_mentions_row": 0.001,
+      "ai_keyword_request": 0.01, "ai_keyword_row": 0.0001
+    }
+  },
+  "perplexity": { "baseUrl": "https://api.perplexity.ai", "effort": "low", "searchType": "web", "maxOutputTokens": 1200, "searchPer1000": 2.5, "budgetPerAnswer": 0.0057 },
+  "claude": { "baseUrl": "https://api.anthropic.com", "searchPer1000": 10, "maxSearches": 2, "maxOutputTokens": 4000, "budgetPerAnswer": 0.021 },
+  "grok": { "baseUrl": "https://api.x.ai", "searchPer1000": 5, "maxOutputTokens": 2000, "budgetPerAnswer": 0.016 },
+  "analysis": { "budgetPerAnswer": 0.0005 },
+  "rawRedistribution": { "dataforseo": false, "perplexity": false, "claude": false, "grok": false }
+}

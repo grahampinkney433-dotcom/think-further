@@ -1,0 +1,12 @@
+{
+  "checkedOn": "2026-12-25",
+  "utmSources": { "chatgpt.com": "chatgpt", "openai": "chatgpt", "perplexity": "perplexity", "perplexity.ai": "perplexity", "copilot.com": "copilot", "claude.ai": "claude", "gemini.google.com": "gemini" },
+  "hosts": {
+    "chatgpt.com": "chatgpt", "chat.openai.com": "chatgpt", "perplexity.ai": "perplexity", "www.perplexity.ai": "perplexity",
+    "gemini.google.com": "gemini", "bard.google.com": "gemini", "claude.ai": "claude", "copilot.microsoft.com": "copilot", "copilot.com": "copilot",
+    "edgeservices.bing.com": "copilot", "grok.com": "grok", "x.ai": "grok", "chat.deepseek.com": "deepseek", "meta.ai": "meta_ai", "www.meta.ai": "meta_ai",
+    "chat.mistral.ai": "mistral", "chat.qwen.ai": "qwen", "you.com": "other_ai", "poe.com": "other_ai", "phind.com": "other_ai", "duck.ai": "other_ai"
+  },
+  "declaredOptions": { "ChatGPT": "chatgpt", "Google AI answers": "google_ai", "Gemini": "gemini", "Perplexity": "perplexity", "Claude": "claude", "Microsoft Copilot": "copilot", "Another AI assistant": "other_ai" },
+  "declaredKeywords": { "chatgpt": "chatgpt", "chat gpt": "chatgpt", "gpt": "chatgpt", "openai": "chatgpt", "gemini": "gemini", "perplexity": "perplexity", "claude": "claude", "copilot": "copilot", "ai overview": "google_ai", "ai mode": "google_ai", "google ai": "google_ai", "grok": "grok", "deepseek": "deepseek", "meta ai": "meta_ai", "ai assistant": "other_ai", "an ai": "other_ai", "chatbot": "other_ai" }
+}

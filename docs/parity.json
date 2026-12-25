@@ -1,0 +1,686 @@
+[
+ {
+  "id": "P01",
+  "feature": "Scheduled prompt tracking across engines, daily or weekly",
+  "seenIn": "All",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P02",
+  "feature": "Engines from section 3, chosen per project",
+  "seenIn": "All",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P03",
+  "feature": "Country, region and language targeting; local (city-level) tracking",
+  "seenIn": "Peec, Profound, ZipTie",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P04",
+  "feature": "Full stored answer with history, highlighted mentions and a diff between runs",
+  "seenIn": "ZipTie, Surfer",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P05",
+  "feature": "Downloadable answer snapshot image rendered from the stored answer, labelled as a render",
+  "seenIn": "ZipTie",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P06",
+  "feature": "Topics, tags, categories, branded/non-branded and intent classification, funnel stage",
+  "seenIn": "Peec, ZipTie",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P07",
+  "feature": "Bulk import (CSV, paste), bulk edit, pause, archive",
+  "seenIn": "Peec, Scrunch",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P08",
+  "feature": "Sub-brands, product lines and multiple owned domains",
+  "seenIn": "Peec, Semrush Enterprise AIO",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P09",
+  "feature": "On-demand re-check",
+  "seenIn": "Market standard",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P10",
+  "feature": "Anonymous public snapshot check for lead generation",
+  "seenIn": "Searchable, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P11",
+  "feature": "Visibility score, mention rate, share of voice, position, trends",
+  "seenIn": "All",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P12",
+  "feature": "Sentiment with evidence",
+  "seenIn": "Peec, Otterly, Surfer, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P13",
+  "feature": "Unlimited competitors, auto-suggested, with benchmark and head-to-head views",
+  "seenIn": "Peec, Adobe, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P14",
+  "feature": "Composite per-prompt priority score",
+  "seenIn": "ZipTie",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P15",
+  "feature": "Brand perception: attributes AI associates with the brand, custom attributes",
+  "seenIn": "Peec, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P16",
+  "feature": "Objections AI raises about the brand",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P17",
+  "feature": "Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts",
+  "seenIn": "Peec, Scrunch",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P18",
+  "feature": "Lift analysis: before/after a change, with a predictor",
+  "seenIn": "Peec, Semrush Enterprise AIO",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P19",
+  "feature": "Industry benchmarks and category leaderboards from pooled, anonymised public answers",
+  "seenIn": "Semrush, Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P20",
+  "feature": "AI prompt and keyword demand estimates",
+  "seenIn": "Profound, Peec, Semrush, Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P21",
+  "feature": "Research any brand or topic without setup, using a licensed mentions database",
+  "seenIn": "Ahrefs, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P22",
+  "feature": "Prompt suggestions from URL, keywords, Search Console and competitors",
+  "seenIn": "ZipTie, Adobe, Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P23",
+  "feature": "Personas applied to prompts",
+  "seenIn": "Peec, Scrunch, Bluefish",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P24",
+  "feature": "Query fan-out: the sub-queries engines run, with coverage per sub-query",
+  "seenIn": "Surfer, Peec, Semrush Enterprise AIO",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P25",
+  "feature": "Domain-, subdomain- and URL-level citation analytics, citation share",
+  "seenIn": "All",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P26",
+  "feature": "Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P27",
+  "feature": "Mention gap and citation gap versus competitors",
+  "seenIn": "Surfer, Peec, Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P28",
+  "feature": "Outreach list from gap sources, with status tracking and draft pitches",
+  "seenIn": "Market extension",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P29",
+  "feature": "YouTube, Reddit and TikTok brand-mention monitoring",
+  "seenIn": "Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P30",
+  "feature": "Search demand and web mentions alongside AI visibility",
+  "seenIn": "Ahrefs, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P31",
+  "feature": "Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript",
+  "seenIn": "Otterly, Searchable, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P32",
+  "feature": "Site-wide crawl, issue list, scheduled re-crawl, fix verification",
+  "seenIn": "Searchable, Semrush",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P33",
+  "feature": "AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P34",
+  "feature": "Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone",
+  "seenIn": "Profound, Peec, Adobe, Otterly",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P35",
+  "feature": "AI referral traffic from GA4 and logs",
+  "seenIn": "Searchable, Peec, Adobe",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P36",
+  "feature": "Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility",
+  "seenIn": "Market standard",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P37",
+  "feature": "Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log",
+  "seenIn": "Adobe, Scrunch",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P38",
+  "feature": "Browser extension: is this page citable?",
+  "seenIn": "Adobe",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P39",
+  "feature": "Prioritised recommendations across site, owned content, earned media and wrong claims",
+  "seenIn": "Peec, Adobe, Otterly",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P40",
+  "feature": "Content briefs per page and section",
+  "seenIn": "ZipTie, Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P41",
+  "feature": "Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables",
+  "seenIn": "Searchable, Profound, Adobe",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P42",
+  "feature": "Content editor with live score, entity and question coverage",
+  "seenIn": "Surfer",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P43",
+  "feature": "Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export",
+  "seenIn": "Profound, Surfer",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P44",
+  "feature": "AI agent chat over the workspace: company context, memory, reusable skills",
+  "seenIn": "Peec, Searchable, Profound",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P45",
+  "feature": "Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid",
+  "seenIn": "Profound",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P46",
+  "feature": "Task board with owner, due date and proof of completion; Trello export",
+  "seenIn": "Market standard",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P47",
+  "feature": "Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P48",
+  "feature": "SKU-level visibility, price shown, merchant shown, position, shopping fan-outs",
+  "seenIn": "Profound, Peec, Searchable, Semrush Enterprise AIO",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P49",
+  "feature": "AI shopping agent readiness audit",
+  "seenIn": "Searchable",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P50",
+  "feature": "Library of ads shown in AI answers for tracked prompts",
+  "seenIn": "Peec, Searchable",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P51",
+  "feature": "Custom dashboards, saved views, date comparison, annotations",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P52",
+  "feature": "Shareable read-only links with expiry and password",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P53",
+  "feature": "Scheduled PDF and email reports, white label",
+  "seenIn": "Searchable",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P54",
+  "feature": "Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked",
+  "seenIn": "Market standard",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P55",
+  "feature": "CSV and JSON export, REST API, MCP server, Looker Studio connector",
+  "seenIn": "Peec, Otterly, Searchable, Profound",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P56",
+  "feature": "Projects/workspaces, unlimited seats, roles, client-only role, agency overview",
+  "seenIn": "Searchable, Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P57",
+  "feature": "GA4, Search Console and Adobe Analytics connections",
+  "seenIn": "Adobe, Semrush Enterprise AIO, Searchable",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P58",
+  "feature": "SSO/SAML, audit log, data retention controls",
+  "seenIn": "Profound, Peec, Searchable",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P59",
+  "feature": "Embedded help, glossary, onboarding checklist, demo workspace",
+  "seenIn": "Market standard",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P60",
+  "feature": "Local business and map cards shown in answers",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P61",
+  "feature": "Answer feature flags (shopping, ads, maps, tables) with filters",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P62",
+  "feature": "Disambiguation for brand names that are also ordinary words",
+  "seenIn": "Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P63",
+  "feature": "Agent routines on a schedule that deliver a finished report",
+  "seenIn": "Peec",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P64",
+  "feature": "Human review step and team activity view",
+  "seenIn": "Profound",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P65",
+  "feature": "Agency pitch workspace for a prospect",
+  "seenIn": "Searchable, AthenaHQ",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P66",
+  "feature": "Telling AI agents from people by on-page behaviour",
+  "seenIn": "Profound",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P67",
+  "feature": "Buying ads or partner placements on the pages AI cites",
+  "seenIn": "Evertune",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P68",
+  "feature": "Brand visibility in Reddit threads that rank in Google",
+  "seenIn": "Ahrefs",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "P69",
+  "feature": "Severity score on wrong claims",
+  "seenIn": "Bluefish",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D1",
+  "feature": "AI Revenue and Lead Share",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D2",
+  "feature": "First-party personalisation",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D3",
+  "feature": "Paid and AI together",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D4",
+  "feature": "Customer branding on reports, brand kit, role-based home",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D5",
+  "feature": "Proof: change log to outcome, evidence trail, confidence labels",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D6",
+  "feature": "Correction desk",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ },
+ {
+  "id": "D7",
+  "feature": "The Monday brief",
+  "seenIn": "Alugence",
+  "status": "todo",
+  "files": [],
+  "tests": [],
+  "note": ""
+ }
+]

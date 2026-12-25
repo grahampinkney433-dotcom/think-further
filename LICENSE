@@ -1,0 +1,14 @@
+Copyright (c) 2026 Alugence. All rights reserved.
+
+This software and its documentation are proprietary and confidential in use,
+although the source may be visible in a public repository. No licence is granted
+to copy, modify, publish, distribute, sublicense, sell, host or use any part of
+it, in source or compiled form, without prior written permission from Alugence.
+
+Visibility of this source code is not an offer or grant of any right.
+
+The WordPress plugin in `integrations/wordpress-plugin/` is licensed separately
+under GPL-2.0-or-later, as stated in its own header. Third-party packages keep
+their own licences.
+
+Contact: hello@alugence.ai

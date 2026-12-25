@@ -1,0 +1,16 @@
+[
+  { "id": "chatgpt", "name": "ChatGPT", "core": true, "route": "dataforseo", "surface": "Interface", "status": "live", "creditAction": "recheck_core" },
+  { "id": "gemini", "name": "Gemini", "core": true, "route": "dataforseo", "surface": "Interface", "status": "live", "creditAction": "recheck_core" },
+  { "id": "ai_overviews", "name": "Google AI Overviews", "core": true, "route": "dataforseo", "surface": "Interface", "status": "live", "creditAction": "recheck_core" },
+  { "id": "ai_mode", "name": "Google AI Mode", "core": true, "route": "dataforseo", "surface": "Interface", "status": "live", "creditAction": "recheck_core" },
+  { "id": "perplexity", "name": "Perplexity", "core": false, "scheduled": "weekly", "route": "perplexity", "surface": "API", "status": "live", "creditAction": "recheck_perplexity" },
+  { "id": "claude", "name": "Claude", "core": false, "route": "claude", "surface": "API", "status": "live", "creditAction": "recheck_api_engine" },
+  { "id": "grok", "name": "Grok", "core": false, "route": "grok", "surface": "API", "status": "live", "creditAction": "recheck_api_engine" },
+  { "id": "copilot", "name": "Bing AI Mode / Copilot", "core": false, "route": "slot", "surface": "Interface", "status": "slot", "reason": "Needs a contract with a compliant data vendor." },
+  { "id": "deepseek", "name": "DeepSeek", "core": false, "route": "slot", "surface": "API", "status": "slot", "reason": "No official web-search API confirmed; answers without search would mislead." },
+  { "id": "meta_ai", "name": "Meta AI", "core": false, "route": "slot", "surface": "Interface", "status": "slot", "reason": "No compliant provider yet." },
+  { "id": "mistral", "name": "Mistral", "core": false, "route": "slot", "surface": "API", "status": "slot", "reason": "No compliant provider yet." },
+  { "id": "qwen", "name": "Qwen", "core": false, "route": "slot", "surface": "API", "status": "slot", "reason": "No compliant provider yet." },
+  { "id": "naver", "name": "Naver AI", "core": false, "route": "slot", "surface": "Interface", "status": "slot", "reason": "No compliant provider yet." },
+  { "id": "ernie", "name": "ERNIE", "core": false, "route": "slot", "surface": "Interface", "status": "slot", "reason": "No compliant provider yet." }
+]

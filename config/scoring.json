@@ -1,0 +1,12 @@
+{
+  "alugenceScoreWeights": { "mention": 35, "citation": 20, "position": 15, "sentiment": 10, "recommendation": 20 },
+  "positionWeights": [1, 0.7, 0.5, 0.35, 0.25],
+  "positionFloor": 0.15,
+  "maxPositionForScore": 10,
+  "confidenceZ": 1.959964,
+  "minSampleForTrend": 8,
+  "minSampleForAttributionModel": 28,
+  "minSegmentSize": 20,
+  "industryBenchmark": { "minOrganisations": 5, "minAnswers": 100 },
+  "edgeSimilarityMin": 0.92
+}

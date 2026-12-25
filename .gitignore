@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+/test-results/
+/playwright-report/
+/coverage/
+/extension/dist/
+/.tmp/
+*.log
+# never commit measured costs or real provider responses while the repo is public
+/reports/
+/recordings/

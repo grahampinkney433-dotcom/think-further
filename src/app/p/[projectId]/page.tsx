@@ -4,10 +4,11 @@ import { LineChart } from "@/components/chart";
 import { link, RateStat, ScoreParts } from "@/components/data";
 import { Refresh } from "@/components/form";
 import { Card, Grid, More, Notice, PageHeader, Stack, Stat, Term, TextLink, Updated } from "@/components/ui";
-import { ago, percent, plural } from "@/lib/format";
+import { ago, money, number, percent, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { hasPrompts } from "@/services/discovery";
 import { annotations, lastDays, lastUpdated, progress, series, summary } from "@/services/measure";
+import { headline, overview } from "@/services/revenue";
 
 export const metadata: Metadata = { title: "Home" };
 export default async function Home({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -15,7 +16,8 @@ export default async function Home({ params, searchParams }: { params: Promise<{
   const { ctx } = await requireProject(projectId);
   if (!(await hasPrompts(projectId)) && ctx.role !== "client" && ctx.role !== "viewer") redirect(`/p/${projectId}/setup`);
   const f = lastDays(28);
-  const [s, lines, notes, at, p, q] = await Promise.all([summary(ctx, f), series(ctx, f), annotations(ctx, f), lastUpdated(ctx), progress(ctx), searchParams]);
+  const [s, lines, notes, at, p, q, m] = await Promise.all([summary(ctx, f), series(ctx, f), annotations(ctx, f), lastUpdated(ctx), progress(ctx), searchParams, overview(ctx, f)]);
+  const h = headline(m);
   const base = `/p/${projectId}`;
   const running = p.total > 0 && p.done + p.failed < p.total;
   const own = s.own;
@@ -77,6 +79,38 @@ export default async function Home({ params, searchParams }: { params: Promise<{
                   Add a few prompts to start. <TextLink href={`${base}/prompts`}>Go to prompts</TextLink>
                 </>
               )}
+            </Notice>
+          )}
+        </section>
+        <section aria-labelledby="q2">
+          <h2 id="q2" className="mb-3 text-2xl">
+            Is it making money?
+          </h2>
+          {h || m.leads.total.n > 0 || m.site || m.google ? (
+            <Stack>
+              <Grid cols={4}>
+                {h && <Stat hero label="AI revenue" value={money(h.observed, h.currency)} evidence="Observed" detail={`${percent(h.share, 1)} of all revenue`} />}
+                {m.orders.total.n > 0 && (
+                  <Stat
+                    label="Customers who said AI"
+                    value={money(m.orders.declared.value, m.currency)}
+                    evidence="Declared"
+                    detail={`${m.orders.both.n} of ${plural(m.orders.declared.n, "order")} also counted as observed`}
+                  />
+                )}
+                {m.leads.total.n > 0 && (
+                  <Stat label="AI leads" value={number(m.leads.observed.n)} evidence="Observed" detail={`${percent(m.leads.observed.n / m.leads.total.n, 1)} of ${number(m.leads.total.n)} leads`} />
+                )}
+                {m.site && <Stat label="Visits from AI" value={number(m.site.ai.sessions)} evidence="Observed" />}
+                {m.google && <Stat label="Clicks from Google's AI answers" value={number(m.google.clicks)} evidence="Observed" />}
+              </Grid>
+              <p className="text-muted">
+                Observed is the least AI brought you, because some AI apps hide where visitors came from. <TextLink href={`${base}/revenue`}>See where it comes from</TextLink>
+              </p>
+            </Stack>
+          ) : (
+            <Notice title="Not connected yet">
+              Link your shop, your CRM or Google Analytics to see orders and leads from AI. <TextLink href={`${base}/settings/integrations`}>Connect a tool</TextLink>
             </Notice>
           )}
         </section>

@@ -99,3 +99,11 @@ export function diffText(before: string, after: string): DiffPart[] {
   }
   return out;
 }
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", pound: "£" };
+/** Short labels from a shop, such as product names. Pages go through `readPage` instead. */
+export const stripHtml = (s: string): string =>
+  s
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&(?:#(\d+)|(\w+));/g, (m, n, w) => (n ? String.fromCodePoint(Math.min(Number(n), 0x10ffff)) : (ENTITIES[w] ?? m)))
+    .replace(/\s+/g, " ")
+    .trim();

@@ -2,7 +2,7 @@
 
 Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
 
-**21 done, 0 blocked, 0 in progress, 55 to do.**
+**23 done, 2 blocked, 0 in progress, 51 to do.**
 
 - **done**: works end to end on data that does not need an outside account, with a passing test.
 - **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
@@ -67,7 +67,7 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P54 | Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked | Market standard | todo |  |  |  |
 | P55 | CSV and JSON export, REST API, MCP server, Looker Studio connector | Peec, Otterly, Searchable, Profound | todo |  |  |  |
 | P56 | Projects/workspaces, unlimited seats, roles, client-only role, agency overview | Searchable, Peec | todo |  |  |  |
-| P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | todo |  |  |  |
+| P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | blocked | `src/providers/integrations/google.ts`<br>`src/providers/integrations/crm.ts`<br>`src/services/integrations.ts` | `tests/db/revenue.test.ts`<br>`tests/e2e/money.spec.ts` | Built and tested against a stand-in. Needs Google and Adobe app registrations |
 | P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | todo |  |  |  |
 | P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | todo |  |  |  |
 | P60 | Local business and map cards shown in answers | Peec | done | `src/services/analysis.ts`<br>`src/app/p/[projectId]/answers/[answerId]/page.tsx` | `tests/db/tracking.test.ts` |  |
@@ -80,9 +80,9 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P67 | Buying ads or partner placements on the pages AI cites | Evertune | todo |  |  |  |
 | P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | todo |  |  |  |
 | P69 | Severity score on wrong claims | Bluefish | todo |  |  |  |
-| D1 | AI Revenue and Lead Share | Alugence | todo |  |  |  |
-| D2 | First-party personalisation | Alugence | todo |  |  |  |
-| D3 | Paid and AI together | Alugence | todo |  |  |  |
+| D1 | AI Revenue and Lead Share | Alugence | done | `src/services/revenue.ts`<br>`src/lib/attribution.ts`<br>`src/services/collect.ts` | `tests/db/revenue.test.ts`<br>`tests/unit/attribution.test.ts`<br>`tests/e2e/money.spec.ts` | Works today with CSV files and the website script. One-click connections wait for app registrations |
+| D2 | First-party personalisation | Alugence | done | `src/services/segments.ts` | `tests/db/revenue.test.ts` | Works today with CSV files. Smallest group is 20 people |
+| D3 | Paid and AI together | Alugence | blocked | `src/services/paid.ts` | `tests/db/revenue.test.ts` | Built and tested against a stand-in. Needs Google Ads API access |
 | D4 | Customer branding on reports, brand kit, role-based home | Alugence | todo |  |  |  |
 | D5 | Proof: change log to outcome, evidence trail, confidence labels | Alugence | todo |  |  |  |
 | D6 | Correction desk | Alugence | todo |  |  |  |

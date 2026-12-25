@@ -32,6 +32,7 @@ export async function applyRetention(): Promise<Record<string, number>> {
         ["bot_hits", "day"],
         ["referral_daily", "day"],
         ["search_daily", "day"],
+        ["google_ai_daily", "day"],
         ["leads", "created_on"],
         ["orders", "ordered_at"],
         ["touches", "seen_at"],

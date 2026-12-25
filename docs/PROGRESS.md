@@ -43,3 +43,19 @@ What works, what does not, and the test results at each phase gate. Cost figures
 
 **Found and fixed:** the first page after set-up could load before any check existed and look broken; phone charts had unreadably small labels; extra checks were counted in daily rates.
 **Cost against model:** nothing measured, because no paid calls were made.
+
+## Phase 3: revenue
+
+**Works**
+- Connections to Shopify, WooCommerce, HubSpot, Salesforce, Klaviyo, Google Analytics, Search Console, Google Ads and Adobe Analytics, plus CSV files for orders, leads, products and customer questions. All are read-only in our code, tokens are encrypted, and one click disconnects.
+- A small website script that spots visits from AI assistants and asks "How did you hear about us?". A WordPress plugin and a Shopify snippet pass the visit to the order.
+- The Revenue page: AI revenue and leads by evidence, by assistant, page, product, region and prompt; quality against other channels; what each prompt may be worth; adverts beside AI; and a page that checks our totals against the shop and analytics.
+- Customer groups of 20 or more people, personas, and prompts made from real customer questions with personal details removed.
+
+**Not proven yet**
+- No real shop, CRM or analytics account has been connected. Every connector was written from its docs or official library and tested against a stand-in. They are `blocked` in `PARITY.md` until an account exists.
+- The WordPress plugin passes a syntax check. It has not run inside a real WooCommerce shop, and the Shopify snippet has not run in a real theme.
+
+**Gate:** on test data, shop totals match to the penny, channel splits add up to the total, and the Google Analytics comparison explains the gap. Every figure carries an evidence label.
+**Found and fixed:** revenue reports took 1.7 seconds after a big import and now take a fraction of that; growth was shown against a half-empty earlier period; a prompt's quarterly value sat beside a monthly one.
+**Cost against model:** nothing measured, because no paid calls were made.

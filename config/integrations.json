@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-25",
+  "note": "API versions we call. Read the provider's change log before raising one.",
+  "googleAdsVersion": "v26",
+  "shopifyVersion": "2026-10",
+  "salesforceVersion": "v65.0",
+  "klaviyoRevision": "2026-10-15",
+  "firstSyncDays": 400,
+  "repeatSyncDays": 5,
+  "minSegmentPeople": 20,
+  "minOrdersForQuality": 30,
+  "minWeeksForInfluence": 16,
+  "googleAiDataFrom": "2026-05-18",
+  "estimateDefaults": {
+    "note": "Cautious starting guesses, not measurements. The app replaces them with the customer's own figures when it has enough data, and shows which is in use.",
+    "clickRate": [0.01, 0.05],
+    "conversionRate": [0.01, 0.03]
+  },
+  "maxQuestionsPerImport": 5000
+}

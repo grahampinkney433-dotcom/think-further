@@ -6,7 +6,7 @@ Start these first. CSV import covers the gap for leads, orders and catalogue unt
 |---|---|---|---|
 | DataForSEO written agreement | Selling answer data through the API, MCP server and Looker Studio | Email their team with our use case, and ask about white-label reports | Unknown |
 | Google OAuth verification | Analytics, Search Console, Ads and Merchant Center connections for more than 100 users | Verified domain, public homepage, privacy policy, scope reasons and a demo video. We ask for read-only scopes only, except Google Ads, where the only scope Google offers also allows writes. The code never writes | Google says 3 to 5 working days for sensitive scopes, longer in practice |
-| Google Ads developer token | D3, paid and AI together | A manager account, then an application for Basic access | Days to weeks |
+| Google Ads API access | D3, paid and AI together | Apply for access for the Google Cloud project that holds our OAuth client. Developer tokens are being retired | Days to weeks |
 | Shopify app review | One-click Shopify connection | Partner account, listing, privacy webhooks (built) | Weeks |
 | HubSpot app listing | Connection without the "unverified app" warning | Developer account, scopes, privacy policy | Days to weeks |
 | Salesforce, Klaviyo and Adobe apps | Their connections | Developer accounts, app registration | Days to weeks |

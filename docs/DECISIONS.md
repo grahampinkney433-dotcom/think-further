@@ -37,3 +37,16 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 31 | An unanswered model refusal is not retried and shows as "could not analyse" | Retrying costs money for the same result | Yes |
 | 32 | Anyone signed in can look at one shared demo workspace, and nobody can change it | It lets people see a full account before their own data arrives. Every page carries a "made up" banner | Yes |
 | 33 | A rival is suggested when it appears word for word in at least 15% of a sample of recent answers, and in three or more | Fewer would fill the list with one-off names | Yes |
+| 34 | Clicks from Google's AI Overviews and AI Mode come from Search Console and are shown on their own, without revenue | Google Analytics files those clicks under Organic Search, so nobody can say what they spent. Guessing would be a made-up number | Yes |
+| 35 | Observed and Declared are never added together silently. "Either one" counts an order once | The same customer is often in both | No |
+| 36 | The website script stores nothing in the browser unless the site says the visitor agreed. No IP address, cookie or browser details are kept | Avoids needing a cookie banner for the basic version, and keeps personal data out | Yes |
+| 37 | An order in an uploaded file that a connected shop also sent is counted once | Otherwise revenue would double | No |
+| 38 | If both Google Analytics and Adobe Analytics are connected, only Google Analytics counts | Adding them would count every visit twice | Yes |
+| 39 | A paid click from an AI assistant counts as paid | It cost money, so it is not AI visibility | Yes |
+| 40 | Estimates use a range and say which parts are guesses. With no demand figure or order value there is no estimate | The spec forbids invented metrics. Defaults are in `config/integrations.json` | Yes |
+| 41 | Money in a currency with no exchange rate is left out and counted on screen | Guessing a rate would be a made-up number | Yes |
+| 42 | The control group for "does AI bring more searches" is any prompt tagged `holdout` | A plain tag needs no new screen | Yes |
+| 43 | Monthly value of a prompt is scaled to 30.4 days whatever dates are shown | It sits beside a monthly "could add" figure, so both must use the same period | Yes |
+| 44 | A change against the earlier period shows only if we hold data for all of that period | A half-empty earlier period makes growth look huge | Yes |
+| 45 | Uploaded files are limited to 10 MB | Matches the server's request limit | Yes |
+| 46 | Google Ads uses access granted to the Google Cloud project, not a developer token | Google is retiring developer tokens from September 2026 | n/a |

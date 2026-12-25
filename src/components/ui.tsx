@@ -85,13 +85,13 @@ export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
   );
 }
 export type Evidence = "Observed" | "Declared" | "Estimated";
-const EVIDENCE_ICON: Record<Evidence, string> = { Observed: "●", Declared: "◐", Estimated: "○" };
 export function EvidenceTag({ kind }: { kind: Evidence }) {
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-xs font-medium text-muted">
-      <span aria-hidden="true" className="text-beam">
-        {EVIDENCE_ICON[kind]}
-      </span>
+      <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" className="text-beam">
+        <circle cx="5" cy="5" r="4" fill={kind === "Observed" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" />
+        {kind === "Declared" && <path d="M5 1a4 4 0 0 0 0 8z" fill="currentColor" />}
+      </svg>
       <span className="[&_[role=tooltip]]:left-auto [&_[role=tooltip]]:right-0">
         <Term k={kind.toLowerCase() as TermKey}>{kind}</Term>
       </span>

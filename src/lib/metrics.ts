@@ -143,4 +143,6 @@ export function opportunity(i: {
   const ease = 1 - 0.5 * (i.topCompetitorRate ?? 0.5) - 0.3 * (i.topSourceShare ?? 0.3);
   return { score: Math.round(demand * value * gap * ease * 100), parts: { demand, value, gap, ease }, assumed };
 }
+/** Money and counts split into parts, where an interval would mean nothing. */
+export const share = (part: number, whole: number): number | null => (whole > 0 ? part / whole : null);
 export const accuracyRate = (matching: number, checked: number): Rate => rate(matching, checked);

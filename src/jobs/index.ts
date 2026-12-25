@@ -4,7 +4,10 @@ import { log } from "@/lib/log";
 import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
 import { sendTrialReminders } from "@/services/billing";
 import { findNewCompetitors } from "@/services/brands";
+import { systemContext } from "@/services/context";
 import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
+import { syncAll, syncOne, updateRates } from "@/services/integrations";
+import { questionsFromSearch, refreshSegments } from "@/services/segments";
 import { runSnapshot } from "@/services/snapshots";
 import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
 import type { JobName } from "./queue";
@@ -61,6 +64,22 @@ export const JOBS: Partial<Record<JobName, Job>> = {
       let made = 0;
       for (const id of projects) made += await findNewCompetitors(id);
       return { suggested: made };
+    },
+  },
+  sync: {
+    cron: "41 4 * * *",
+    concurrency: 2,
+    description: "Brings in visits, orders, leads and exchange rates",
+    run: async (p) => {
+      if (!p.integrationId) await updateRates().catch((e) => log("error", "rates.failed", { reason: (e as Error).message }));
+      const done = p.integrationId ? await syncOne(p.integrationId) : await syncAll();
+      const projects = p.integrationId ? (await db()`select project_id as id from integrations where id = ${p.integrationId}`).map((r) => r.id as string) : await liveProjects();
+      for (const id of projects) {
+        const ctx = await systemContext(id);
+        await refreshSegments(ctx);
+        await questionsFromSearch(ctx);
+      }
+      return done;
     },
   },
   snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },

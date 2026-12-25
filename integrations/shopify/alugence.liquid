@@ -1,0 +1,27 @@
+{%- assign alugence_key = 'pk_YOUR_WEBSITE_KEY' -%}
+{%- if question -%}
+  <p class="cart-attribute__field">
+    <label for="alugence-heard">How did you hear about us?</label>
+    <select id="alugence-heard" name="attributes[alugence_heard]">
+      <option value="">Choose one</option>
+      {%- assign answers = 'ChatGPT|Google AI answers|Gemini|Perplexity|Claude|Microsoft Copilot|Another AI assistant|Google search|Social media|A friend or colleague|An advert|Somewhere else' | split: '|' -%}
+      {%- for answer in answers -%}
+        <option value="{{ answer }}"{% if cart.attributes.alugence_heard == answer %} selected{% endif %}>{{ answer }}</option>
+      {%- endfor -%}
+    </select>
+  </p>
+{%- else -%}
+  <script async src="https://app.alugence.ai/t.js" data-key="{{ alugence_key }}" onload="alugenceCart()"></script>
+  <script>
+    // Puts the visit on the cart, so it reaches the order without a cookie.
+    function alugenceCart() {
+      var ref = window.alugence && window.alugence.ref();
+      if (!ref) return;
+      fetch('{{ routes.cart_update_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ attributes: { alugence_ref: ref } }),
+      });
+    }
+  </script>
+{%- endif -%}

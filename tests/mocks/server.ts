@@ -61,8 +61,8 @@ export async function startMocks(port = 4010, smtpPort = 2525): Promise<{ url: s
         if (handleDataForSeo(req, res, url, body)) return;
         if (handlePerplexity(req, res, url, body)) return;
         if (handleLlm(req, res, url, body)) return;
-        if (handleSites(req, res, url)) return;
         if (handleIntegrations(req, res, url, body, self)) return;
+        if (handleSites(req, res, url)) return;
         if (await handleStripe(req, res, url, body, self)) return;
         send(404, { error: `No mock for ${req.method} ${url.pathname}` });
       } catch (e) {

@@ -596,10 +596,17 @@
   "id": "P57",
   "feature": "GA4, Search Console and Adobe Analytics connections",
   "seenIn": "Adobe, Semrush Enterprise AIO, Searchable",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "blocked",
+  "files": [
+   "src/providers/integrations/google.ts",
+   "src/providers/integrations/crm.ts",
+   "src/services/integrations.ts"
+  ],
+  "tests": [
+   "tests/db/revenue.test.ts",
+   "tests/e2e/money.spec.ts"
+  ],
+  "note": "Built and tested against a stand-in. Needs Google and Adobe app registrations"
  },
  {
   "id": "P58",
@@ -727,28 +734,44 @@
   "id": "D1",
   "feature": "AI Revenue and Lead Share",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/revenue.ts",
+   "src/lib/attribution.ts",
+   "src/services/collect.ts"
+  ],
+  "tests": [
+   "tests/db/revenue.test.ts",
+   "tests/unit/attribution.test.ts",
+   "tests/e2e/money.spec.ts"
+  ],
+  "note": "Works today with CSV files and the website script. One-click connections wait for app registrations"
  },
  {
   "id": "D2",
   "feature": "First-party personalisation",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/segments.ts"
+  ],
+  "tests": [
+   "tests/db/revenue.test.ts"
+  ],
+  "note": "Works today with CSV files. Smallest group is 20 people"
  },
  {
   "id": "D3",
   "feature": "Paid and AI together",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "blocked",
+  "files": [
+   "src/services/paid.ts"
+  ],
+  "tests": [
+   "tests/db/revenue.test.ts"
+  ],
+  "note": "Built and tested against a stand-in. Needs Google Ads API access"
  },
  {
   "id": "D4",

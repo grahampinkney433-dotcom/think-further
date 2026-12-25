@@ -37,11 +37,14 @@ export const devEnv: Record<string, string> = {
   SNAPSHOT_API_KEY: "local-snapshot-key",
   GOOGLE_CLIENT_ID: "local",
   GOOGLE_CLIENT_SECRET: "local",
-  GOOGLE_ADS_DEVELOPER_TOKEN: "local",
   SHOPIFY_CLIENT_ID: "local",
   SHOPIFY_CLIENT_SECRET: "local-shopify-secret",
   HUBSPOT_CLIENT_ID: "local",
   HUBSPOT_CLIENT_SECRET: "local",
+  SALESFORCE_CLIENT_ID: "local",
+  SALESFORCE_CLIENT_SECRET: "local",
+  KLAVIYO_CLIENT_ID: "local",
+  KLAVIYO_CLIENT_SECRET: "local",
   PLATFORM_ADMIN_EMAILS: "admin@example.com",
 };
 if (process.argv[1]?.endsWith("dev-env.ts")) {

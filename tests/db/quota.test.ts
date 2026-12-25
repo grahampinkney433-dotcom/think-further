@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { closeDb, db } from "@/lib/db";
 import { write } from "@/services/context";
-import { assertPromptQuota, refundCredits, reserveSpend, spendCredits, usage, useMetered, withCredits } from "@/services/quota";
+import { assertPromptQuota, refundCredits, reserveSpend, spendCredits, spendMeter, usage, withCredits } from "@/services/quota";
 import { makeTenant, refresh, type Tenant } from "./helpers";
 
 let t: Tenant;
@@ -26,9 +26,9 @@ describe("quotas", () => {
     expect((await usage(other.ctx)).creditsUsed).toBe(0);
   });
   it("stops metered use at the limit", async () => {
-    await useMetered(t.ctx, "page_audits", 90, 100, "full");
-    await expect(useMetered(t.ctx, "page_audits", 20, 100, "full")).rejects.toThrow("full");
-    await useMetered(t.ctx, "page_audits", 10, 100, "full");
+    await spendMeter(t.ctx, "page_audits", 90, 100, "full");
+    await expect(spendMeter(t.ctx, "page_audits", 20, 100, "full")).rejects.toThrow("full");
+    await spendMeter(t.ctx, "page_audits", 10, 100, "full");
   });
   it("counts prompts and countries after the insert", async () => {
     const add = (n: number, country = "GB") =>

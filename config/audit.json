@@ -1,0 +1,16 @@
+{
+  "crawlsPerMonth": 5,
+  "maxPagesPerCrawl": 250,
+  "concurrency": 3,
+  "staleMonths": 12,
+  "minWords": 80,
+  "goodWords": 250,
+  "slowMs": 2500,
+  "heavyKb": 2000,
+  "severityWeights": { "high": 3, "medium": 2, "low": 1 },
+  "accessConcurrency": 4,
+  "reverseDnsPerBatch": 200,
+  "claimWeights": { "price": 3, "hours": 3, "availability": 3, "location": 2, "feature": 2, "company": 1, "general": 1 },
+  "correctionQuietDays": 14,
+  "lift": { "maxControls": 20, "minControls": 3 }
+}

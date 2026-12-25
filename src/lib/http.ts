@@ -9,7 +9,7 @@ export class ProviderError extends Error {
     this.name = "ProviderError";
   }
 }
-type Options = { method?: string; headers?: Record<string, string>; body?: unknown; form?: Record<string, string>; timeoutMs?: number; retries?: number };
+type Options = { method?: string; headers?: Record<string, string>; body?: unknown; raw?: string; form?: Record<string, string>; timeoutMs?: number; retries?: number };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** JSON over HTTP for provider APIs: a timeout, and retries only for errors that waiting can fix. */
@@ -19,7 +19,8 @@ export async function requestJson<T = any>(provider: string, url: string, o: Opt
   if (o.form) {
     headers["content-type"] = "application/x-www-form-urlencoded";
     body = new URLSearchParams(o.form).toString();
-  } else if (o.body !== undefined) {
+  } else if (o.raw !== undefined) body = o.raw;
+  else if (o.body !== undefined) {
     headers["content-type"] = "application/json";
     body = JSON.stringify(o.body);
   }

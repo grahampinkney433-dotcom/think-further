@@ -3,11 +3,13 @@ import { redirect } from "next/navigation";
 import { LineChart } from "@/components/chart";
 import { link, RateStat, ScoreParts } from "@/components/data";
 import { Refresh } from "@/components/form";
-import { Card, Grid, More, Notice, PageHeader, Stack, Stat, Term, TextLink, Updated } from "@/components/ui";
+import { Badge, Card, Grid, More, Notice, PageHeader, Stack, Stat, Term, TextLink, Updated } from "@/components/ui";
 import { ago, money, number, percent, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { hasPrompts } from "@/services/discovery";
 import { annotations, lastDays, lastUpdated, progress, series, summary } from "@/services/measure";
+import { whatChanged } from "@/services/news";
+import { recommendations } from "@/services/recommend";
 import { headline, overview } from "@/services/revenue";
 
 export const metadata: Metadata = { title: "Home" };
@@ -16,7 +18,17 @@ export default async function Home({ params, searchParams }: { params: Promise<{
   const { ctx } = await requireProject(projectId);
   if (!(await hasPrompts(projectId)) && ctx.role !== "client" && ctx.role !== "viewer") redirect(`/p/${projectId}/setup`);
   const f = lastDays(28);
-  const [s, lines, notes, at, p, q, m] = await Promise.all([summary(ctx, f), series(ctx, f), annotations(ctx, f), lastUpdated(ctx), progress(ctx), searchParams, overview(ctx, f)]);
+  const [s, lines, notes, at, p, q, m, jobs, news] = await Promise.all([
+    summary(ctx, f),
+    series(ctx, f),
+    annotations(ctx, f),
+    lastUpdated(ctx),
+    progress(ctx),
+    searchParams,
+    overview(ctx, f),
+    recommendations(ctx),
+    whatChanged(ctx, f),
+  ]);
   const h = headline(m);
   const base = `/p/${projectId}`;
   const running = p.total > 0 && p.done + p.failed < p.total;
@@ -111,6 +123,52 @@ export default async function Home({ params, searchParams }: { params: Promise<{
           ) : (
             <Notice title="Not connected yet">
               Link your shop, your CRM or Google Analytics to see orders and leads from AI. <TextLink href={`${base}/settings/integrations`}>Connect a tool</TextLink>
+            </Notice>
+          )}
+        </section>
+        <section aria-labelledby="q3">
+          <h2 id="q3" className="mb-3 text-2xl">
+            What changed?
+          </h2>
+          <Card>
+            {news.length ? (
+              <ul className="divide-y divide-line">
+                {news.map((n) => (
+                  <li key={n.text} className="flex flex-wrap items-baseline justify-between gap-3 py-2.5">
+                    <span>
+                      <Badge tone={n.tone}>{n.label}</Badge> <span className="ml-1">{n.text}</span>
+                    </span>
+                    <TextLink href={n.href} className="text-sm">
+                      {n.go}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted">Nothing moved more than normal variation in the last 28 days.</p>
+            )}
+          </Card>
+        </section>
+        <section aria-labelledby="q4">
+          <h2 id="q4" className="mb-3 text-2xl">
+            What do we do next?
+          </h2>
+          {jobs.length ? (
+            <Card action={<TextLink href={`${base}/actions`}>See all {jobs.length} jobs</TextLink>} title="Start with these">
+              <ol className="divide-y divide-line">
+                {jobs.slice(0, 3).map((j, i) => (
+                  <li key={j.id} className="py-3">
+                    <p className="font-medium">
+                      {i + 1}. {j.link ? <TextLink href={j.link}>{j.title}</TextLink> : j.title}
+                    </p>
+                    <p className="mt-1 text-muted">{j.why}</p>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          ) : (
+            <Notice title="Nothing to do yet">
+              Jobs appear after a few days of answers. You can <TextLink href={`${base}/site`}>check your website</TextLink> now.
             </Notice>
           )}
         </section>

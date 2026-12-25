@@ -45,6 +45,8 @@ export const devEnv: Record<string, string> = {
   SALESFORCE_CLIENT_SECRET: "local",
   KLAVIYO_CLIENT_ID: "local",
   KLAVIYO_CLIENT_SECRET: "local",
+  WEBFLOW_CLIENT_ID: "local",
+  WEBFLOW_CLIENT_SECRET: "local",
   PLATFORM_ADMIN_EMAILS: "admin@example.com",
 };
 if (process.argv[1]?.endsWith("dev-env.ts")) {

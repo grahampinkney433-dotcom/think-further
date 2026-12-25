@@ -50,3 +50,17 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 44 | A change against the earlier period shows only if we hold data for all of that period | A half-empty earlier period makes growth look huge | Yes |
 | 45 | Uploaded files are limited to 10 MB | Matches the server's request limit | Yes |
 | 46 | Google Ads uses access granted to the Google Cloud project, not a developer token | Google is retiring developer tokens from September 2026 | n/a |
+| 47 | A site is read once a week, with the month's page checks split over five weeks. No single crawl reads more than 250 pages | A plan's allowance should last all month | Yes |
+| 48 | Site checks were written from published standards and vendor docs, not from the theme's PHP checker | The theme is GPL and this branch is not | No |
+| 49 | An issue is closed only after we read the page again and the check passes. A task linked to an issue cannot be finished without that | The gate asks for detection, fix and verified result | Yes |
+| 50 | Crawler visitors' addresses are checked in memory and never saved. We keep hourly counts by crawler, page and status | An address is personal data and the count is all we need | No |
+| 51 | A crawler that publishes no addresses is shown as "cannot be checked", not as proven | User agents are easy to fake | Yes |
+| 52 | Shopify blog posts use a separate connection with write permission | The main Shopify connection stays read-only | Yes |
+| 53 | Content goes out only as a draft, and only once someone approves it. Google Docs export skips approval | Nothing should go live from here. A Google Doc is private to the person exporting | Yes |
+| 54 | Trello uses the customer's own key and token | No Alugence app or approval is needed | Yes |
+| 55 | Lift compares the change in mention rate with the change on up to 20 matched prompts nobody worked on. The range allows for days differing from each other | A general rise would otherwise look like a win | Yes |
+| 56 | The predictor uses the customer's own past tests, or the gap between prompts that do and do not link to their site. With neither it gives no forecast | Anything else would be a made-up number | Yes |
+| 57 | A wrong claim closes after 14 quiet days and enough newer answers, and opens again if it returns | One quiet day proves nothing | Yes |
+| 58 | Drafts may use only the customer's facts and the sources shown. Missing facts become [ADD: …] and unbacked figures are listed | Stops made-up claims reaching a live site | Yes |
+| 59 | The content score measures coverage and clarity, and says it is not a forecast | No score has been shown to predict AI mentions | Yes |
+| 60 | Home lists only changes outside the 95% range, plus dated events | Small moves are noise | Yes |

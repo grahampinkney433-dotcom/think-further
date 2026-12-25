@@ -69,7 +69,7 @@ export async function withCredits<T>(ctx: OrgCtx, action: CreditAction, work: ()
   }
 }
 
-export async function useMetered(ctx: OrgCtx, metric: "page_audits" | "api_calls" | "bot_hits", amount: number, limit: number, message: string, period = ctx.access.periodStart): Promise<void> {
+export async function spendMeter(ctx: OrgCtx, metric: "page_audits" | "api_calls" | "bot_hits", amount: number, limit: number, message: string, period = ctx.access.periodStart): Promise<void> {
   const rows = await db()`insert into usage_counters (organisation_id, period, metric, used) values (${ctx.organisationId}, ${period}, ${metric}, ${amount})
     on conflict (organisation_id, period, metric) do update set used = usage_counters.used + ${amount} where usage_counters.used + ${amount} <= ${limit} returning used`;
   if (!rows.length || Number(rows[0].used) > limit) {

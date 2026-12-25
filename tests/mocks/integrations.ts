@@ -46,6 +46,59 @@ export function handleIntegrations(req: IncomingMessage, res: ServerResponse, ur
       instance_url: self,
     });
   }
+  // ---------- publishing and tasks ----------
+  if (p.startsWith("/lists/")) return send({ creationTime: "2026-12-01T00:00:00Z", prefixes: [{ ipv4Prefix: "192.0.2.0/24" }, { ipv6Prefix: "2001:db8::/32" }] });
+  if (p === "/oauth/access_token") return send({ access_token: "at-webflow", token_type: "bearer", scope: "sites:read cms:read cms:write" });
+  if (p === "/v2/sites") return denied() ?? send({ sites: [{ id: "site1", displayName: "Fernbrook" }] });
+  if (p === "/v2/sites/site1/collections")
+    return (
+      denied() ??
+      send({
+        collections: [
+          { id: "blog", displayName: "Blog posts", slug: "blog" },
+          { id: "team", displayName: "Team", slug: "team" },
+        ],
+      })
+    );
+  if (p === "/v2/collections/blog")
+    return (
+      denied() ??
+      send({
+        id: "blog",
+        slug: "blog",
+        fields: [
+          { slug: "name", type: "PlainText", isRequired: true },
+          { slug: "slug", type: "PlainText", isRequired: true },
+          { slug: "body", type: "RichText", isEditable: true },
+          { slug: "post-summary", type: "PlainText" },
+        ],
+      })
+    );
+  if (p === "/v2/collections/team") return denied() ?? send({ id: "team", slug: "team", fields: [{ slug: "name", type: "PlainText", isRequired: true }] });
+  if (/^\/v2\/collections\/\w+\/items$/.test(p) && req.method === "POST") return denied() ?? send({ id: "item1", ...JSON.parse(body) }, 202);
+  if (p === "/upload/drive/v3/files") return denied() ?? send({ id: "doc1", webViewLink: "https://docs.google.com/document/d/doc1/edit" });
+  if (p.startsWith("/1/")) {
+    if (!/^OAuth oauth_consumer_key="[\w-]+", oauth_token="[\w-]+"$/.test(String(req.headers.authorization)) || String(req.headers.authorization).includes("bad-token"))
+      return send("invalid token", 401);
+    if (p === "/1/members/me") return send({ id: "me" });
+    if (p === "/1/members/me/boards")
+      return send([
+        {
+          id: "b1",
+          name: "Marketing",
+          lists: [
+            { id: "l1", name: "To do" },
+            { id: "l2", name: "Done" },
+          ],
+        },
+      ]);
+    if (p === "/1/cards") return send({ id: `c${calls.length}`, shortUrl: `https://trello.com/c/${calls.length}` });
+  }
+  if (/^\/site\/[^/]+\/wp-json\/wp\/v2\//.test(p)) {
+    if (req.headers.authorization !== `Basic ${Buffer.from("editor:abcdabcdabcd").toString("base64")}`) return send({ code: "invalid_application_password" }, 401);
+    if (p.endsWith("/users/me")) return send({ id: 2, name: "Editor", capabilities: { edit_posts: true } });
+    if (p.endsWith("/posts") && req.method === "POST") return send({ id: 77, status: JSON.parse(body).status }, 201);
+  }
   if (p === "/revoke" || p === "/services/oauth2/revoke" || p.startsWith("/oauth/v1/refresh-tokens/")) return send({});
 
   // ---------- Google ----------

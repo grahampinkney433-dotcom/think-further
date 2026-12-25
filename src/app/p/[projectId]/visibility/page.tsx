@@ -10,13 +10,15 @@ import { difference } from "@/lib/metrics";
 import { requireProject } from "@/services/auth";
 import { annotations, breakdown, facets, filterFrom, lastUpdated, METRIC_LABELS, type Metric, series, summary } from "@/services/measure";
 
+import { Perception } from "./perception";
+
 export const metadata: Metadata = { title: "Visibility" };
 export default async function Visibility({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
   const { projectId } = await params;
   const { ctx } = await requireProject(projectId);
   const q = await searchParams;
   const f = filterFrom(q);
-  const view = ["compare", "topics"].includes(q.view) ? q.view : "";
+  const view = ["compare", "topics", "perception"].includes(q.view) ? q.view : "";
   const metric = (Object.keys(METRIC_LABELS).includes(q.metric) ? q.metric : "mentionRate") as Metric;
   const base = `/p/${projectId}`,
     here = `${base}/visibility`;
@@ -31,6 +33,7 @@ export default async function Visibility({ params, searchParams }: { params: Pro
         ["", "Overview"],
         ["compare", "Head to head"],
         ["topics", "Topics and countries"],
+        ["perception", "How AI describes you"],
       ].map(([key, label]) => ({ key, label, href: link(here, queryOf(f), { view: key }) }))}
     />
   );
@@ -163,6 +166,14 @@ export default async function Visibility({ params, searchParams }: { params: Pro
             <TextLink href={link(`${base}/sources`, queryOf(f), { view: "gaps", rival: rival.brand.id })}>See the prompts where {rival.brand.name} is named and you are not</TextLink>
           </p>
         </Stack>
+      </>
+    );
+  }
+  if (view === "perception") {
+    return (
+      <>
+        {top}
+        <Perception ctx={ctx} f={f} />
       </>
     );
   }

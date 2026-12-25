@@ -2,7 +2,7 @@
 
 Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
 
-**23 done, 2 blocked, 0 in progress, 51 to do.**
+**41 done, 3 blocked, 0 in progress, 32 to do.**
 
 - **done**: works end to end on data that does not need an outside account, with a passing test.
 - **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
@@ -25,10 +25,10 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P12 | Sentiment with evidence | Peec, Otterly, Surfer, Semrush | done | `src/services/analysis.ts` | `tests/db/tracking.test.ts` | A judgement without an exact quote is thrown away |
 | P13 | Unlimited competitors, auto-suggested, with benchmark and head-to-head views | Peec, Adobe, Semrush | done | `src/services/brands.ts`<br>`src/app/p/[projectId]/visibility/page.tsx` | `tests/db/services.test.ts` |  |
 | P14 | Composite per-prompt priority score | ZipTie | done | `src/lib/metrics.ts`<br>`src/services/measure.ts` | `tests/unit/metrics.test.ts` |  |
-| P15 | Brand perception: attributes AI associates with the brand, custom attributes | Peec, Semrush | todo |  |  |  |
-| P16 | Objections AI raises about the brand | Peec | todo |  |  |  |
-| P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | todo |  |  |  |
-| P18 | Lift analysis: before/after a change, with a predictor | Peec, Semrush Enterprise AIO | todo |  |  |  |
+| P15 | Brand perception: attributes AI associates with the brand, custom attributes | Peec, Semrush | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/visibility/perception.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Custom attributes group several wordings into one |
+| P16 | Objections AI raises about the brand | Peec | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/visibility/perception.tsx` | `tests/db/act.test.ts` |  |
+| P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | todo | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/settings/facts/page.tsx` | `tests/db/act.test.ts` | Checking works. Alerts arrive with P59 in Phase 5 |
+| P18 | Lift analysis: before/after a change, with a predictor | Peec, Semrush Enterprise AIO | done | `src/services/lift.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` | Compared with matched prompts nobody worked on |
 | P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | todo |  |  |  |
 | P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | todo |  |  |  |
 | P21 | Research any brand or topic without setup, using a licensed mentions database | Ahrefs, Semrush | todo |  |  |  |
@@ -38,25 +38,25 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P25 | Domain-, subdomain- and URL-level citation analytics, citation share | All | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
 | P26 | Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace | Peec | done | `src/lib/extract.ts`<br>`config/sources.json` | `tests/unit/extract.test.ts` |  |
 | P27 | Mention gap and citation gap versus competitors | Surfer, Peec, Ahrefs | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
-| P28 | Outreach list from gap sources, with status tracking and draft pitches | Market extension | todo |  |  |  |
+| P28 | Outreach list from gap sources, with status tracking and draft pitches | Market extension | done | `src/services/outreach.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` | We never send a pitch |
 | P29 | YouTube, Reddit and TikTok brand-mention monitoring | Ahrefs | todo |  |  |  |
 | P30 | Search demand and web mentions alongside AI visibility | Ahrefs, Semrush | todo |  |  |  |
-| P31 | Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript | Otterly, Searchable, Semrush | todo |  |  |  |
-| P32 | Site-wide crawl, issue list, scheduled re-crawl, fix verification | Searchable, Semrush | todo |  |  |  |
-| P33 | AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks | Peec | todo |  |  |  |
-| P34 | Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone | Profound, Peec, Adobe, Otterly | todo |  |  |  |
-| P35 | AI referral traffic from GA4 and logs | Searchable, Peec, Adobe | todo |  |  |  |
-| P36 | Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility | Market standard | todo |  |  |  |
+| P31 | Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript | Otterly, Searchable, Semrush | done | `src/lib/page-checks.ts`<br>`src/services/site.ts`<br>`src/app/p/[projectId]/site/[auditId]/page.tsx` | `tests/unit/site.test.ts`<br>`tests/db/act.test.ts` |  |
+| P32 | Site-wide crawl, issue list, scheduled re-crawl, fix verification | Searchable, Semrush | done | `src/services/site.ts`<br>`src/app/p/[projectId]/site/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Weekly, plus on demand. A fix is confirmed by reading the page again |
+| P33 | AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks | Peec | done | `src/services/site.ts`<br>`src/lib/robots.ts`<br>`config/bots.json` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
+| P34 | Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone | Profound, Peec, Adobe, Otterly | done | `src/services/bots.ts`<br>`src/lib/bot-logs.ts`<br>`src/app/api/logs/route.ts` | `tests/unit/site.test.ts`<br>`tests/db/act.test.ts` | Formats follow each provider's docs. Try one real feed of each before advertising it |
+| P35 | AI referral traffic from GA4 and logs | Searchable, Peec, Adobe | done | `src/services/bots.ts`<br>`src/services/revenue.ts`<br>`src/lib/site-script.ts` | `tests/db/act.test.ts`<br>`tests/db/revenue.test.ts` |  |
+| P36 | Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility | Market standard | done | `src/lib/generators.ts`<br>`src/app/p/[projectId]/site/page.tsx` | `tests/unit/site.test.ts` | The page says llms.txt has no proven effect |
 | P37 | Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log | Adobe, Scrunch | todo |  |  |  |
 | P38 | Browser extension: is this page citable? | Adobe | todo |  |  |  |
-| P39 | Prioritised recommendations across site, owned content, earned media and wrong claims | Peec, Adobe, Otterly | todo |  |  |  |
-| P40 | Content briefs per page and section | ZipTie, Peec | todo |  |  |  |
-| P41 | Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables | Searchable, Profound, Adobe | todo |  |  |  |
-| P42 | Content editor with live score, entity and question coverage | Surfer | todo |  |  |  |
-| P43 | Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export | Profound, Surfer | todo |  |  |  |
+| P39 | Prioritised recommendations across site, owned content, earned media and wrong claims | Peec, Adobe, Otterly | done | `src/services/recommend.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
+| P40 | Content briefs per page and section | ZipTie, Peec | done | `src/services/content.ts`<br>`src/app/p/[projectId]/content/new/page.tsx` | `tests/db/act.test.ts` |  |
+| P41 | Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables | Searchable, Profound, Adobe | done | `src/services/content.ts`<br>`src/app/p/[projectId]/content/[contentId]/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
+| P42 | Content editor with live score, entity and question coverage | Surfer | done | `src/lib/content-score.ts`<br>`src/components/editor.tsx` | `tests/unit/site.test.ts`<br>`tests/e2e/act.spec.ts` |  |
+| P43 | Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export | Profound, Surfer | blocked | `src/providers/integrations/publish.ts`<br>`src/services/publish.ts` | `tests/db/act.test.ts` | Built and tested against stand-ins. Needs a real WordPress site, a Shopify app, a Webflow app and Google's approval of the Drive scope |
 | P44 | AI agent chat over the workspace: company context, memory, reusable skills | Peec, Searchable, Profound | todo |  |  |  |
 | P45 | Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid | Profound | todo |  |  |  |
-| P46 | Task board with owner, due date and proof of completion; Trello export | Market standard | todo |  |  |  |
+| P46 | Task board with owner, due date and proof of completion; Trello export | Market standard | done | `src/services/tasks.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Trello export uses the customer's own Trello key |
 | P47 | Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV | Peec | todo |  |  |  |
 | P48 | SKU-level visibility, price shown, merchant shown, position, shopping fan-outs | Profound, Peec, Searchable, Semrush Enterprise AIO | todo |  |  |  |
 | P49 | AI shopping agent readiness audit | Searchable | todo |  |  |  |
@@ -79,13 +79,13 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P66 | Telling AI agents from people by on-page behaviour | Profound | todo |  |  |  |
 | P67 | Buying ads or partner placements on the pages AI cites | Evertune | todo |  |  |  |
 | P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | todo |  |  |  |
-| P69 | Severity score on wrong claims | Bluefish | todo |  |  |  |
+| P69 | Severity score on wrong claims | Bluefish | done | `src/services/accuracy.ts` | `tests/db/act.test.ts` |  |
 | D1 | AI Revenue and Lead Share | Alugence | done | `src/services/revenue.ts`<br>`src/lib/attribution.ts`<br>`src/services/collect.ts` | `tests/db/revenue.test.ts`<br>`tests/unit/attribution.test.ts`<br>`tests/e2e/money.spec.ts` | Works today with CSV files and the website script. One-click connections wait for app registrations |
 | D2 | First-party personalisation | Alugence | done | `src/services/segments.ts` | `tests/db/revenue.test.ts` | Works today with CSV files. Smallest group is 20 people |
 | D3 | Paid and AI together | Alugence | blocked | `src/services/paid.ts` | `tests/db/revenue.test.ts` | Built and tested against a stand-in. Needs Google Ads API access |
 | D4 | Customer branding on reports, brand kit, role-based home | Alugence | todo |  |  |  |
-| D5 | Proof: change log to outcome, evidence trail, confidence labels | Alugence | todo |  |  |  |
-| D6 | Correction desk | Alugence | todo |  |  |  |
+| D5 | Proof: change log to outcome, evidence trail, confidence labels | Alugence | done | `src/services/lift.ts`<br>`src/services/recommend.ts`<br>`src/services/news.ts` | `tests/db/act.test.ts` | Every job lists its evidence, and every result shows its range |
+| D6 | Correction desk | Alugence | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` |  |
 | D7 | The Monday brief | Alugence | todo |  |  |  |
 
 ## Market check, 25 December 2026

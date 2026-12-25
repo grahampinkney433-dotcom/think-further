@@ -59,3 +59,21 @@ What works, what does not, and the test results at each phase gate. Cost figures
 **Gate:** on test data, shop totals match to the penny, channel splits add up to the total, and the Google Analytics comparison explains the gap. Every figure carries an evidence label.
 **Found and fixed:** revenue reports took 1.7 seconds after a big import and now take a fraction of that; growth was shown against a half-empty earlier period; a prompt's quarterly value sat beside a monthly one.
 **Cost against model:** nothing measured, because no paid calls were made.
+
+## Phase 4: act
+
+**Works**
+- Site: weekly crawl, 28 checks on each page, a problem list with fixes, and "Check my fix", which reads the page again. Crawler access for every bot in `config/bots.json`. Crawler visits from nine log sources or a file, with impostors separated.
+- Accuracy: a fact sheet, AI claims checked against it, a severity for each wrong claim, the page it most likely came from, a drafted fix, and automatic closing when AI stops saying it.
+- "Did it work?": a change is compared with matched prompts nobody touched, with a range and a plain verdict.
+- Jobs ranked by effect, certainty and work, each with its evidence. Tasks need proof to finish. Outreach list with drafted messages.
+- Writing: briefs, articles, page rewrites, questions and answers, summaries and comparisons, in an editor that scores as you type. Sent as drafts after approval.
+- Home now answers all four questions.
+
+**Not proven yet**
+- Publishing and Trello were tested against stand-ins. Drafting was tested with recorded replies, so read the first real drafts with care.
+- Real log feeds have not been tried.
+
+**Gate: passed.** A browser test finds a missing page summary, is refused when it is not fixed, fixes it, and sees it verified and the task closed.
+**Found and fixed:** the crawler counted www and plain addresses as two pages; problem names read like passes; the same crawler block was listed as two jobs.
+

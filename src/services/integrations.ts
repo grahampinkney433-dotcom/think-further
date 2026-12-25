@@ -117,7 +117,7 @@ export async function chooseAccount(ctx: Ctx, provider: string, accountId: strin
   if (!account) throw new UserError("Choose an account from the list.");
   await db()`update integrations set account_id = ${account.id}, account_name = ${account.name}, settings = settings || ${json(db(), { ...account.detail, ...settings })}, last_sync_at = ${account.id === row.account_id ? row.last_sync_at : null} where id = ${row.id}`;
   await audit(ctx, "integration.changed", account.name);
-  await enqueue("sync", { integrationId: row.id });
+  if (need(provider).sync) await enqueue("sync", { integrationId: row.id });
 }
 const TABLES: Record<string, [string, string][]> = { ga4: [["referral_daily", "ga4"]], adobe: [["referral_daily", "adobe"]] };
 /** Stops access, deletes the stored key, and deletes the imported data when asked. */

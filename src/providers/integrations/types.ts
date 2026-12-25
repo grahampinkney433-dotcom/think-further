@@ -92,4 +92,9 @@ export type Connector = {
   /** How far back the first sync goes, when the usual period would be too slow. */
   firstDays?: number;
   sync?: (i: SyncInput) => Promise<void>;
+  /** Saves a draft and returns where to find it. Nothing goes live from here. */
+  publish?: (i: { creds: Credentials; accountId: string; settings: Record<string, string>; draft: Draft }) => Promise<{ id: string; url: string }>;
+  /** Copies one task out. */
+  addTask?: (i: { creds: Credentials; accountId: string; task: { title: string; detail: string; due: string | null } }) => Promise<{ url: string }>;
 };
+export type Draft = { title: string; html: string; summary: string; slug: string; author: string };

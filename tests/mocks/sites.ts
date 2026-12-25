@@ -7,7 +7,7 @@ export const pages = new Map<string, FakePage | ((ua: string) => FakePage)>();
 const shell = (title: string, description: string, body: string, head = "") =>
   `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${title}</title><meta name="description" content="${description}">${head}</head><body><header><nav><a href="/">Home</a> <a href="/shop">Shop</a> <a href="/subscriptions">Subscriptions</a> <a href="/about">About</a> <a href="/thin">News</a></nav></header><main>${body}</main></body></html>`;
 const org = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: WORLD.brand.name, url: `https://${WORLD.brand.domain}` })}</script>`;
-const FERNBROOK: Record<string, string> = {
+export const FERNBROOK: Record<string, string> = {
   "/": shell(
     "Fernbrook Coffee: fresh roasted coffee by post",
     "Speciality coffee roasted to order and posted within a day.",

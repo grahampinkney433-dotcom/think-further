@@ -46,7 +46,7 @@ export default async function Connections({ params, searchParams }: { params: Pr
   const tag = `<script async src="${appUrl("/t.js")}" data-key="${key}"></script>`;
   return (
     <>
-      <PageHeader title="Settings" intro="Connect the tools you already use. We only read from them, and you can disconnect at any time." />
+      <PageHeader title="Settings" intro="Connect the tools you already use. We only read from them, except where you choose to send drafts or tasks. You can disconnect at any time." />
       <SettingsTabs projectId={projectId} current="integrations" />
       <Stack className="space-y-8">
         {q.problem && (
@@ -56,7 +56,11 @@ export default async function Connections({ params, searchParams }: { params: Pr
         )}
         {q.connected && !q.problem && (
           <Notice tone="good" title="Connected">
-            {q.pick ? "Choose which account to use below." : "The first import has started. It brings in up to 13 months and can take a few minutes."}
+            {q.pick
+              ? "Choose which account to use below."
+              : ["publish", "tasks"].includes(CONNECTORS.find((c) => c.id === q.connected)?.group ?? "")
+                ? "It is ready to use."
+                : "The first import has started. It brings in up to 13 months and can take a few minutes."}
           </Notice>
         )}
         {!admin && <Notice>Only an owner or admin can connect or disconnect tools.</Notice>}
@@ -94,7 +98,9 @@ export default async function Connections({ params, searchParams }: { params: Pr
                           {row.last_error && <Notice tone="bad">{row.last_error}</Notice>}
                           {row.account_id && (
                             <p className="text-muted">
-                              {row.account_name}. {c.sync ? (row.last_sync_at ? `Last imported ${ago(row.last_sync_at)}.` : "First import running.") : ""}
+                              {row.account_name}
+                              {c.sync ? ". " : " is ready to use."}
+                              {c.sync ? (row.last_sync_at ? `Last imported ${ago(row.last_sync_at)}.` : "First import running.") : ""}
                             </p>
                           )}
                           {typeof accounts === "string" && <Notice tone="bad">{accounts}</Notice>}

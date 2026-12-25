@@ -201,18 +201,29 @@
   "id": "P15",
   "feature": "Brand perception: attributes AI associates with the brand, custom attributes",
   "seenIn": "Peec, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/accuracy.ts",
+   "src/app/p/[projectId]/visibility/perception.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
+  "note": "Custom attributes group several wordings into one"
  },
  {
   "id": "P16",
   "feature": "Objections AI raises about the brand",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/accuracy.ts",
+   "src/app/p/[projectId]/visibility/perception.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
   "note": ""
  },
  {
@@ -220,18 +231,28 @@
   "feature": "Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts",
   "seenIn": "Peec, Scrunch",
   "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "files": [
+   "src/services/accuracy.ts",
+   "src/app/p/[projectId]/settings/facts/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
+  "note": "Checking works. Alerts arrive with P59 in Phase 5"
  },
  {
   "id": "P18",
   "feature": "Lift analysis: before/after a change, with a predictor",
   "seenIn": "Peec, Semrush Enterprise AIO",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/lift.ts",
+   "src/app/p/[projectId]/actions/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
+  "note": "Compared with matched prompts nobody worked on"
  },
  {
   "id": "P19",
@@ -335,10 +356,15 @@
   "id": "P28",
   "feature": "Outreach list from gap sources, with status tracking and draft pitches",
   "seenIn": "Market extension",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/outreach.ts",
+   "src/app/p/[projectId]/actions/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
+  "note": "We never send a pitch"
  },
  {
   "id": "P29",
@@ -362,55 +388,94 @@
   "id": "P31",
   "feature": "Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript",
   "seenIn": "Otterly, Searchable, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/page-checks.ts",
+   "src/services/site.ts",
+   "src/app/p/[projectId]/site/[auditId]/page.tsx"
+  ],
+  "tests": [
+   "tests/unit/site.test.ts",
+   "tests/db/act.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P32",
   "feature": "Site-wide crawl, issue list, scheduled re-crawl, fix verification",
   "seenIn": "Searchable, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/site.ts",
+   "src/app/p/[projectId]/site/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
+  "note": "Weekly, plus on demand. A fix is confirmed by reading the page again"
  },
  {
   "id": "P33",
   "feature": "AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/site.ts",
+   "src/lib/robots.ts",
+   "config/bots.json"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P34",
   "feature": "Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone",
   "seenIn": "Profound, Peec, Adobe, Otterly",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/bots.ts",
+   "src/lib/bot-logs.ts",
+   "src/app/api/logs/route.ts"
+  ],
+  "tests": [
+   "tests/unit/site.test.ts",
+   "tests/db/act.test.ts"
+  ],
+  "note": "Formats follow each provider's docs. Try one real feed of each before advertising it"
  },
  {
   "id": "P35",
   "feature": "AI referral traffic from GA4 and logs",
   "seenIn": "Searchable, Peec, Adobe",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/bots.ts",
+   "src/services/revenue.ts",
+   "src/lib/site-script.ts"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/db/revenue.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P36",
   "feature": "Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility",
   "seenIn": "Market standard",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/lib/generators.ts",
+   "src/app/p/[projectId]/site/page.tsx"
+  ],
+  "tests": [
+   "tests/unit/site.test.ts"
+  ],
+  "note": "The page says llms.txt has no proven effect"
  },
  {
   "id": "P37",
@@ -434,46 +499,74 @@
   "id": "P39",
   "feature": "Prioritised recommendations across site, owned content, earned media and wrong claims",
   "seenIn": "Peec, Adobe, Otterly",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/recommend.ts",
+   "src/app/p/[projectId]/actions/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P40",
   "feature": "Content briefs per page and section",
   "seenIn": "ZipTie, Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/content.ts",
+   "src/app/p/[projectId]/content/new/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P41",
   "feature": "Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables",
   "seenIn": "Searchable, Profound, Adobe",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/content.ts",
+   "src/app/p/[projectId]/content/[contentId]/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P42",
   "feature": "Content editor with live score, entity and question coverage",
   "seenIn": "Surfer",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/content-score.ts",
+   "src/components/editor.tsx"
+  ],
+  "tests": [
+   "tests/unit/site.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P43",
   "feature": "Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export",
   "seenIn": "Profound, Surfer",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "blocked",
+  "files": [
+   "src/providers/integrations/publish.ts",
+   "src/services/publish.ts"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
+  "note": "Built and tested against stand-ins. Needs a real WordPress site, a Shopify app, a Webflow app and Google's approval of the Drive scope"
  },
  {
   "id": "P44",
@@ -497,10 +590,16 @@
   "id": "P46",
   "feature": "Task board with owner, due date and proof of completion; Trello export",
   "seenIn": "Market standard",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/tasks.ts",
+   "src/app/p/[projectId]/actions/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts",
+   "tests/e2e/act.spec.ts"
+  ],
+  "note": "Trello export uses the customer's own Trello key"
  },
  {
   "id": "P47",
@@ -725,9 +824,13 @@
   "id": "P69",
   "feature": "Severity score on wrong claims",
   "seenIn": "Bluefish",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/accuracy.ts"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
   "note": ""
  },
  {
@@ -786,18 +889,29 @@
   "id": "D5",
   "feature": "Proof: change log to outcome, evidence trail, confidence labels",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/lift.ts",
+   "src/services/recommend.ts",
+   "src/services/news.ts"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
+  "note": "Every job lists its evidence, and every result shows its range"
  },
  {
   "id": "D6",
   "feature": "Correction desk",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/accuracy.ts",
+   "src/app/p/[projectId]/actions/page.tsx"
+  ],
+  "tests": [
+   "tests/db/act.test.ts"
+  ],
   "note": ""
  },
  {

@@ -1,3 +1,4 @@
+import audit from "@config/audit.json";
 import bots from "@config/bots.json";
 import engines from "@config/engines.json";
 import integrations from "@config/integrations.json";
@@ -9,7 +10,7 @@ import referrers from "@config/referrers.json";
 import scoring from "@config/scoring.json";
 import sources from "@config/sources.json";
 
-export { bots, engines, integrations, llm, locations, plans, providers, referrers, scoring, sources };
+export { audit, bots, engines, integrations, llm, locations, plans, providers, referrers, scoring, sources };
 
 export type PlanId = keyof typeof plans.plans;
 export type Plan = {

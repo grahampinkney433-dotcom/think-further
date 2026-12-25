@@ -1,13 +1,17 @@
 import { db, json } from "@/lib/db";
 import { addDays, isoDay } from "@/lib/format";
 import { log } from "@/lib/log";
+import { checkClaims } from "@/services/accuracy";
 import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
 import { sendTrialReminders } from "@/services/billing";
 import { findNewCompetitors } from "@/services/brands";
 import { systemContext } from "@/services/context";
 import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
 import { syncAll, syncOne, updateRates } from "@/services/integrations";
+import { measureAll, measureChange } from "@/services/lift";
+import { refreshAll } from "@/services/recommend";
 import { questionsFromSearch, refreshSegments } from "@/services/segments";
+import { runCrawl, weeklyCrawls } from "@/services/site";
 import { runSnapshot } from "@/services/snapshots";
 import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
 import type { JobName } from "./queue";
@@ -81,6 +85,35 @@ export const JOBS: Partial<Record<JobName, Job>> = {
       }
       return done;
     },
+  },
+  crawl: {
+    cron: "12 1 * * *",
+    concurrency: 3,
+    description: "Reads customers' websites and looks for problems",
+    run: async (p) => (p.auditId ? runCrawl(p.auditId) : { started: await weeklyCrawls() }),
+  },
+  recommend: {
+    cron: "26 6 * * *",
+    concurrency: 1,
+    description: "Checks claims against the fact sheet, then refreshes the list of what to do",
+    run: async (p) => {
+      const ids = p.projectId ? [p.projectId as string] : await liveProjects();
+      let wrong = 0;
+      for (const id of ids) {
+        try {
+          wrong += (await checkClaims(id)).wrong;
+        } catch (e) {
+          log("error", "claims.failed", { reason: (e as Error).message });
+        }
+      }
+      return { wrong, refreshed: await refreshAll(p.projectId) };
+    },
+  },
+  measure_changes: {
+    cron: "52 6 * * *",
+    concurrency: 1,
+    description: "Tests recorded changes against matched prompts",
+    run: async (p) => (p.id ? measureChange(p.id) : { measured: await measureAll() }),
   },
   snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },
   housekeeping: {

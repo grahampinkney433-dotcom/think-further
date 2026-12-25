@@ -6,3 +6,11 @@ Filled in as the build goes. The final order is at the end of the build.
 
 - Label 100 real answers by hand and compare them with what the app found. The target in the spec is 95% on names and 85% on sentiment.
 - Let tracking run for three days on a real account, then compare `cost_ledger` with the DataForSEO invoice.
+
+## Publishing and logs: try each once for real
+
+- **WordPress:** make an application password on a test site, connect it, and send one draft.
+- **Shopify blog, Webflow and Google Docs:** register the apps (callback `/api/connect/{provider}/callback`), set the keys in `.env.example`, and send one draft to each. Google also has to approve the `drive.file` scope.
+- **Trello:** paste your own key and token, and send one task. The request format was written without access to Trello's docs.
+- **Crawler logs:** point one real log feed at `/api/logs`. Cloudflare is the quickest.
+- **alugence.ai/bot:** our crawler links to this page to say who we are. It needs to exist before the first real crawl.

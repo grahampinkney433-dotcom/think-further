@@ -38,7 +38,7 @@ export const REF_KEY = "alugence_ref";
 export const HEARD_KEY = "alugence_heard";
 
 // ---------- Shopify ----------
-const shopOf = (v: string): string => {
+export const shopOf = (v: string): string => {
   const s = v
     .trim()
     .toLowerCase()
@@ -49,7 +49,7 @@ const shopOf = (v: string): string => {
   return shop;
 };
 const SCOPES = ["read_orders", "read_products", "read_inventory"];
-const shopifyToken = async (shop: string, body: Record<string, string>): Promise<Credentials> => {
+export const shopifyToken = async (shop: string, body: Record<string, string>): Promise<Credentials> => {
   const { data } = await shopJson("Shopify", `https://${shop}/admin/oauth/access_token`, { body });
   return {
     shop,

@@ -2,6 +2,7 @@ import { Tabs } from "@/components/ui";
 export const SETTINGS_TABS = [
   ["general", "General", ""],
   ["brands", "Brands and competitors", "/brands"],
+  ["facts", "Facts and voice", "/facts"],
   ["integrations", "Connections", "/integrations"],
   ["customers", "Customers", "/customers"],
 ] as const;

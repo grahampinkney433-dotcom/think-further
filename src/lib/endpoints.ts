@@ -16,7 +16,7 @@ const DEFAULTS = {
   gsc: "https://searchconsole.googleapis.com",
   google_ads: "https://googleads.googleapis.com",
   merchant: "https://merchantapi.googleapis.com",
-  google_docs: "https://docs.googleapis.com",
+  google_drive: "https://www.googleapis.com",
   hubspot: "https://api.hubapi.com",
   hubspot_app: "https://app.hubspot.com",
   klaviyo: "https://a.klaviyo.com",
@@ -24,6 +24,7 @@ const DEFAULTS = {
   adobe: "https://analytics.adobe.io",
   adobe_ims: "https://ims-na1.adobelogin.com",
   webflow: "https://api.webflow.com",
+  webflow_app: "https://webflow.com",
   trello: "https://api.trello.com",
   exchange: "https://www.ecb.europa.eu",
   salesforce: "https://login.salesforce.com",
@@ -39,4 +40,9 @@ export function endpoint(service: Service): string {
 export function customerHost(host: string): string {
   const mock = optional("MOCK_BASE_URL");
   return mock && !isProduction() && host.endsWith(".example") ? `${mock}/site/${host}` : `https://${host}`;
+}
+/** Address lists that crawler owners publish. */
+export function publicList(url: string): string {
+  const mock = optional("MOCK_BASE_URL");
+  return mock && !isProduction() ? `${mock}/lists/${url.replace(/^https?:\/\//, "")}` : url;
 }

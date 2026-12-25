@@ -15,6 +15,7 @@ import { addSegment } from "../src/services/segments";
 import { TASKS } from "../tests/mocks/llm";
 import { AD_TERMS, ordersBetween, searchesOn, sessionsFor } from "../tests/mocks/money";
 import { makeAnswer, rng, WORLD } from "../tests/mocks/world";
+import { seedAct } from "./seed-demo-act";
 
 if (!process.env.DATABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const DAYS = Number(process.env.DEMO_DAYS ?? 120);
@@ -46,17 +47,21 @@ const more = [
 const topic = (t: string) => (/subscription/.test(t) ? "Subscriptions" : /espresso|decaf|filter|ground|blend|cafetiere/.test(t) ? "Beans" : "Buying coffee");
 const texts = [...WORLD.prompts, ...more];
 const prompts =
-  await sql`insert into prompts ${sql(texts.map((text, i) => ({ ...at, text, country: "GB", topic: topic(text), demand: [2400, 880, 1300, 90, 720, 1900, 40, 320, 590, 480][i % 10], demand_source: "demo", commercial_value: /buy|best|subscription/.test(text) ? 0.8 : 0.4, tags: i % 4 ? [] : ["priority"], ...classifyPrompt(text, brands), created_at: new Date(Date.now() - DAYS * 86_400_000) })))} returning id, text`;
+  await sql`insert into prompts ${sql(texts.map((text, i) => ({ ...at, text, country: "GB", topic: topic(text), demand: [2400, 880, 1300, 90, 720, 1900, 40, 320, 590, 480][i % 10], demand_source: "demo", commercial_value: /buy|best|subscription/.test(text) ? 0.8 : 0.4, tags: i % 4 ? [] : ["priority"], ...classifyPrompt(text, brands), created_at: new Date(Date.now() - DAYS * 86_400_000) })))} returning id, text, topic`;
 await sql`select app.ensure_partitions(${Math.ceil(DAYS / 28) + 1}, 2)`;
 
 const core = ENGINES.filter((e) => e.core).map((e) => e.id);
+// The demo shows one change that worked: a new subscriptions page.
+const CHANGED = addDays(today, -45);
 let answers = 0;
 const days = Array.from({ length: DAYS }, (_, i) => addDays(today, i - DAYS + 1));
 await pool(days, 4, async (day) => {
   const i = days.indexOf(day);
   const strength = 0.3 + 0.28 * (i / DAYS); // the brand gets steadily more visible
   const engines = i % 7 === 0 ? [...core, "perplexity"] : core;
-  const rows = prompts.flatMap((p) => engines.map((engine) => ({ p, engine, a: makeAnswer(p.text, engine, day, strength), key: `demo:${p.id}:${engine}:${day}` })));
+  const rows = prompts.flatMap((p) =>
+    engines.map((engine) => ({ p, engine, a: makeAnswer(p.text, engine, day, strength + (p.topic === "Subscriptions" && day >= CHANGED ? 0.16 : 0)), key: `demo:${p.id}:${engine}:${day}` })),
+  );
   const raws = await sql`insert into raw_answers ${sql(
     rows.map(({ engine, a, key }) => ({
       answered_on: day,
@@ -102,10 +107,7 @@ await pool(days, 4, async (day) => {
   await rollup([{ project: project.id, day }]);
   answers += rows.length;
 });
-await sql`insert into annotations ${sql([
-  { ...at, day: addDays(today, -45), text: "New subscriptions page", kind: "note", engine: null },
-  { ...at, day: addDays(today, -29), text: "New model: Example model 2 (was Example model 1)", kind: "model_change", engine: "chatgpt" },
-])}`;
+await sql`insert into annotations ${sql([{ ...at, day: addDays(today, -29), text: "New model: Example model 2 (was Example model 1)", kind: "model_change", engine: "chatgpt" }])}`;
 
 // ---------- the money side, for the same dates ----------
 const ctx = { ...(await systemContext(project.id)), role: "owner" as const };
@@ -231,6 +233,7 @@ await sql`insert into customer_questions ${sql([
   { ...at, source: "site_search", text: "decaf subscription", times: 41 },
   { ...at, source: "reviews", text: "Is the decaf made with water or chemicals?", times: 6 },
 ])}`;
+await seedAct(editor, { changed: CHANGED, days: 45 });
 await sql`delete from audit_log where organisation_id = ${org.id}`;
 console.log(`Demo workspace ready: ${answers} answers over ${DAYS} days. /p/${project.id}`);
 await closeDb();

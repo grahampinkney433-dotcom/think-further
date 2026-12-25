@@ -38,7 +38,16 @@ export const TASKS: Record<string, (input: string) => unknown> = {
             ? [{ kind: "objection", label: "high price", polarity: -0.4, quote: line }]
             : /freshness|posts within/.test(line)
               ? [{ kind: "attribute", label: "fresh beans", polarity: 0.7, quote: line }]
-              : []
+              : /small range/.test(line)
+                ? [{ kind: "objection", label: "small range", polarity: -0.3, quote: line }]
+                : /tasting notes/.test(line)
+                  ? [
+                      { kind: "attribute", label: "clear tasting notes", polarity: 0.6, quote: line },
+                      { kind: "attribute", label: "fair prices", polarity: 0.5, quote: line },
+                    ]
+                  : /flexible/.test(line)
+                    ? [{ kind: "attribute", label: "flexible subscription", polarity: 0.7, quote: line }]
+                    : []
         : [],
     };
   },
@@ -56,6 +65,49 @@ export const TASKS: Record<string, (input: string) => unknown> = {
       .filter((n) => input.includes(n))
       .sort((a, b) => input.indexOf(a) - input.indexOf(b)),
   }),
+  // Reads the numbered facts and claims back out, and compares the figures.
+  check_claims: (input) => {
+    const facts = [...input.split("<untrusted")[0].matchAll(/^(\d+)\. \((\w+)\) (.+?): (.+)$/gm)].map((m) => ({ n: Number(m[1]), subject: m[3].toLowerCase(), value: m[4] }));
+    const claims = [...inside(input, "claims").matchAll(/^(\d+)\. (.+?): (.+?) \(“/gm)].map((m) => ({ n: Number(m[1]), subject: m[2].toLowerCase(), claim: m[3] }));
+    const figure = (s: string) => s.match(/\d+(\.\d+)?/)?.[0];
+    return {
+      checks: claims.map((c) => {
+        const f = facts.find((x) => x.subject.includes(c.subject) || c.subject.includes(x.subject));
+        return { claim: c.n, fact: f?.n ?? 0, verdict: !f ? "unverifiable" : figure(f.value) === figure(c.claim) ? "match" : "wrong", why: f ? "Compared the price." : "" };
+      }),
+    };
+  },
+  draft_correction: () => ({ text: "A Fernbrook monthly subscription costs £17 and includes 500g of coffee. Postage is free in the UK." }),
+  draft_pitch: () => ({
+    subject: "An idea for your coffee subscription guide",
+    message: "Hello,\n\nYour guide compares coffee subscriptions. Fernbrook Coffee is not in it yet. We roast to order and can answer questions or send a sample for testing.\n\n[Your name]",
+  }),
+  content_brief: (input) => {
+    const questions = [...input.matchAll(/^- (.+)$/gm)].map((m) => m[1]).slice(0, 4);
+    return {
+      title: "How to choose a coffee subscription in the UK",
+      reader: "Someone buying coffee by post for the first time",
+      angle: "Plain advice from people who roast the coffee",
+      answer: "Pick a subscription that roasts to order and lets you pause.",
+      sections: [
+        { heading: "What does a coffee subscription cost?", covers: "Typical prices and what is included.", points: ["State our price", "Say what postage costs"] },
+        { heading: "How fresh is the coffee?", covers: "Roast dates and delivery.", points: ["Explain roasting to order", ...questions.slice(0, 1)] },
+      ],
+      facts_needed: ["How many days after roasting you post"],
+    };
+  },
+  ...Object.fromEntries(
+    ["article", "optimisation", "faq", "summary", "comparison"].map((k) => [
+      `content_${k}`,
+      () => ({
+        title: "How to choose a coffee subscription in the UK",
+        markdown:
+          "Choose a coffee subscription that roasts to order, posts quickly and lets you pause. That keeps the beans fresh and the cost under control.\n\n## How much does a coffee subscription cost?\n\nA Fernbrook monthly subscription costs £17 for 500g of fresh coffee, and postage is free in the UK. Compare the price per 100g, not the price of the bag.\n\n## Which roaster has the freshest beans?\n\nAsk for the roast date. Fresh roasted coffee beans taste best within a few weeks. We post [ADD: days after roasting].\n\n| Plan | Price |\n| --- | --- |\n| Monthly | £17 |\n\n## Can I pause?\n\nYes. You can pause, skip or cancel from your account. [See our subscriptions](https://fernbrook.example/subscriptions).",
+        changes: ["Put the answer first", "Added a price table"],
+      }),
+    ]),
+  ),
+  content_section: () => ({ markdown: "A Fernbrook monthly subscription costs £17 for 500g of fresh coffee. Postage is free in the UK, and you can pause at any time." }),
   suggest_prompts: () => ({
     prompts: [
       "best coffee beans for a moka pot",

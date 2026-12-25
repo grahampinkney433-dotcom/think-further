@@ -5,7 +5,7 @@ import { dfs, handleDataForSeo } from "./dataforseo";
 import { handleIntegrations } from "./integrations";
 import { handleLlm } from "./llm";
 import { handlePerplexity } from "./perplexity";
-import { handleSites } from "./sites";
+import { handleSites, pages } from "./sites";
 import { inbox, startSmtp } from "./smtp";
 import { allSubscriptions, handleStripe, moveSubscription, sendWebhook } from "./stripe";
 
@@ -44,6 +44,11 @@ export async function startMocks(port = 4010, smtpPort = 2525): Promise<{ url: s
         }
         if (url.pathname === "/_mail") return send(200, [...inbox.map((m) => ({ to: [m.to], subject: m.subject, html: m.html })), ...sent]);
         if (url.pathname === "/_hooks") return send(200, hooks);
+        if (url.pathname === "/_page") {
+          const { at, ...page } = JSON.parse(body);
+          pages.set(at, page);
+          return send(200, {});
+        }
         if (url.pathname === "/_dfs") {
           Object.assign(dfs, JSON.parse(body));
           return send(200, {});

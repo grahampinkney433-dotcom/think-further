@@ -6,6 +6,7 @@ import { enqueue } from "@/jobs/queue";
 import { act, num, str, strs } from "@/lib/action";
 import { UserError } from "@/lib/errors";
 import { plural } from "@/lib/format";
+import { connector } from "@/providers/integrations";
 import { requireProject } from "@/services/auth";
 import { assertCanWrite, write } from "@/services/context";
 import { chooseAccount, connectWithKeys, disconnect, type ImportKind, importFile, integration } from "@/services/integrations";
@@ -23,14 +24,16 @@ export async function connectKeys(projectId: string, provider: string, _: FormSt
     if (provider === "shopify" && !str(f, "client_id")) redirect(`/api/connect/shopify/start?${new URLSearchParams({ project: projectId, shop: str(f, "shop") })}`);
     await connectWithKeys(ctx, provider, Object.fromEntries([...f.entries()].filter(([k]) => !k.startsWith("$")).map(([k, v]) => [k, String(v).trim()])));
     refresh(projectId);
-  }, "Connected. The first import has started.");
+    return { ok: connector(provider)?.sync ? "Connected. The first import has started." : "Connected." };
+  });
 }
 export async function pickAccount(projectId: string, provider: string, _: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
     const extra = Object.fromEntries(["ref_property", "heard_property"].filter((k) => f.has(k)).map((k) => [k, str(f, k)]));
     await chooseAccount(await ctxOf(projectId), provider, str(f, "account"), extra);
     refresh(projectId);
-  }, "Saved. An import has started.");
+    return { ok: connector(provider)?.sync ? "Saved. An import has started." : "Saved." };
+  });
 }
 export async function syncNow(projectId: string, provider: string): Promise<FormState> {
   return act(async () => {

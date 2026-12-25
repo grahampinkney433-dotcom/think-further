@@ -1,0 +1,98 @@
+import { db, json } from "@/lib/db";
+import { addDays, isoDay } from "@/lib/format";
+import { log } from "@/lib/log";
+import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
+import { sendTrialReminders } from "@/services/billing";
+import { findNewCompetitors } from "@/services/brands";
+import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
+import { runSnapshot } from "@/services/snapshots";
+import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
+import type { JobName } from "./queue";
+
+export type Payload = Record<string, any>;
+export type Job = { cron?: string; description: string; concurrency?: number; run: (p: Payload) => Promise<unknown> };
+
+/** Every handler can run twice without harm. */
+export const JOBS: Partial<Record<JobName, Job>> = {
+  schedule: { cron: "4 * * * *", concurrency: 1, description: "Creates today's checks for every live workspace", run: async (p) => ({ made: await scheduleRuns(p.day ?? isoDay(), p.projectId) }) },
+  submit: { cron: "*/5 * * * *", concurrency: 1, description: "Sends waiting checks to the standard queue", run: () => submitRuns() },
+  poll: { cron: "2-59/5 * * * *", concurrency: 1, description: "Collects finished answers", run: () => pollRuns() },
+  judge: { cron: "*/10 * * * *", concurrency: 1, description: "Judges sentiment, recommendations and claims", run: (p) => judgeAnswers(p.limit ?? 2000, p.projectId) },
+  check: {
+    concurrency: 10,
+    description: "Runs on-demand checks",
+    run: async (p) => {
+      for (let i = 0; i < 3; i++) if (!(await submitRuns(100, p.ids)).sent) break;
+      return judgeAnswers(200, p.projectId);
+    },
+  },
+  start_project: {
+    concurrency: 5,
+    description: "First checks for a new project",
+    run: async (p) => {
+      await scheduleRuns(isoDay(), p.projectId);
+      const first = await firstLook(p.projectId);
+      if (first.length) await submitRuns(20, first);
+      await judgeAnswers(20, p.projectId);
+      const rest = await db()`select id from runs where project_id = ${p.projectId} and status = 'queued'`;
+      if (rest.length)
+        await submitRuns(
+          2000,
+          rest.map((r) => r.id),
+        );
+      return { first: first.length, rest: rest.length };
+    },
+  },
+  reanalyse: {
+    concurrency: 3,
+    description: "Reads stored answers again after a brand changes",
+    run: async (p) => {
+      const answers = await reanalyse(p.projectId);
+      await judgeAnswers(500, p.projectId);
+      return { answers };
+    },
+  },
+  competitors: {
+    cron: "23 5 * * 1",
+    concurrency: 1,
+    description: "Suggests competitors that keep appearing in answers",
+    run: async (p) => {
+      const projects = p.projectId ? [p.projectId] : await liveProjects();
+      let made = 0;
+      for (const id of projects) made += await findNewCompetitors(id);
+      return { suggested: made };
+    },
+  },
+  snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },
+  housekeeping: {
+    cron: "17 3 * * *",
+    concurrency: 1,
+    description: "Retention, reminders, deletions and alerts to the owner",
+    run: async () => {
+      await db()`select app.ensure_partitions(0, 3)`;
+      return {
+        models: await noteModelChanges(addDays(isoDay(), -1)),
+        reminders: await sendTrialReminders(),
+        deleted: await applyRetention(),
+        purged: await purgeCancelled(),
+        alerts: await sendPlatformAlerts(),
+      };
+    },
+  },
+};
+
+export async function runJob(name: JobName, payload: Payload = {}): Promise<unknown> {
+  const job = JOBS[name];
+  if (!job) throw new Error(`Unknown job ${name}`);
+  const [run] = await db()`insert into job_runs (name) values (${name}) returning id`;
+  try {
+    const detail = (await job.run(payload)) ?? {};
+    await db()`update job_runs set finished_at = now(), ok = true, detail = ${json(db(), detail)} where id = ${run.id}`;
+    return detail;
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : String(e);
+    await db()`update job_runs set finished_at = now(), ok = false, detail = ${json(db(), { error: reason.slice(0, 500) })} where id = ${run.id}`;
+    log("error", "job.failed", { name, reason });
+    throw e;
+  }
+}

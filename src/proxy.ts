@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    `connect-src 'self'${dev ? " ws:" : ""} https://*.ingest.sentry.io https://*.ingest.de.sentry.io`,
+    `connect-src 'self'${dev ? " ws:" : ""} https://challenges.cloudflare.com https://*.ingest.sentry.io https://*.ingest.de.sentry.io`,
     "frame-src https://challenges.cloudflare.com",
     "object-src 'none'",
     "base-uri 'self'",

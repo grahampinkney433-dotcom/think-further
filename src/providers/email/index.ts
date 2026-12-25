@@ -5,7 +5,17 @@ import { requestJson } from "@/lib/http";
 import { log } from "@/lib/log";
 import { type EmailInput, layout, toText } from "./layout";
 
-export type Mail = { to: string; subject: string; template: string; organisationId?: string | null; dedupeKey?: string; content: EmailInput; fromName?: string; replyTo?: string; attachments?: { filename: string; content: string }[] };
+export type Mail = {
+  to: string;
+  subject: string;
+  template: string;
+  organisationId?: string | null;
+  dedupeKey?: string;
+  content: EmailInput;
+  fromName?: string;
+  replyTo?: string;
+  attachments?: { filename: string; content: string }[];
+};
 
 /** Sends once per dedupe key. The log row is written first, so a retry after a crash cannot send twice. */
 export async function sendEmail(m: Mail): Promise<"sent" | "duplicate" | "not_sent" | "failed"> {
@@ -23,7 +33,15 @@ export async function sendEmail(m: Mail): Promise<"sent" | "duplicate" | "not_se
     const name = (m.fromName ?? "Alugence").replace(/["<>\r\n]/g, "");
     const r = await requestJson<{ id: string }>("Resend", `${endpoint("resend")}/emails`, {
       headers: { authorization: `Bearer ${env("RESEND_API_KEY")}`, "idempotency-key": row.id },
-      body: { from: `${name} <${optional("EMAIL_FROM") ?? "hello@alugence.ai"}>`, to: [m.to], reply_to: m.replyTo ?? optional("SUPPORT_EMAIL") ?? "hello@alugence.ai", subject: m.subject, html, text: toText(html), attachments: m.attachments },
+      body: {
+        from: `${name} <${optional("EMAIL_FROM") ?? "hello@alugence.ai"}>`,
+        to: [m.to],
+        reply_to: m.replyTo ?? optional("SUPPORT_EMAIL") ?? "hello@alugence.ai",
+        subject: m.subject,
+        html,
+        text: toText(html),
+        attachments: m.attachments,
+      },
       retries: 2,
     });
     await db()`update email_log set status = 'sent', provider_id = ${r.id}, html = null where id = ${row.id}`;

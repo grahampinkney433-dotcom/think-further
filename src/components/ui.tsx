@@ -73,7 +73,11 @@ export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
       <button type="button" className="cursor-help border-b border-dotted border-control text-left" aria-describedby={id}>
         {children ?? g.term}
       </button>
-      <span id={id} role="tooltip" className="absolute left-0 top-full z-30 mt-1 hidden w-64 max-w-[70vw] rounded-control bg-ink p-3 text-left font-sans text-sm font-normal normal-case tracking-normal text-paper shadow-card ring-1 ring-control group-focus-within:block group-hover:block">
+      <span
+        id={id}
+        role="tooltip"
+        className="absolute left-0 top-full z-30 mt-1 hidden w-64 max-w-[70vw] rounded-control bg-ink p-3 text-left font-sans text-sm font-normal normal-case tracking-normal text-paper shadow-card ring-1 ring-control group-focus-within:block group-hover:block"
+      >
         {g.short}
         {g.formula && <span className="mt-1 block text-mist">{g.formula}</span>}
       </span>
@@ -88,7 +92,9 @@ export function EvidenceTag({ kind }: { kind: Evidence }) {
       <span aria-hidden="true" className="text-beam">
         {EVIDENCE_ICON[kind]}
       </span>
-      <span className="[&_[role=tooltip]]:left-auto [&_[role=tooltip]]:right-0"><Term k={kind.toLowerCase() as TermKey}>{kind}</Term></span>
+      <span className="[&_[role=tooltip]]:left-auto [&_[role=tooltip]]:right-0">
+        <Term k={kind.toLowerCase() as TermKey}>{kind}</Term>
+      </span>
     </span>
   );
 }
@@ -103,7 +109,10 @@ export const Badge = ({ tone = "neutral", children }: { tone?: Tone; children: R
 );
 export function Notice({ tone = "neutral", title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {
   return (
-    <div role={tone === "bad" ? "alert" : "note"} className={cx("rounded-control border-l-4 p-4", TONES[tone], { neutral: "border-control", good: "border-good", warn: "border-warn", bad: "border-bad", beam: "border-beam" }[tone])}>
+    <div
+      role={tone === "bad" ? "alert" : "note"}
+      className={cx("rounded-control border-l-4 p-4", TONES[tone], { neutral: "border-control", good: "border-good", warn: "border-warn", bad: "border-bad", beam: "border-beam" }[tone])}
+    >
       {title && <p className="font-semibold">{title}</p>}
       {children && <div className={title ? "mt-1" : ""}>{children}</div>}
     </div>
@@ -121,7 +130,15 @@ export function EmptyState({ title, children, action }: { title: string; childre
 export const Updated = ({ at }: { at: string | null }) => <p className="text-sm text-muted">{at ? `Last updated ${at}` : "Not updated yet"}</p>;
 
 // ---------- numbers ----------
-export type StatProps = { label: ReactNode; value: ReactNode; evidence?: Evidence; detail?: ReactNode; trend?: { direction: "up" | "down" | "flat"; text: string; good?: boolean } | null; href?: string; hero?: boolean };
+export type StatProps = {
+  label: ReactNode;
+  value: ReactNode;
+  evidence?: Evidence;
+  detail?: ReactNode;
+  trend?: { direction: "up" | "down" | "flat"; text: string; good?: boolean } | null;
+  href?: string;
+  hero?: boolean;
+};
 export function Stat({ label, value, evidence, detail, trend, href, hero }: StatProps) {
   return (
     <div className="flex min-w-0 flex-col rounded-card border border-line bg-card p-5 shadow-card">
@@ -221,7 +238,12 @@ export function Tabs({ items, current, label }: { items: { href: string; label: 
   return (
     <nav aria-label={label} className="mb-5 flex gap-1 overflow-x-auto border-b border-line">
       {items.map((i) => (
-        <Link key={i.key} href={i.href} aria-current={i.key === current ? "page" : undefined} className={cx("-mb-px whitespace-nowrap border-b-2 px-3 py-2 font-medium", i.key === current ? "border-link text-link" : "border-transparent text-muted hover:text-text")}>
+        <Link
+          key={i.key}
+          href={i.href}
+          aria-current={i.key === current ? "page" : undefined}
+          className={cx("-mb-px whitespace-nowrap border-b-2 px-3 py-2 font-medium", i.key === current ? "border-link text-link" : "border-transparent text-muted hover:text-text")}
+        >
           {i.label}
         </Link>
       ))}

@@ -11,14 +11,20 @@ for (const id of PAID_PLAN_IDS) {
   const p = plan(id);
   const productId = `alugence_${id}`;
   const details = { name: `Alugence AI Visibility: ${p.name}`, description: `${p.prompts} prompts checked daily on 4 AI engines`, tax_code: "txcd_10103001" };
-  const product = await s.products.retrieve(productId).then(() => s.products.update(productId, details)).catch(() => s.products.create({ id: productId, ...details }));
+  const product = await s.products
+    .retrieve(productId)
+    .then(() => s.products.update(productId, details))
+    .catch(() => s.products.create({ id: productId, ...details }));
   const prices: string[] = [];
   for (const currency of currencies)
     for (const interval of intervals) {
       const key = lookupKey(id, currency, interval);
       const amount = Math.round((currency === "gbp" ? p.priceGbp : p.priceUsd) * 100 * (interval === "year" ? plans.annualMonthsCharged : 1));
       const { data } = await s.prices.list({ lookup_keys: [key], active: true });
-      const price = data[0]?.unit_amount === amount ? data[0] : await s.prices.create({ product: product.id, currency, unit_amount: amount, recurring: { interval }, lookup_key: key, transfer_lookup_key: true, tax_behavior: "exclusive" });
+      const price =
+        data[0]?.unit_amount === amount
+          ? data[0]
+          : await s.prices.create({ product: product.id, currency, unit_amount: amount, recurring: { interval }, lookup_key: key, transfer_lookup_key: true, tax_behavior: "exclusive" });
       prices.push(price.id);
       console.log(`${key}: ${price.id}`);
     }

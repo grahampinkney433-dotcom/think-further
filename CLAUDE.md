@@ -27,16 +27,16 @@ Next.js (App Router), TypeScript strict, Tailwind v4 with `brand/tokens.css`, Po
 
 ## Commands
 
-| Command | Does |
-|---|---|
-| `npm run dev:services` | Local Postgres, Supabase Auth and the mock provider server |
-| `npm run dev` | The app on port 3000 |
-| `npm run check` | Types, lint, brand lint, secret scan, cost check, parity check, unit and database tests |
-| `npm run test:e2e` | Playwright against a production build |
-| `npm run db:migrate` / `db:reset` | Apply migrations / rebuild the local database |
-| `npm run db:seed-demo` | Build the labelled demo workspace |
-| `npm run simulate-costs` | Recompute the unit-economics table |
-| `npm run jobs -- <name>` | Run one background job by hand |
+| Command                           | Does                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev:services`            | Local Postgres, Supabase Auth and the mock provider server                              |
+| `npm run dev`                     | The app on port 3000                                                                    |
+| `npm run check`                   | Types, lint, brand lint, secret scan, cost check, parity check, unit and database tests |
+| `npm run test:e2e`                | Playwright against a production build                                                   |
+| `npm run db:migrate` / `db:reset` | Apply migrations / rebuild the local database                                           |
+| `npm run db:seed-demo`            | Build the labelled demo workspace                                                       |
+| `npm run simulate-costs`          | Recompute the unit-economics table                                                      |
+| `npm run jobs -- <name>`          | Run one background job by hand                                                          |
 
 ## Conventions
 

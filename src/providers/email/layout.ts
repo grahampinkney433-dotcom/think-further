@@ -9,7 +9,8 @@ const font = "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif";
 const display = "'Space Grotesk', 'Segoe UI', Arial, sans-serif";
 export const p = (text: string) => `<p style="margin:0 0 16px;font:400 16px/1.6 ${font};color:${brand.muted}">${text}</p>`;
 export const h2 = (text: string) => `<h2 style="margin:28px 0 8px;font:600 18px/1.3 ${display};letter-spacing:-0.02em;color:${brand.ink}">${esc(text)}</h2>`;
-export const ul = (items: string[]) => `<ul style="margin:0 0 16px;padding-left:20px">${items.map((i) => `<li style="margin:0 0 8px;font:400 16px/1.6 ${font};color:${brand.muted}">${i}</li>`).join("")}</ul>`;
+export const ul = (items: string[]) =>
+  `<ul style="margin:0 0 16px;padding-left:20px">${items.map((i) => `<li style="margin:0 0 8px;font:400 16px/1.6 ${font};color:${brand.muted}">${i}</li>`).join("")}</ul>`;
 
 /** The one email layout. `custom` swaps in the customer's own brand for report emails. */
 export function layout(i: EmailInput): string {
@@ -37,7 +38,11 @@ export const toText = (html: string): string =>
     .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "$2 ($1)")
     .replace(/<\/(p|h1|h2|li|tr|div)>/g, "\n")
     .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();

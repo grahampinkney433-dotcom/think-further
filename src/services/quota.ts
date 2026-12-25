@@ -3,7 +3,18 @@ import { asService, db, lock, type Tx } from "@/lib/db";
 import { forbidden, quotaReached } from "@/lib/errors";
 import { assertCanWrite, type OrgCtx } from "./context";
 
-export type Usage = { creditsUsed: number; creditsLimit: number; auditsUsed: number; auditsLimit: number; promptsUsed: number; promptsLimit: number; projectsUsed: number; projectsLimit: number; countriesUsed: number; countriesLimit: number | null };
+export type Usage = {
+  creditsUsed: number;
+  creditsLimit: number;
+  auditsUsed: number;
+  auditsLimit: number;
+  promptsUsed: number;
+  promptsLimit: number;
+  projectsUsed: number;
+  projectsLimit: number;
+  countriesUsed: number;
+  countriesLimit: number | null;
+};
 
 export async function usage(ctx: OrgCtx): Promise<Usage> {
   const p = ctx.access.plan;
@@ -14,9 +25,16 @@ export async function usage(ctx: OrgCtx): Promise<Usage> {
     (select count(*) from projects where organisation_id = ${ctx.organisationId} and archived_at is null) as projects,
     (select count(distinct country) from prompts where organisation_id = ${ctx.organisationId} and status = 'active') as countries`;
   return {
-    creditsUsed: Number(r.credits), creditsLimit: p.credits, auditsUsed: Number(r.audits), auditsLimit: p.pageAudits,
-    promptsUsed: Number(r.prompts), promptsLimit: p.prompts, projectsUsed: Number(r.projects), projectsLimit: p.projects,
-    countriesUsed: Number(r.countries), countriesLimit: p.countries,
+    creditsUsed: Number(r.credits),
+    creditsLimit: p.credits,
+    auditsUsed: Number(r.audits),
+    auditsLimit: p.pageAudits,
+    promptsUsed: Number(r.prompts),
+    promptsLimit: p.prompts,
+    projectsUsed: Number(r.projects),
+    projectsLimit: p.projects,
+    countriesUsed: Number(r.countries),
+    countriesLimit: p.countries,
   };
 }
 
@@ -27,8 +45,7 @@ export async function spendCredits(ctx: OrgCtx, action: CreditAction, times = 1,
   return asService(async (tx) => {
     await lock(tx, `credits:${ctx.organisationId}`);
     const [{ used }] = await tx`select coalesce(sum(credits), 0) as used from credit_ledger where organisation_id = ${ctx.organisationId} and period = ${ctx.access.periodStart}`;
-    if (Number(used) + cost > ctx.access.plan.credits)
-      throw quotaReached(`This needs ${cost} action credits and you have ${Math.max(0, ctx.access.plan.credits - Number(used))} left this month.`);
+    if (Number(used) + cost > ctx.access.plan.credits) throw quotaReached(`This needs ${cost} action credits and you have ${Math.max(0, ctx.access.plan.credits - Number(used))} left this month.`);
     const [row] = await tx`insert into credit_ledger (organisation_id, period, action, credits, user_id, reference)
       values (${ctx.organisationId}, ${ctx.access.periodStart}, ${action}, ${cost}, ${ctx.userId}, ${reference ?? null}) returning id`;
     return row.id as number;
@@ -66,7 +83,8 @@ export async function assertPromptQuota(tx: Tx, ctx: OrgCtx): Promise<void> {
   const [r] = await tx`select count(*) as prompts, count(distinct country) as countries from prompts where organisation_id = ${ctx.organisationId} and status = 'active'`;
   const { prompts, countries, name } = ctx.access.plan;
   if (Number(r.prompts) > prompts) throw quotaReached(`The ${name} plan tracks ${prompts} prompts. Pause some, or move to a bigger plan.`);
-  if (countries !== null && Number(r.countries) > countries) throw quotaReached(`The ${name} plan covers ${countries} ${countries === 1 ? "country" : "countries"}. Remove one, or move to a bigger plan.`);
+  if (countries !== null && Number(r.countries) > countries)
+    throw quotaReached(`The ${name} plan covers ${countries} ${countries === 1 ? "country" : "countries"}. Remove one, or move to a bigger plan.`);
 }
 
 // ---------- real money ----------
@@ -74,7 +92,18 @@ export type SpendKind = "scheduled" | "extra" | "platform";
 export type Reservation = { id: number };
 
 /** Books the expected cost before an outside call. Returns null, and records why, when a cap or the kill switch says no. */
-export async function reserveSpend(input: { organisationId: string | null; projectId?: string | null; feature: string; provider: string; engine?: string; kind: SpendKind; estimateUsd: number; capUsd: number | null; since?: string; reference?: string }): Promise<Reservation | null> {
+export async function reserveSpend(input: {
+  organisationId: string | null;
+  projectId?: string | null;
+  feature: string;
+  provider: string;
+  engine?: string;
+  kind: SpendKind;
+  estimateUsd: number;
+  capUsd: number | null;
+  since?: string;
+  reference?: string;
+}): Promise<Reservation | null> {
   return asService(async (tx) => {
     await lock(tx, "spend:global");
     const [state] = await tx`select
@@ -109,7 +138,11 @@ export async function alertOnce(tx: Tx, key: string, message: string): Promise<v
   await tx`insert into platform_alerts (key, message) values (${key}, ${message}) on conflict (key) do nothing`;
 }
 /** Reserve, call, settle. The usual way to make a paid call for a customer. */
-export async function paid<T>(ctx: OrgCtx & { projectId?: string }, input: { feature: string; provider: string; engine?: string; kind?: SpendKind; estimateUsd: number }, call: () => Promise<{ value: T; costUsd: number; units?: Record<string, unknown> }>): Promise<T> {
+export async function paid<T>(
+  ctx: OrgCtx & { projectId?: string },
+  input: { feature: string; provider: string; engine?: string; kind?: SpendKind; estimateUsd: number },
+  call: () => Promise<{ value: T; costUsd: number; units?: Record<string, unknown> }>,
+): Promise<T> {
   const reservation = await reserveSpend({ organisationId: ctx.organisationId, projectId: ctx.projectId, kind: "extra", ...input, capUsd: ctx.access.plan.costCapUsd, since: ctx.access.periodStart });
   if (!reservation) throw forbidden("Paid extras are paused for this workspace for now. Scheduled tracking carries on.");
   try {

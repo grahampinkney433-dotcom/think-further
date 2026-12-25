@@ -26,9 +26,7 @@ export function db(): postgres.Sql {
 }
 
 export type Session =
-  | { kind: "user"; userId: string }
-  | { kind: "api"; organisationId: string; projectIds: string[] | null; canWrite: boolean }
-  | { kind: "share"; organisationId: string; projectId: string };
+  { kind: "user"; userId: string } | { kind: "api"; organisationId: string; projectIds: string[] | null; canWrite: boolean } | { kind: "share"; organisationId: string; projectId: string };
 
 /** Runs `fn` in a transaction as the restricted role, so every query inside is bound by row-level security. */
 export async function withSession<T>(session: Session, fn: (tx: Tx) => Promise<T>): Promise<T> {

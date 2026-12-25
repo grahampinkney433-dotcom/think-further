@@ -9,7 +9,19 @@ export function isPrivateIp(ip: string): boolean {
   const v = isIP(ip);
   if (v === 4) {
     const [a, b, c] = ip.split(".").map(Number);
-    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 192 && b === 0 && (c === 0 || c === 2)) || (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) || (a === 203 && b === 0 && c === 113);
+    return (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 192 && b === 0 && (c === 0 || c === 2)) ||
+      (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+      (a === 203 && b === 0 && c === 113)
+    );
   }
   if (v !== 6) return true;
   const groups = expand(ip);
@@ -41,11 +53,17 @@ const refuse = () => new UserError("That address cannot be used. Enter a public 
 async function pinned(url: URL): Promise<Agent> {
   if (!/^https?:$/.test(url.protocol) || (url.port && !["80", "443", "8443"].includes(url.port)) || url.username) throw refuse();
   const host = url.hostname.replace(/^\[|\]$/g, "");
-  const found = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true }).catch(() => {
-    throw new UserError(`We could not find ${host}.`);
-  });
+  const found = isIP(host)
+    ? [{ address: host, family: isIP(host) }]
+    : await lookup(host, { all: true }).catch(() => {
+        throw new UserError(`We could not find ${host}.`);
+      });
   if (!found.length || found.some((a) => isPrivateIp(a.address))) throw refuse();
-  return new Agent({ connect: { lookup: (_h: string, o: { all?: boolean }, cb: any) => (o.all ? cb(null, found) : cb(null, found[0].address, found[0].family)), timeout: 10_000 }, headersTimeout: 15_000, bodyTimeout: 15_000 });
+  return new Agent({
+    connect: { lookup: (_h: string, o: { all?: boolean }, cb: any) => (o.all ? cb(null, found) : cb(null, found[0].address, found[0].family)), timeout: 10_000 },
+    headersTimeout: 15_000,
+    bodyTimeout: 15_000,
+  });
 }
 
 export type Fetched = { url: string; status: number; headers: Headers; body: string; redirects: string[]; ms: number };
@@ -67,7 +85,14 @@ export async function safeFetch(input: string, o: FetchOptions = {}): Promise<Fe
     const agent = fake ? undefined : await pinned(url);
     const target = fake ? `${mock}/site/${url.hostname}${url.pathname}${url.search}` : url.href;
     try {
-      const res = await send(target, { method: o.method ?? "GET", body: o.body, dispatcher: agent, redirect: "manual", signal: AbortSignal.timeout(o.timeoutMs ?? 20_000), headers: { "user-agent": "AlugenceBot/1.0 (+https://alugence.ai/bot)", accept: "text/html,application/xhtml+xml,*/*;q=0.8", ...o.headers } });
+      const res = await send(target, {
+        method: o.method ?? "GET",
+        body: o.body,
+        dispatcher: agent,
+        redirect: "manual",
+        signal: AbortSignal.timeout(o.timeoutMs ?? 20_000),
+        headers: { "user-agent": "AlugenceBot/1.0 (+https://alugence.ai/bot)", accept: "text/html,application/xhtml+xml,*/*;q=0.8", ...o.headers },
+      });
       const location = res.headers.get("location");
       if (res.status >= 300 && res.status < 400 && location) {
         await res.body?.cancel();

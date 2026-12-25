@@ -1,7 +1,20 @@
 import { PLAN_IDS, plan, plans } from "@/lib/config";
 import { db, json } from "@/lib/db";
 
-export type TenantRow = { id: string; name: string; plan: string; status: string; revenue: number; cost: number; fee: number; margin: number | null; cap: number; answers: number; failed: number; created_at: string };
+export type TenantRow = {
+  id: string;
+  name: string;
+  plan: string;
+  status: string;
+  revenue: number;
+  cost: number;
+  fee: number;
+  margin: number | null;
+  cap: number;
+  answers: number;
+  failed: number;
+  created_at: string;
+};
 
 /** Costs come from the ledger. Revenue is the plan's list price for a live subscription, before tax and discounts. */
 export async function tenants(): Promise<TenantRow[]> {
@@ -15,7 +28,16 @@ export async function tenants(): Promise<TenantRow[]> {
     const p = plan(paying || r.status === "canceled" ? r.plan : "trial");
     const revenue = paying ? p.priceUsd : 0;
     const fee = revenue ? revenue * plans.cardFee.percent + plans.cardFee.fixed : 0;
-    return { ...(r as any), cost: Number(r.cost), answers: Number(r.answers), failed: Number(r.failed), revenue, fee, margin: revenue ? (revenue - fee - Number(r.cost)) / revenue : null, cap: p.costCapUsd };
+    return {
+      ...(r as any),
+      cost: Number(r.cost),
+      answers: Number(r.answers),
+      failed: Number(r.failed),
+      revenue,
+      fee,
+      margin: revenue ? (revenue - fee - Number(r.cost)) / revenue : null,
+      cap: p.costCapUsd,
+    };
   });
 }
 export async function costByEngine() {

@@ -7,7 +7,19 @@ export type FormState = { ok?: string; error?: string; secret?: string; html?: s
 export type FormAction = (state: FormState, data: FormData) => Promise<FormState>;
 
 /** Works without JavaScript. With it, results appear in place and are announced to screen readers. */
-export function ActionForm({ action, children, className, resetOnOk = false, render }: { action: FormAction; children: ReactNode; className?: string; resetOnOk?: boolean; render?: (state: FormState) => ReactNode }) {
+export function ActionForm({
+  action,
+  children,
+  className,
+  resetOnOk = false,
+  render,
+}: {
+  action: FormAction;
+  children: ReactNode;
+  className?: string;
+  resetOnOk?: boolean;
+  render?: (state: FormState) => ReactNode;
+}) {
   const [state, run] = useActionState(action, null);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -25,7 +37,25 @@ export function ActionForm({ action, children, className, resetOnOk = false, ren
     </form>
   );
 }
-export function Submit({ children, pending = "Working…", variant, small, confirm, name, value, className }: { children: ReactNode; pending?: string; variant?: Variant; small?: boolean; confirm?: string; name?: string; value?: string; className?: string }) {
+export function Submit({
+  children,
+  pending = "Working…",
+  variant,
+  small,
+  confirm,
+  name,
+  value,
+  className,
+}: {
+  children: ReactNode;
+  pending?: string;
+  variant?: Variant;
+  small?: boolean;
+  confirm?: string;
+  name?: string;
+  value?: string;
+  className?: string;
+}) {
   const s = useFormStatus();
   return (
     <Button variant={variant} small={small} className={className} disabled={s.pending} name={name} value={value} onClick={confirm ? (e) => !window.confirm(confirm) && e.preventDefault() : undefined}>

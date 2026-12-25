@@ -40,7 +40,10 @@ export async function startCheckout(ctx: OrgCtx, input: { plan: string; currency
   if (sub && ["trialing", "active", "past_due", "unpaid"].includes(sub.status)) return openPortal(ctx);
   let customer = sub?.stripe_customer_id as string | null;
   if (!customer) {
-    const c = await stripe().customers.create({ email: ctx.organisation.billing_email ?? undefined, name: ctx.organisation.name, metadata: { organisation_id: ctx.organisationId } }, { idempotencyKey: `customer:${ctx.organisationId}` });
+    const c = await stripe().customers.create(
+      { email: ctx.organisation.billing_email ?? undefined, name: ctx.organisation.name, metadata: { organisation_id: ctx.organisationId } },
+      { idempotencyKey: `customer:${ctx.organisationId}` },
+    );
     customer = c.id;
     await db()`insert into subscriptions (organisation_id, stripe_customer_id) values (${ctx.organisationId}, ${customer}) on conflict (organisation_id) do update set stripe_customer_id = excluded.stripe_customer_id`;
   }
@@ -48,13 +51,18 @@ export async function startCheckout(ctx: OrgCtx, input: { plan: string; currency
   const price = money(planPrice(input.plan as PlanId, input.currency, input.interval), input.currency);
   const per = input.interval === "year" ? "year" : "month";
   const first = date(new Date(Date.now() + plans.trialDays * DAY));
-  const message = trial.ok ? `You pay nothing today. We take ${price} plus any VAT or sales tax on ${first}, then every ${per}, unless you cancel first.` : `You pay ${price} plus any VAT or sales tax today, then every ${per}. Cancel any time.`;
+  const message = trial.ok
+    ? `You pay nothing today. We take ${price} plus any VAT or sales tax on ${first}, then every ${per}, unless you cancel first.`
+    : `You pay ${price} plus any VAT or sales tax today, then every ${per}. Cancel any time.`;
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     customer,
     line_items: [{ price: await priceId(input.plan, input.currency, input.interval), quantity: 1 }],
     payment_method_collection: plans.trialRequiresCard ? "always" : "if_required",
-    subscription_data: { metadata: { organisation_id: ctx.organisationId }, ...(trial.ok ? { trial_period_days: plans.trialDays, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}) },
+    subscription_data: {
+      metadata: { organisation_id: ctx.organisationId },
+      ...(trial.ok ? { trial_period_days: plans.trialDays, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
+    },
     automatic_tax: { enabled: true },
     billing_address_collection: "required",
     customer_update: { address: "auto", name: "auto" },
@@ -145,7 +153,8 @@ export async function syncSubscription(subscriptionId: string, eventAt = new Dat
       cancelled_at = case when ${status} = 'canceled' then coalesce(${at(s.ended_at ?? s.canceled_at)}, now()) end,
       last_event_at = greatest(last_event_at, ${eventAt}), updated_at = now()
       where organisation_id = ${orgId}`;
-    if (row.status !== status || row.plan !== planId) await tx`insert into audit_log (organisation_id, actor, action, target, detail) values (${orgId}, 'stripe', 'billing.status', ${status}, ${tx.json({ plan: planId, from: row.status })})`;
+    if (row.status !== status || row.plan !== planId)
+      await tx`insert into audit_log (organisation_id, actor, action, target, detail) values (${orgId}, 'stripe', 'billing.status', ${status}, ${tx.json({ plan: planId, from: row.status })})`;
     return "updated";
   });
 }
@@ -179,8 +188,16 @@ export async function sendTrialReminders(): Promise<number> {
     }
     const when = date(s.trial_ends_at);
     const result = await sendEmail({
-      to: s.billing_email, template: "trial_reminder", organisationId: s.organisation_id, dedupeKey: `trial-reminder:${s.stripe_subscription_id}`, subject: `Your free trial ends on ${when}`,
-      content: { heading: `Your free trial ends on ${when}`, intro: `If you stay, we take <strong>${price}</strong> plus any VAT or sales tax on ${when} for the ${plan(s.plan).name} plan, then every month. If you would rather not, cancel before then and you pay nothing.`, button: { label: "Manage or cancel", url: appUrl(`/o/${s.organisation_id}/billing`) } },
+      to: s.billing_email,
+      template: "trial_reminder",
+      organisationId: s.organisation_id,
+      dedupeKey: `trial-reminder:${s.stripe_subscription_id}`,
+      subject: `Your free trial ends on ${when}`,
+      content: {
+        heading: `Your free trial ends on ${when}`,
+        intro: `If you stay, we take <strong>${price}</strong> plus any VAT or sales tax on ${when} for the ${plan(s.plan).name} plan, then every month. If you would rather not, cancel before then and you pay nothing.`,
+        button: { label: "Manage or cancel", url: appUrl(`/o/${s.organisation_id}/billing`) },
+      },
     });
     if (result !== "failed") await db()`update subscriptions set trial_reminder_sent_at = now() where organisation_id = ${s.organisation_id}`;
   }

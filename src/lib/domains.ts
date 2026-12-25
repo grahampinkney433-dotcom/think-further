@@ -1,5 +1,9 @@
 /** Two-part public suffixes we meet often. Not the full list, so rare suffixes group at the wrong level rather than failing. */
-const TWO_PART = new Set("co.uk org.uk me.uk ltd.uk plc.uk ac.uk gov.uk nhs.uk sch.uk net.uk com.au net.au org.au edu.au gov.au id.au co.nz org.nz net.nz govt.nz ac.nz co.za org.za co.in net.in org.in gov.in co.jp ne.jp or.jp ac.jp go.jp com.br net.br org.br gov.br com.mx com.ar com.co com.tr com.sg com.my com.hk com.tw com.cn net.cn org.cn com.pl com.ua co.kr or.kr co.il co.id com.sa com.ae com.eg com.ph com.vn com.pk com.ng co.ke co.th com.es org.es com.pt com.gr myshopify.com blogspot.com wordpress.com github.io netlify.app vercel.app pages.dev web.app".split(" "));
+const TWO_PART = new Set(
+  "co.uk org.uk me.uk ltd.uk plc.uk ac.uk gov.uk nhs.uk sch.uk net.uk com.au net.au org.au edu.au gov.au id.au co.nz org.nz net.nz govt.nz ac.nz co.za org.za co.in net.in org.in gov.in co.jp ne.jp or.jp ac.jp go.jp com.br net.br org.br gov.br com.mx com.ar com.co com.tr com.sg com.my com.hk com.tw com.cn net.cn org.cn com.pl com.ua co.kr or.kr co.il co.id com.sa com.ae com.eg com.ph com.vn com.pk com.ng co.ke co.th com.es org.es com.pt com.gr myshopify.com blogspot.com wordpress.com github.io netlify.app vercel.app pages.dev web.app".split(
+    " ",
+  ),
+);
 
 export function hostOf(input: string): string | null {
   const v = input.trim();

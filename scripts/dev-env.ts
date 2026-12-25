@@ -3,7 +3,11 @@ import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { SignJWT } from "jose";
 
-const service = await new SignJWT({ role: "service_role" }).setProtectedHeader({ alg: "HS256" }).setExpirationTime("10y").setAudience("authenticated").sign(new TextEncoder().encode("local-only-jwt-secret-with-at-least-32-characters"));
+const service = await new SignJWT({ role: "service_role" })
+  .setProtectedHeader({ alg: "HS256" })
+  .setExpirationTime("10y")
+  .setAudience("authenticated")
+  .sign(new TextEncoder().encode("local-only-jwt-secret-with-at-least-32-characters"));
 export const devEnv: Record<string, string> = {
   APP_ENV: "development",
   DISABLE_RATE_LIMITS: "true",
@@ -41,6 +45,11 @@ export const devEnv: Record<string, string> = {
   PLATFORM_ADMIN_EMAILS: "admin@example.com",
 };
 if (process.argv[1]?.endsWith("dev-env.ts")) {
-  writeFileSync(".env.local", `${Object.entries(devEnv).map(([k, v]) => `${k}=${v}`).join("\n")}\n`);
+  writeFileSync(
+    ".env.local",
+    `${Object.entries(devEnv)
+      .map(([k, v]) => `${k}=${v}`)
+      .join("\n")}\n`,
+  );
   console.log("Wrote .env.local");
 }

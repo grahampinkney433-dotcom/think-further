@@ -18,7 +18,10 @@ export function handlePerplexity(req: IncomingMessage, res: ServerResponse, url:
   const results = a.citations.map((c, i) => ({ id: i + 1, url: c.url, title: c.title }));
   res.writeHead(200, { "content-type": "application/json" }).end(
     JSON.stringify({
-      id: "resp_mock", model: "mock/answer-model", effort: input.effort, status: "completed",
+      id: "resp_mock",
+      model: "mock/answer-model",
+      effort: input.effort,
+      status: "completed",
       output: [
         { type: "search_results", queries: a.fanout, results: [...results, { id: 99, url: "https://unused.example/", title: "Not used in the answer" }] },
         { type: "message", role: "assistant", content: [{ type: "output_text", text: `${a.markdown} ${results.map((r) => `[${r.id}]`).join("")}`, annotations: [] }] },

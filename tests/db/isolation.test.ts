@@ -15,7 +15,8 @@ async function fillEverything(t: Tenant): Promise<string[]> {
     await tx`set local session_replication_role = replica`;
     for (const { name } of tables) {
       if (SKIP.has(name) || ["organisations", "projects", "members", "profiles"].includes(name)) continue;
-      const columns = await tx`select column_name as c, udt_name as t, is_nullable = 'NO' as req, column_default is not null or is_identity = 'YES' as def from information_schema.columns where table_schema = 'public' and table_name = ${name}`;
+      const columns =
+        await tx`select column_name as c, udt_name as t, is_nullable = 'NO' as req, column_default is not null or is_identity = 'YES' as def from information_schema.columns where table_schema = 'public' and table_name = ${name}`;
       if (!columns.some((c) => c.c === "organisation_id")) continue;
       const checks = await tx`select pg_get_constraintdef(oid) as d from pg_constraint where conrelid = ${name}::regclass and contype = 'c'`;
       const row: Record<string, unknown> = {};
@@ -69,7 +70,9 @@ describe("tenant isolation", () => {
   });
 
   it("stops tenant A writing, changing or deleting tenant B's rows", async () => {
-    await expect(asUser(a.userId, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${b.projectId}, 'planted prompt', 'GB')`)).rejects.toThrow(/row-level security/);
+    await expect(asUser(a.userId, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${b.projectId}, 'planted prompt', 'GB')`)).rejects.toThrow(
+      /row-level security/,
+    );
     // Claiming the row is mine but pointing at B's project fails too.
     await expect(asUser(a.userId, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${a.orgId}, ${b.projectId}, 'planted prompt', 'GB')`)).rejects.toThrow();
     const id = await addPrompt(b, "best thing for B");
@@ -85,18 +88,23 @@ describe("tenant isolation", () => {
     const projects = await asUser(client, (tx) => tx`select id from projects`);
     expect(projects.map((p) => p.id)).toEqual([second.id]);
     for (const table of ["leads", "orders", "integrations", "api_keys", "audit_log"]) expect(await asUser(client, (tx) => tx`select 1 from ${tx(table)}`), table).toHaveLength(0);
-    await expect(asUser(client, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${second.id}, 'client prompt', 'GB')`)).rejects.toThrow(/row-level security/);
+    await expect(asUser(client, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${second.id}, 'client prompt', 'GB')`)).rejects.toThrow(
+      /row-level security/,
+    );
   });
 
   it("limits API keys to their projects and to reading unless they may write", async () => {
     const readOnly = { kind: "api" as const, organisationId: b.orgId, projectIds: [b.projectId], canWrite: false };
     expect((await withSession(readOnly, (tx) => tx`select id from projects`)).map((p) => p.id)).toEqual([b.projectId]);
-    await expect(withSession(readOnly, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${b.projectId}, 'api prompt', 'GB')`)).rejects.toThrow(/row-level security/);
+    await expect(withSession(readOnly, (tx) => tx`insert into prompts (organisation_id, project_id, text, country) values (${b.orgId}, ${b.projectId}, 'api prompt', 'GB')`)).rejects.toThrow(
+      /row-level security/,
+    );
   });
 
   it("shows a shared raw answer only through the tenant's own answer row", async () => {
     const day = new Date().toISOString().slice(0, 10);
-    const [raw] = await db()`insert into raw_answers (answered_on, share_key, engine, surface, country, language, answered_at, text, markdown) values (${day}, 'k', 'chatgpt', 'Interface', 'GB', 'en', now(), 't', 't') returning id`;
+    const [raw] =
+      await db()`insert into raw_answers (answered_on, share_key, engine, surface, country, language, answered_at, text, markdown) values (${day}, 'k', 'chatgpt', 'Interface', 'GB', 'en', now(), 't', 't') returning id`;
     const prompt = await addPrompt(b, "shared answer prompt");
     await db()`insert into answers (answered_on, organisation_id, project_id, prompt_id, raw_answer_id, engine, country) values (${day}, ${b.orgId}, ${b.projectId}, ${prompt}, ${raw.id}, 'chatgpt', 'GB')`;
     expect(await asUser(b.userId, (tx) => tx`select id from raw_answers where id = ${raw.id}`)).toHaveLength(1);
@@ -104,8 +112,18 @@ describe("tenant isolation", () => {
   });
 
   it("does not let the app role touch billing state, costs or platform settings", async () => {
-    for (const q of ["update subscriptions set status = 'active'", "insert into credit_ledger (organisation_id, period, action, credits) values (gen_random_uuid(), now(), 'x', -100)", "select * from cost_ledger", "update platform_flags set value = 'true'", "update profiles set is_platform_admin = true", "update organisations set is_demo = true"])
-      await expect(asUser(a.userId, (tx) => tx.unsafe(q)), q).rejects.toThrow(/permission denied/);
+    for (const q of [
+      "update subscriptions set status = 'active'",
+      "insert into credit_ledger (organisation_id, period, action, credits) values (gen_random_uuid(), now(), 'x', -100)",
+      "select * from cost_ledger",
+      "update platform_flags set value = 'true'",
+      "update profiles set is_platform_admin = true",
+      "update organisations set is_demo = true",
+    ])
+      await expect(
+        asUser(a.userId, (tx) => tx.unsafe(q)),
+        q,
+      ).rejects.toThrow(/permission denied/);
   });
 
   it("refuses direct reads of a partition", async () => {

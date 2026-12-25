@@ -3,7 +3,8 @@ const toDate = (v: When): Date => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$
 
 export const date = (v: When, timeZone = "Europe/London"): string => toDate(v).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone });
 export const shortDate = (v: When): string => toDate(v).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" });
-export const dateTime = (v: When, timeZone = "Europe/London"): string => toDate(v).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone });
+export const dateTime = (v: When, timeZone = "Europe/London"): string =>
+  toDate(v).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone });
 export const isoDay = (v: When = Date.now()): string => toDate(v).toISOString().slice(0, 10);
 export const addDays = (day: string, n: number): string => isoDay(toDate(day).getTime() + n * 86_400_000);
 export const money = (v: number, currency: string): string => {

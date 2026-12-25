@@ -5,9 +5,9 @@ import type { FormState } from "@/components/form";
 import { act, num, str, strs } from "@/lib/action";
 import { requireOrg } from "@/services/auth";
 import { deleteOrganisation, openPortal, startCheckout } from "@/services/billing";
+import { projectContext } from "@/services/context";
 import { archiveProject, changeMember, createApiKey, createProject, invite, revokeApiKey, revokeInvite, updateOrganisation, updateSso } from "@/services/organisations";
 import { addEndpoint, removeEndpoint, testEndpoint } from "@/services/webhooks";
-import { projectContext } from "@/services/context";
 
 export async function checkout(orgId: string, _: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
@@ -66,7 +66,13 @@ export async function cancelInvite(orgId: string, id: string, _: FormState, __: 
 export async function addProject(orgId: string, _: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
     const { ctx } = await requireOrg(orgId);
-    const id = await createProject(ctx, { name: str(f, "name"), domain: str(f, "domain"), country: str(f, "country") || "GB", language: str(f, "language") || "en", kind: str(f, "kind") === "pitch" ? "pitch" : "client" });
+    const id = await createProject(ctx, {
+      name: str(f, "name"),
+      domain: str(f, "domain"),
+      country: str(f, "country") || "GB",
+      language: str(f, "language") || "en",
+      kind: str(f, "kind") === "pitch" ? "pitch" : "client",
+    });
     redirect(`/p/${id}/setup`);
   });
 }

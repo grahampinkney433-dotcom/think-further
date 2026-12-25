@@ -56,7 +56,12 @@ export type MadeAnswer = {
   shown: boolean;
 };
 
-const PRAISE = ["roasts to order and posts within a day", "is known for clear tasting notes and fair prices", "gets consistently good reviews for freshness", "has a flexible subscription you can pause"];
+const PRAISE = [
+  "roasts to order and posts within a day",
+  "is known for clear tasting notes and fair prices",
+  "gets consistently good reviews for freshness",
+  "has a flexible subscription you can pause",
+];
 const GRUMBLE = ["can be slow to deliver at busy times", "costs more than most of its rivals", "has a small range"];
 
 /** `strength` is how likely the own brand is to appear, so the demo can show a change over time. */
@@ -74,16 +79,33 @@ export function makeAnswer(prompt: string, engine: string, day: string, strength
     return `${i + 1}. **${b.name}** ${said}.${pick}`;
   });
   const cited = WORLD.sources.filter((s) => r() < s.weight).map(({ url, title }) => ({ url, title }));
-  for (const { b } of picked) if (r() < (b.domain === WORLD.brand.domain ? 0.45 : 0.35)) cited.push({ url: `https://www.${b.domain}/${p.includes("subscription") ? "subscriptions" : "shop"}`, title: `${b.name} shop` });
+  for (const { b } of picked)
+    if (r() < (b.domain === WORLD.brand.domain ? 0.45 : 0.35)) cited.push({ url: `https://www.${b.domain}/${p.includes("subscription") ? "subscriptions" : "shop"}`, title: `${b.name} shop` });
   const own = picked.some(({ b }) => b.name === WORLD.brand.name);
   const claim = own ? (r() < 0.25 ? `\n\nFernbrook Coffee's monthly subscription costs £12.` : `\n\nFernbrook Coffee's monthly subscription costs £17.`) : "";
   const shop = /buy|gift|beans|subscription/.test(p);
   return {
-    markdown: picked.length ? `Here are good options for "${prompt}":\n\n${lines.join("\n")}${claim}\n\nPrices and stock change, so check before you buy.` : `It depends on your taste and budget. Look for a recent roast date, clear tasting notes and a roaster that posts quickly.`,
+    markdown: picked.length
+      ? `Here are good options for "${prompt}":\n\n${lines.join("\n")}${claim}\n\nPrices and stock change, so check before you buy.`
+      : `It depends on your taste and budget. Look for a recent roast date, clear tasting notes and a roaster that posts quickly.`,
     citations: cited,
     fanout: [`${p} reviews`, `${p} ${day.slice(0, 4)}`, ...(shop ? [`${p} price comparison`] : [])],
-    products: shop && engine === "chatgpt" ? WORLD.products.filter(() => r() < 0.4).map((x) => ({ title: x.title, price: r() < 0.2 ? x.price + 2 : x.price, currency: "GBP", merchant: r() < 0.7 ? "Fernbrook Coffee" : "Bean Basket", url: `https://www.fernbrook.example/products/${x.sku.toLowerCase()}` })) : [],
-    ads: shop && engine === "chatgpt" && r() < 0.3 ? [{ title: "Fresh coffee, first bag half price", snippet: "Roasted this week. Cancel any time.", url: "https://www.brightbean.example/offer", advertiser: "Brightbean" }] : [],
+    products:
+      shop && engine === "chatgpt"
+        ? WORLD.products
+            .filter(() => r() < 0.4)
+            .map((x) => ({
+              title: x.title,
+              price: r() < 0.2 ? x.price + 2 : x.price,
+              currency: "GBP",
+              merchant: r() < 0.7 ? "Fernbrook Coffee" : "Bean Basket",
+              url: `https://www.fernbrook.example/products/${x.sku.toLowerCase()}`,
+            }))
+        : [],
+    ads:
+      shop && engine === "chatgpt" && r() < 0.3
+        ? [{ title: "Fresh coffee, first bag half price", snippet: "Roasted this week. Cancel any time.", url: "https://www.brightbean.example/offer", advertiser: "Brightbean" }]
+        : [],
     places: /near me|in (leeds|london|manchester)/.test(p) ? [{ title: "Fernbrook Coffee Bar", address: "1 Example Street", url: "https://www.fernbrook.example/bar", rating: 4.6 }] : [],
     shown: engine !== "ai_overviews" || r() < 0.8,
   };

@@ -6,8 +6,9 @@ import plans from "@config/plans.json";
 import providers from "@config/providers.json";
 import referrers from "@config/referrers.json";
 import scoring from "@config/scoring.json";
+import sources from "@config/sources.json";
 
-export { bots, engines, llm, locations, plans, providers, referrers, scoring };
+export { bots, engines, llm, locations, plans, providers, referrers, scoring, sources };
 
 export type PlanId = keyof typeof plans.plans;
 export type Plan = {

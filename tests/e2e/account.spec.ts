@@ -60,7 +60,7 @@ test("an invited client joins, sees only their project and cannot open someone e
   await expect(page.getByText(`Invitation sent to ${guest}`)).toBeVisible();
   const link = linkIn(await mailTo(guest, /Join Agency Brand/), "/invite/");
   await page.goto("/start");
-  const projectUrl = page.url();
+  const projectUrl = page.url().replace(/\/setup$/, "");
 
   const other = await (await browser.newContext()).newPage();
   await signUp(other, guest, `/signup?next=${encodeURIComponent(new URL(link).pathname)}`);

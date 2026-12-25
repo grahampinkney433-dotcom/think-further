@@ -7,7 +7,11 @@ const decode = (raw: string): { headers: string; body: string } => {
   const split = raw.indexOf("\r\n\r\n");
   const headers = raw.slice(0, split);
   let body = raw.slice(split + 4);
-  if (/quoted-printable/i.test(raw)) body = Buffer.from(body.replace(/=\r\n/g, "").replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(Number.parseInt(h, 16))), "latin1").toString("utf8");
+  if (/quoted-printable/i.test(raw))
+    body = Buffer.from(
+      body.replace(/=\r\n/g, "").replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(Number.parseInt(h, 16))),
+      "latin1",
+    ).toString("utf8");
   return { headers, body };
 };
 /** Just enough SMTP to receive the auth server's emails. */

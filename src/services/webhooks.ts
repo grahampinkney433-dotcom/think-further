@@ -4,7 +4,8 @@ import { notFound, UserError } from "@/lib/errors";
 import { safeFetch } from "@/lib/net";
 import { assertAdmin, assertCanWrite, audit, type OrgCtx, read } from "./context";
 
-export const endpoints = (ctx: OrgCtx) => read(ctx, (tx) => tx`select id, kind, url_hint, created_at, disabled_at, failures from webhook_endpoints where organisation_id = ${ctx.organisationId} order by created_at`);
+export const endpoints = (ctx: OrgCtx) =>
+  read(ctx, (tx) => tx`select id, kind, url_hint, created_at, disabled_at, failures from webhook_endpoints where organisation_id = ${ctx.organisationId} order by created_at`);
 
 export async function addEndpoint(ctx: OrgCtx, input: { kind: "webhook" | "slack"; url: string }): Promise<string | null> {
   assertAdmin(ctx);
@@ -30,7 +31,10 @@ export async function removeEndpoint(ctx: OrgCtx, id: string): Promise<void> {
 
 /** Signed like this so a receiver can check it: `t=<seconds>,v1=<HMAC-SHA256 of "seconds.body">`. */
 export async function deliver(endpoint: Row, event: { type: string; title: string; detail: string; link?: string | null; data?: unknown }): Promise<{ ok: boolean; status: number }> {
-  const body = endpoint.kind === "slack" ? JSON.stringify({ text: `*${event.title}*\n${event.detail}${event.link ? `\n<${event.link}|Open in Alugence>` : ""}` }) : JSON.stringify({ ...event, sent_at: new Date().toISOString() });
+  const body =
+    endpoint.kind === "slack"
+      ? JSON.stringify({ text: `*${event.title}*\n${event.detail}${event.link ? `\n<${event.link}|Open in Alugence>` : ""}` })
+      : JSON.stringify({ ...event, sent_at: new Date().toISOString() });
   const t = Math.floor(Date.now() / 1000);
   const headers: Record<string, string> = { "content-type": "application/json" };
   if (endpoint.secret_enc) headers["alugence-signature"] = `t=${t},v1=${hmac(open(endpoint.secret_enc), `${t}.${body}`)}`;

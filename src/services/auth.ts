@@ -17,7 +17,11 @@ export const currentUser = cache(async (): Promise<CurrentUser | null> => {
   const name = (u.user_metadata?.full_name ?? u.user_metadata?.name ?? null) as string | null;
   const [p] = await db()`insert into profiles (id, email, name) values (${u.id}, ${email}, ${name})
     on conflict (id) do update set email = excluded.email returning name, home_role, is_platform_admin`;
-  const admins = (optional("PLATFORM_ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((e) => e.trim()).filter(Boolean);
+  const admins = (optional("PLATFORM_ADMIN_EMAILS") ?? "")
+    .toLowerCase()
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
   return { id: u.id, email, name: p.name, homeRole: p.home_role, sso: String(u.app_metadata?.provider ?? "").startsWith("sso"), isPlatformAdmin: p.is_platform_admin || admins.includes(email) };
 });
 
@@ -61,9 +65,12 @@ export const isUuid = (v: string): boolean => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]
 
 export type Workspace = { id: string; name: string; role: string; is_demo: boolean; projects: { id: string; name: string; domain: string; kind: string }[] };
 export const workspacesOf = cache(async (userId: string): Promise<Workspace[]> => {
-  const rows = await asUser(userId, (tx) => tx`select o.id, o.name, o.is_demo, m.role,
+  const rows = await asUser(
+    userId,
+    (tx) => tx`select o.id, o.name, o.is_demo, coalesce(m.role, 'viewer') as role,
       coalesce((select json_agg(json_build_object('id', p.id, 'name', p.name, 'domain', p.domain, 'kind', p.kind) order by p.created_at) from projects p where p.organisation_id = o.id and p.archived_at is null), '[]') as projects
-    from organisations o join members m on m.organisation_id = o.id and m.user_id = ${userId} order by o.is_demo, o.created_at`);
+    from organisations o left join members m on m.organisation_id = o.id and m.user_id = ${userId} where m.id is not null or o.is_demo order by o.is_demo, o.created_at`,
+  );
   return rows as unknown as Workspace[];
 });
 export async function updateProfile(userId: string, input: { name: string; homeRole: string }): Promise<void> {

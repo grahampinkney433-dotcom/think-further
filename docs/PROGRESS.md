@@ -27,3 +27,19 @@ What works, what does not, and the test results at each phase gate. Cost figures
 
 **Tests:** 37 unit, 23 database, 5 browser. **Found and fixed:** people who accepted an invitation were sent back to it; hidden tooltips made pages scroll sideways.
 **Cost against model:** nothing measured, because no paid calls were made.
+
+## Phase 2: tracking and visibility
+
+**Works**
+- Daily checks on ChatGPT, Gemini, Google AI Overviews and AI Mode, and weekly on Perplexity, through the cheaper standard queue. Every answer is stored in full with its links, products, ads, places and searches.
+- The free public check, which follows a visitor through sign-up into their new workspace.
+- Set-up that reads the customer's home page and suggests competitors and prompts, with a first answer within a minute on test data.
+- Visibility, Prompts, Sources, Answers and Settings screens, in light, dark and phone sizes.
+- A demo workspace with 120 days of made-up data, built in about 15 seconds by `npm run db:seed-demo`.
+
+**Not proven yet**
+- No real engine answer has been collected, because there is no DataForSEO account. The adapters are written from its docs and tested against a stand-in.
+- The spec's gate tests on 100 hand-labelled real answers and three days of live tracking need that account. They are listed in `NEEDS_GRAHAM.md`.
+
+**Found and fixed:** the first page after set-up could load before any check existed and look broken; phone charts had unreadably small labels; extra checks were counted in daily rates.
+**Cost against model:** nothing measured, because no paid calls were made.

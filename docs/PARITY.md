@@ -2,7 +2,7 @@
 
 Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
 
-**0 done, 0 blocked, 0 in progress, 76 to do.**
+**21 done, 0 blocked, 0 in progress, 55 to do.**
 
 - **done**: works end to end on data that does not need an outside account, with a passing test.
 - **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
@@ -11,20 +11,20 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 
 | ID | Feature | Seen in | Status | Built in | Proved by | Note |
 |---|---|---|---|---|---|---|
-| P01 | Scheduled prompt tracking across engines, daily or weekly | All | todo |  |  |  |
-| P02 | Engines from section 3, chosen per project | All | todo |  |  |  |
-| P03 | Country, region and language targeting; local (city-level) tracking | Peec, Profound, ZipTie | todo |  |  |  |
-| P04 | Full stored answer with history, highlighted mentions and a diff between runs | ZipTie, Surfer | todo |  |  |  |
-| P05 | Downloadable answer snapshot image rendered from the stored answer, labelled as a render | ZipTie | todo |  |  |  |
-| P06 | Topics, tags, categories, branded/non-branded and intent classification, funnel stage | Peec, ZipTie | todo |  |  |  |
-| P07 | Bulk import (CSV, paste), bulk edit, pause, archive | Peec, Scrunch | todo |  |  |  |
-| P08 | Sub-brands, product lines and multiple owned domains | Peec, Semrush Enterprise AIO | todo |  |  |  |
-| P09 | On-demand re-check | Market standard | todo |  |  |  |
-| P10 | Anonymous public snapshot check for lead generation | Searchable, Semrush | todo |  |  |  |
-| P11 | Visibility score, mention rate, share of voice, position, trends | All | todo |  |  |  |
-| P12 | Sentiment with evidence | Peec, Otterly, Surfer, Semrush | todo |  |  |  |
-| P13 | Unlimited competitors, auto-suggested, with benchmark and head-to-head views | Peec, Adobe, Semrush | todo |  |  |  |
-| P14 | Composite per-prompt priority score | ZipTie | todo |  |  |  |
+| P01 | Scheduled prompt tracking across engines, daily or weekly | All | done | `src/services/tracking.ts`<br>`src/jobs/index.ts` | `tests/db/tracking.test.ts` | Runs hourly and only creates what is missing. Tested on recorded-style answers |
+| P02 | Engines from section 3, chosen per project | All | done | `src/lib/config.ts`<br>`config/engines.json`<br>`src/providers/answers/index.ts` | `tests/db/tracking.test.ts` | Engines without a compliant route are shown as unavailable |
+| P03 | Country, region and language targeting; local (city-level) tracking | Peec, Profound, ZipTie | done | `src/services/prompts.ts` | `tests/db/services.test.ts` |  |
+| P04 | Full stored answer with history, highlighted mentions and a diff between runs | ZipTie, Surfer | done | `src/services/answers.ts`<br>`src/components/answer-text.tsx` | `tests/db/services.test.ts`<br>`tests/e2e/tracking.spec.ts` |  |
+| P05 | Downloadable answer snapshot image rendered from the stored answer, labelled as a render | ZipTie | done | `src/app/api/answers/[answerId]/image/route.tsx` | `tests/e2e/tracking.spec.ts` |  |
+| P06 | Topics, tags, categories, branded/non-branded and intent classification, funnel stage | Peec, ZipTie | done | `src/lib/classify.ts`<br>`src/services/prompts.ts` | `tests/db/services.test.ts`<br>`tests/unit/extract.test.ts` |  |
+| P07 | Bulk import (CSV, paste), bulk edit, pause, archive | Peec, Scrunch | done | `src/services/prompts.ts`<br>`src/lib/csv.ts` | `tests/db/services.test.ts` |  |
+| P08 | Sub-brands, product lines and multiple owned domains | Peec, Semrush Enterprise AIO | done | `src/services/brands.ts`<br>`src/lib/extract.ts` | `tests/db/services.test.ts`<br>`tests/unit/extract.test.ts` |  |
+| P09 | On-demand re-check | Market standard | done | `src/services/tracking.ts` | `tests/db/tracking.test.ts` | Uses action credits |
+| P10 | Anonymous public snapshot check for lead generation | Searchable, Semrush | done | `src/services/snapshots.ts`<br>`src/app/api/v1/snapshots/route.ts` | `tests/db/services.test.ts`<br>`tests/e2e/tracking.spec.ts` |  |
+| P11 | Visibility score, mention rate, share of voice, position, trends | All | done | `src/lib/metrics.ts`<br>`src/services/measure.ts` | `tests/unit/metrics.test.ts`<br>`tests/db/services.test.ts` |  |
+| P12 | Sentiment with evidence | Peec, Otterly, Surfer, Semrush | done | `src/services/analysis.ts` | `tests/db/tracking.test.ts` | A judgement without an exact quote is thrown away |
+| P13 | Unlimited competitors, auto-suggested, with benchmark and head-to-head views | Peec, Adobe, Semrush | done | `src/services/brands.ts`<br>`src/app/p/[projectId]/visibility/page.tsx` | `tests/db/services.test.ts` |  |
+| P14 | Composite per-prompt priority score | ZipTie | done | `src/lib/metrics.ts`<br>`src/services/measure.ts` | `tests/unit/metrics.test.ts` |  |
 | P15 | Brand perception: attributes AI associates with the brand, custom attributes | Peec, Semrush | todo |  |  |  |
 | P16 | Objections AI raises about the brand | Peec | todo |  |  |  |
 | P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | todo |  |  |  |
@@ -32,12 +32,12 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | todo |  |  |  |
 | P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | todo |  |  |  |
 | P21 | Research any brand or topic without setup, using a licensed mentions database | Ahrefs, Semrush | todo |  |  |  |
-| P22 | Prompt suggestions from URL, keywords, Search Console and competitors | ZipTie, Adobe, Peec | todo |  |  |  |
+| P22 | Prompt suggestions from URL, keywords, Search Console and competitors | ZipTie, Adobe, Peec | done | `src/services/prompts.ts` | `tests/db/services.test.ts` | Search Console suggestions need a connected account |
 | P23 | Personas applied to prompts | Peec, Scrunch, Bluefish | todo |  |  |  |
 | P24 | Query fan-out: the sub-queries engines run, with coverage per sub-query | Surfer, Peec, Semrush Enterprise AIO | todo |  |  |  |
-| P25 | Domain-, subdomain- and URL-level citation analytics, citation share | All | todo |  |  |  |
-| P26 | Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace | Peec | todo |  |  |  |
-| P27 | Mention gap and citation gap versus competitors | Surfer, Peec, Ahrefs | todo |  |  |  |
+| P25 | Domain-, subdomain- and URL-level citation analytics, citation share | All | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
+| P26 | Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace | Peec | done | `src/lib/extract.ts`<br>`config/sources.json` | `tests/unit/extract.test.ts` |  |
+| P27 | Mention gap and citation gap versus competitors | Surfer, Peec, Ahrefs | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
 | P28 | Outreach list from gap sources, with status tracking and draft pitches | Market extension | todo |  |  |  |
 | P29 | YouTube, Reddit and TikTok brand-mention monitoring | Ahrefs | todo |  |  |  |
 | P30 | Search demand and web mentions alongside AI visibility | Ahrefs, Semrush | todo |  |  |  |
@@ -70,9 +70,9 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | todo |  |  |  |
 | P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | todo |  |  |  |
 | P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | todo |  |  |  |
-| P60 | Local business and map cards shown in answers | Peec | todo |  |  |  |
-| P61 | Answer feature flags (shopping, ads, maps, tables) with filters | Peec | todo |  |  |  |
-| P62 | Disambiguation for brand names that are also ordinary words | Ahrefs | todo |  |  |  |
+| P60 | Local business and map cards shown in answers | Peec | done | `src/services/analysis.ts`<br>`src/app/p/[projectId]/answers/[answerId]/page.tsx` | `tests/db/tracking.test.ts` |  |
+| P61 | Answer feature flags (shopping, ads, maps, tables) with filters | Peec | done | `src/services/analysis.ts`<br>`src/services/answers.ts` | `tests/db/tracking.test.ts` |  |
+| P62 | Disambiguation for brand names that are also ordinary words | Ahrefs | done | `src/lib/extract.ts` | `tests/unit/extract.test.ts` |  |
 | P63 | Agent routines on a schedule that deliver a finished report | Peec | todo |  |  |  |
 | P64 | Human review step and team activity view | Profound | todo |  |  |  |
 | P65 | Agency pitch workspace for a prospect | Searchable, AthenaHQ | todo |  |  |  |

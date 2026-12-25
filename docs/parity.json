@@ -3,126 +3,198 @@
   "id": "P01",
   "feature": "Scheduled prompt tracking across engines, daily or weekly",
   "seenIn": "All",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/tracking.ts",
+   "src/jobs/index.ts"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
+  "note": "Runs hourly and only creates what is missing. Tested on recorded-style answers"
  },
  {
   "id": "P02",
   "feature": "Engines from section 3, chosen per project",
   "seenIn": "All",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/lib/config.ts",
+   "config/engines.json",
+   "src/providers/answers/index.ts"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
+  "note": "Engines without a compliant route are shown as unavailable"
  },
  {
   "id": "P03",
   "feature": "Country, region and language targeting; local (city-level) tracking",
   "seenIn": "Peec, Profound, ZipTie",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/prompts.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P04",
   "feature": "Full stored answer with history, highlighted mentions and a diff between runs",
   "seenIn": "ZipTie, Surfer",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/answers.ts",
+   "src/components/answer-text.tsx"
+  ],
+  "tests": [
+   "tests/db/services.test.ts",
+   "tests/e2e/tracking.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P05",
   "feature": "Downloadable answer snapshot image rendered from the stored answer, labelled as a render",
   "seenIn": "ZipTie",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/app/api/answers/[answerId]/image/route.tsx"
+  ],
+  "tests": [
+   "tests/e2e/tracking.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P06",
   "feature": "Topics, tags, categories, branded/non-branded and intent classification, funnel stage",
   "seenIn": "Peec, ZipTie",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/classify.ts",
+   "src/services/prompts.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts",
+   "tests/unit/extract.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P07",
   "feature": "Bulk import (CSV, paste), bulk edit, pause, archive",
   "seenIn": "Peec, Scrunch",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/prompts.ts",
+   "src/lib/csv.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P08",
   "feature": "Sub-brands, product lines and multiple owned domains",
   "seenIn": "Peec, Semrush Enterprise AIO",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/brands.ts",
+   "src/lib/extract.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts",
+   "tests/unit/extract.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P09",
   "feature": "On-demand re-check",
   "seenIn": "Market standard",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/tracking.ts"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
+  "note": "Uses action credits"
  },
  {
   "id": "P10",
   "feature": "Anonymous public snapshot check for lead generation",
   "seenIn": "Searchable, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/snapshots.ts",
+   "src/app/api/v1/snapshots/route.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts",
+   "tests/e2e/tracking.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P11",
   "feature": "Visibility score, mention rate, share of voice, position, trends",
   "seenIn": "All",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/metrics.ts",
+   "src/services/measure.ts"
+  ],
+  "tests": [
+   "tests/unit/metrics.test.ts",
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P12",
   "feature": "Sentiment with evidence",
   "seenIn": "Peec, Otterly, Surfer, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/analysis.ts"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
+  "note": "A judgement without an exact quote is thrown away"
  },
  {
   "id": "P13",
   "feature": "Unlimited competitors, auto-suggested, with benchmark and head-to-head views",
   "seenIn": "Peec, Adobe, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/brands.ts",
+   "src/app/p/[projectId]/visibility/page.tsx"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P14",
   "feature": "Composite per-prompt priority score",
   "seenIn": "ZipTie",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/metrics.ts",
+   "src/services/measure.ts"
+  ],
+  "tests": [
+   "tests/unit/metrics.test.ts"
+  ],
   "note": ""
  },
  {
@@ -192,10 +264,14 @@
   "id": "P22",
   "feature": "Prompt suggestions from URL, keywords, Search Console and competitors",
   "seenIn": "ZipTie, Adobe, Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/prompts.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
+  "note": "Search Console suggestions need a connected account"
  },
  {
   "id": "P23",
@@ -219,27 +295,40 @@
   "id": "P25",
   "feature": "Domain-, subdomain- and URL-level citation analytics, citation share",
   "seenIn": "All",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/sources.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P26",
   "feature": "Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/extract.ts",
+   "config/sources.json"
+  ],
+  "tests": [
+   "tests/unit/extract.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P27",
   "feature": "Mention gap and citation gap versus competitors",
   "seenIn": "Surfer, Peec, Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/sources.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
   "note": ""
  },
  {
@@ -534,27 +623,41 @@
   "id": "P60",
   "feature": "Local business and map cards shown in answers",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/analysis.ts",
+   "src/app/p/[projectId]/answers/[answerId]/page.tsx"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P61",
   "feature": "Answer feature flags (shopping, ads, maps, tables) with filters",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/analysis.ts",
+   "src/services/answers.ts"
+  ],
+  "tests": [
+   "tests/db/tracking.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P62",
   "feature": "Disambiguation for brand names that are also ordinary words",
   "seenIn": "Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/lib/extract.ts"
+  ],
+  "tests": [
+   "tests/unit/extract.test.ts"
+  ],
   "note": ""
  },
  {

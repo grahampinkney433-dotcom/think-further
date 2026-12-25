@@ -25,8 +25,7 @@ if (process.argv.includes("--check")) {
   const starter = planEconomics("starter");
   const errors: string[] = [];
   if ((starter.margin ?? 0) < plans.minStarterMargin) errors.push(`Starter margin ${starter.margin} is below ${plans.minStarterMargin}`);
-  for (const e of allEconomics())
-    if (e.worstCaseExclFees > e.capUsd) errors.push(`${e.plan}: a fully spent allowance costs ${usd(e.worstCaseExclFees)}, above the ${usd(e.capUsd)} cap`);
+  for (const e of allEconomics()) if (e.worstCaseExclFees > e.capUsd) errors.push(`${e.plan}: a fully spent allowance costs ${usd(e.worstCaseExclFees)}, above the ${usd(e.capUsd)} cap`);
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);

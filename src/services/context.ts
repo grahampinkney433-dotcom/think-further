@@ -18,9 +18,11 @@ async function subscriptionOf(organisationId: string): Promise<{ org: Row; acces
 export async function orgContext(userId: string, organisationId: string): Promise<OrgCtx> {
   const session: Session = { kind: "user", userId };
   const [member] = await withSession(session, (tx) => tx`select role from members where organisation_id = ${organisationId} and user_id = ${userId}`);
-  const found = member && (await subscriptionOf(organisationId));
-  if (!found) throw notFound("That workspace");
-  return { session, organisationId, organisation: found.org, userId, role: member.role, access: found.access, actor: "user" };
+  const found = await subscriptionOf(organisationId);
+  // Anyone signed in may look round the demo. Nobody can change it.
+  const role: Role | undefined = member?.role ?? (found?.org.is_demo ? "viewer" : undefined);
+  if (!found || !role) throw notFound("That workspace");
+  return { session, organisationId, organisation: found.org, userId, role, access: found.access, actor: "user" };
 }
 
 export async function projectContext(userId: string, projectId: string): Promise<Ctx> {

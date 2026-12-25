@@ -16,7 +16,11 @@ export default async function Signup({ searchParams }: { searchParams: SearchPar
   return (
     <>
       <h1 className="mb-2 text-3xl">Create your account</h1>
-      <p className="mb-6 text-muted">{snapshot ? "Your full snapshot is waiting. Confirm your email to see it." : "Your 7-day free trial starts when you add a card. We tell you the date and amount of the first payment before you agree."}</p>
+      <p className="mb-6 text-muted">
+        {snapshot
+          ? "Your full snapshot is waiting. Confirm your email to see it."
+          : "Your 7-day free trial starts when you add a card. We tell you the date and amount of the first payment before you agree."}
+      </p>
       <ActionForm action={signUp} className="space-y-4">
         <input type="hidden" name="next" value={next} />
         <Field label="Your name" name="name">

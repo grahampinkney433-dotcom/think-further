@@ -35,9 +35,7 @@ export function accessFor(sub: SubscriptionState | null, now = Date.now(), isDem
     case "trialing": {
       const ends = ms(sub.trial_ends_at);
       // A day's slack covers a late webhook at the moment the trial converts.
-      return ends !== null && now < ends + DAY
-        ? make("full", "trial", null)
-        : make("read_only", "trial", "Your trial has ended and we have not had confirmation of payment.");
+      return ends !== null && now < ends + DAY ? make("full", "trial", null) : make("read_only", "trial", "Your trial has ended and we have not had confirmation of payment.");
     }
     case "active":
       return make("full", paidPlan, null);

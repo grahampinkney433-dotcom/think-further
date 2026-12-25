@@ -36,7 +36,11 @@ function parseForm(body: string): Obj {
 export async function sendWebhook(type: string, object: Obj, opts: { id?: string; created?: number; secret?: string; appUrl?: string } = {}): Promise<Response> {
   const payload = JSON.stringify({ id: opts.id ?? id("evt"), object: "event", type, created: opts.created ?? now(), api_version: "2026-12-16.endive", data: { object } });
   const signature = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret: opts.secret ?? WEBHOOK_SECRET });
-  return fetch(`${opts.appUrl ?? process.env.APP_URL ?? "http://localhost:3000"}/api/webhooks/stripe`, { method: "POST", body: payload, headers: { "stripe-signature": signature, "content-type": "application/json" } });
+  return fetch(`${opts.appUrl ?? process.env.APP_URL ?? "http://localhost:3000"}/api/webhooks/stripe`, {
+    method: "POST",
+    body: payload,
+    headers: { "stripe-signature": signature, "content-type": "application/json" },
+  });
 }
 
 export function subscriptionObject(input: { customer: string; lookup: string; metadata?: Obj; trialDays?: number; fingerprint?: string; id?: string }): Obj {
@@ -45,8 +49,17 @@ export function subscriptionObject(input: { customer: string; lookup: string; me
   const start = now();
   const end = start + (input.trialDays ? input.trialDays * DAY : 30 * DAY);
   const sub = {
-    id: input.id ?? id("sub"), object: "subscription", customer: input.customer, status: input.trialDays ? "trialing" : "active", metadata: input.metadata ?? {},
-    trial_end: input.trialDays ? end : null, cancel_at_period_end: false, cancel_at: null, canceled_at: null, ended_at: null, default_payment_method: pm.id,
+    id: input.id ?? id("sub"),
+    object: "subscription",
+    customer: input.customer,
+    status: input.trialDays ? "trialing" : "active",
+    metadata: input.metadata ?? {},
+    trial_end: input.trialDays ? end : null,
+    cancel_at_period_end: false,
+    cancel_at: null,
+    canceled_at: null,
+    ended_at: null,
+    default_payment_method: pm.id,
     items: list([{ id: id("si"), object: "subscription_item", current_period_start: start, current_period_end: end, price: priceFor(input.lookup) }]),
   };
   state.subs.set(sub.id, sub);
@@ -71,7 +84,8 @@ export async function moveSubscription(subId: string, to: "active" | "past_due" 
 export const subscriptionsOf = (customer: string): Obj[] => [...state.subs.values()].filter((s) => s.customer === customer);
 export const allSubscriptions = (): Obj[] => [...state.subs.values()];
 
-const page = (title: string, body: string) => `<!doctype html><html lang="en"><title>${title}</title><body><h1>${title}</h1><p>This stands in for Stripe on a developer's machine. No money moves.</p>${body}`;
+const page = (title: string, body: string) =>
+  `<!doctype html><html lang="en"><title>${title}</title><body><h1>${title}</h1><p>This stands in for Stripe on a developer's machine. No money moves.</p>${body}`;
 
 export async function handleStripe(req: IncomingMessage, res: ServerResponse, url: URL, body: string, self: string): Promise<boolean> {
   const send = (status: number, o: unknown) => {
@@ -116,13 +130,26 @@ export async function handleStripe(req: IncomingMessage, res: ServerResponse, ur
     const expand = url.search.includes("default_payment_method") || body.includes("default_payment_method");
     return send(200, expand ? { ...sub, default_payment_method: state.pms.get(sub.default_payment_method) } : sub);
   }
-  if (path === "/v1/billing_portal/sessions" && post) return send(200, { id: id("bps"), object: "billing_portal.session", url: `${self}/stripe/portal/${form.customer}?return=${encodeURIComponent(form.return_url)}` });
+  if (path === "/v1/billing_portal/sessions" && post)
+    return send(200, { id: id("bps"), object: "billing_portal.session", url: `${self}/stripe/portal/${form.customer}?return=${encodeURIComponent(form.return_url)}` });
   if (path.startsWith("/stripe/checkout/")) {
     const s = state.sessions.get(last);
     if (!s) return send(404, {});
     const lookup = String(s.form.line_items[0].price).replace("price_", "");
-    if (!post) return html(page("Test checkout", `<p>Plan: ${lookup}. Trial days: ${s.form.subscription_data?.trial_period_days ?? 0}</p><p id="terms">${s.form.custom_text?.submit?.message ?? ""}</p><form method="post"><label>Card <input name="card" value="card-${s.customer}"></label><button>Start</button></form>`));
-    const sub = subscriptionObject({ customer: s.customer, lookup, metadata: s.form.subscription_data?.metadata, trialDays: Number(s.form.subscription_data?.trial_period_days ?? 0), fingerprint: String(form.card) });
+    if (!post)
+      return html(
+        page(
+          "Test checkout",
+          `<p>Plan: ${lookup}. Trial days: ${s.form.subscription_data?.trial_period_days ?? 0}</p><p id="terms">${s.form.custom_text?.submit?.message ?? ""}</p><form method="post"><label>Card <input name="card" value="card-${s.customer}"></label><button>Start</button></form>`,
+        ),
+      );
+    const sub = subscriptionObject({
+      customer: s.customer,
+      lookup,
+      metadata: s.form.subscription_data?.metadata,
+      trialDays: Number(s.form.subscription_data?.trial_period_days ?? 0),
+      fingerprint: String(form.card),
+    });
     s.status = "complete";
     await sendWebhook("customer.subscription.created", sub);
     await sendWebhook("checkout.session.completed", { id: s.id, object: "checkout.session", mode: "subscription", customer: s.customer, subscription: sub.id });

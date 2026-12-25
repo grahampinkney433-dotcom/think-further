@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { closeDb, db } from "@/lib/db";
 import { write } from "@/services/context";
-import { assertPromptQuota, refundCredits, reserveSpend, spendCredits, useMetered, usage, withCredits } from "@/services/quota";
+import { assertPromptQuota, refundCredits, reserveSpend, spendCredits, usage, useMetered, withCredits } from "@/services/quota";
 import { makeTenant, refresh, type Tenant } from "./helpers";
 
 let t: Tenant;

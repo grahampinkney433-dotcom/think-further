@@ -16,7 +16,14 @@ export async function act(fn: () => Promise<FormState | undefined>, ok = "Saved.
 }
 export const str = (f: FormData, k: string): string => String(f.get(k) ?? "").trim();
 export const strs = (f: FormData, k: string): string[] => f.getAll(k).map(String).filter(Boolean);
-export const lines = (v: string): string[] => [...new Set(v.split(/[\n,]/).map((x) => x.trim()).filter(Boolean))];
+export const lines = (v: string): string[] => [
+  ...new Set(
+    v
+      .split(/[\n,]/)
+      .map((x) => x.trim())
+      .filter(Boolean),
+  ),
+];
 export const num = (f: FormData, k: string): number | null => {
   const v = str(f, k).replace(/[£$€,%\s]/g, "");
   return v === "" || Number.isNaN(Number(v)) ? null : Number(v);

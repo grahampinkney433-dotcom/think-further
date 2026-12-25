@@ -28,3 +28,12 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 22 | Owners can still use a password when single sign-on is required | A broken identity provider would otherwise lock everyone out | Yes |
 | 23 | Sign-in, sign-up and data access all run on the server | The browser never holds a Supabase key or session it can use to reach data directly | Yes |
 | 24 | Playwright is pinned to 1.63.0 | It matches the browser already installed in the build environment | Yes |
+| 25 | Position and sentiment count towards the Alugence Score in proportion to how often the brand is named | Without this, a brand named once, first and warmly, would outscore one named often | Yes |
+| 26 | Parts of the score with no data are left out and the other weights scaled up | Counting missing data as zero would be a made-up number | Yes |
+| 27 | Charts plot the seven days up to each point | One day of answers is too few to separate change from noise | Yes |
+| 28 | Only scheduled checks count towards rates | Otherwise re-checking a prompt you are worried about would skew your own figures | Yes |
+| 29 | Claude, Grok and similar engines run weekly, only for prompts that name them, and use credits | They cost several times more per answer than the core engines | Yes |
+| 30 | Prompts from personas, reviews, support tickets, transcripts and CRMs are never shared between customers | The wording itself could reveal something private | No |
+| 31 | An unanswered model refusal is not retried and shows as "could not analyse" | Retrying costs money for the same result | Yes |
+| 32 | Anyone signed in can look at one shared demo workspace, and nobody can change it | It lets people see a full account before their own data arrives. Every page carries a "made up" banner | Yes |
+| 33 | A rival is suggested when it appears word for word in at least 15% of a sample of recent answers, and in three or more | Fewer would fill the list with one-off names | Yes |

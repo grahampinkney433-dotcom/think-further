@@ -44,12 +44,16 @@ export async function updateSso(ctx: OrgCtx, input: { domain: string | null; req
 }
 
 // ---------- projects ----------
-export async function createProject(ctx: OrgCtx, input: { name: string; domain: string; country: string; language: string; industry?: string | null; kind?: "client" | "pitch"; brandName?: string }): Promise<string> {
+export async function createProject(
+  ctx: OrgCtx,
+  input: { name: string; domain: string; country: string; language: string; industry?: string | null; kind?: "client" | "pitch"; brandName?: string },
+): Promise<string> {
   // A new workspace may set up its first project before the trial starts, so the snapshot has somewhere to live.
   const [{ count }] = await db()`select count(*) as count from projects where organisation_id = ${ctx.organisationId} and archived_at is null`;
   if (Number(count) > 0) assertCanWrite(ctx);
   assertAdmin(ctx);
-  if (Number(count) >= ctx.access.plan.projects) throw quotaReached(`The ${ctx.access.plan.name} plan covers ${ctx.access.plan.projects} project${ctx.access.plan.projects === 1 ? "" : "s"}. Archive one, or move to a bigger plan.`);
+  if (Number(count) >= ctx.access.plan.projects)
+    throw quotaReached(`The ${ctx.access.plan.name} plan covers ${ctx.access.plan.projects} project${ctx.access.plan.projects === 1 ? "" : "s"}. Archive one, or move to a bigger plan.`);
   const domain = domainOf(input.domain);
   if (!domain) throw new UserError("Enter a website address like example.com.");
   const id = await asService(async (tx) => {
@@ -65,7 +69,10 @@ export async function createProject(ctx: OrgCtx, input: { name: string; domain: 
   await audit(ctx, "project.created", domain);
   return id;
 }
-export async function updateProject(ctx: Ctx, input: Partial<{ name: string; country: string; language: string; industry: string | null; engines: string[]; score_weights: Row | null; benchmark_opt_in: boolean; timezone: string }>): Promise<void> {
+export async function updateProject(
+  ctx: Ctx,
+  input: Partial<{ name: string; country: string; language: string; industry: string | null; engines: string[]; score_weights: Row | null; benchmark_opt_in: boolean; timezone: string }>,
+): Promise<void> {
   const values = Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined));
   if (!Object.keys(values).length) return;
   await write(ctx, (tx) => tx`update projects set ${tx({ ...values, ...(values.score_weights ? { score_weights: tx.json(values.score_weights as never) } : {}) } as Row)} where id = ${ctx.projectId}`);
@@ -82,9 +89,16 @@ export const ROLES = ["owner", "admin", "editor", "viewer", "client"] as const;
 export const ROLE_LABELS: Record<string, string> = { owner: "Owner", admin: "Admin", editor: "Editor", viewer: "Viewer", client: "Client (view only, chosen projects)" };
 
 export const members = (ctx: OrgCtx) =>
-  read({ ...ctx, access: { ...ctx.access, level: "full" } }, (tx) => tx`select m.id, m.role, m.project_ids, m.user_id, m.created_at, p.email, p.name from members m join profiles p on p.id = m.user_id where m.organisation_id = ${ctx.organisationId} order by m.created_at`);
+  read(
+    { ...ctx, access: { ...ctx.access, level: "full" } },
+    (tx) =>
+      tx`select m.id, m.role, m.project_ids, m.user_id, m.created_at, p.email, p.name from members m join profiles p on p.id = m.user_id where m.organisation_id = ${ctx.organisationId} order by m.created_at`,
+  );
 export const invites = (ctx: OrgCtx) =>
-  read({ ...ctx, access: { ...ctx.access, level: "full" } }, (tx) => tx`select id, email, role, expires_at from invites where organisation_id = ${ctx.organisationId} and accepted_at is null and expires_at > now() order by created_at desc`);
+  read(
+    { ...ctx, access: { ...ctx.access, level: "full" } },
+    (tx) => tx`select id, email, role, expires_at from invites where organisation_id = ${ctx.organisationId} and accepted_at is null and expires_at > now() order by created_at desc`,
+  );
 
 export async function invite(ctx: OrgCtx, input: { email: string; role: string; projectIds: string[] }): Promise<string> {
   assertAdmin(ctx);
@@ -101,14 +115,23 @@ export async function invite(ctx: OrgCtx, input: { email: string; role: string; 
   const [row] = await db()`insert into invites (organisation_id, email, role, project_ids, token_hash, invited_by) values
     (${ctx.organisationId}, ${email}, ${input.role}, ${input.role === "client" ? input.projectIds : null}, ${sha256(secret)}, ${ctx.userId}) returning id`;
   await sendEmail({
-    to: email, template: "invite", organisationId: ctx.organisationId, dedupeKey: `invite:${row.id}`, subject: `Join ${ctx.organisation.name} on Alugence`,
-    content: { heading: `Join ${ctx.organisation.name}`, intro: `You have been invited to see how AI assistants describe <strong>${esc(ctx.organisation.name)}</strong>. The invitation lasts 7 days.`, button: { label: "Accept invitation", url: appUrl(`/invite/${secret}`) } },
+    to: email,
+    template: "invite",
+    organisationId: ctx.organisationId,
+    dedupeKey: `invite:${row.id}`,
+    subject: `Join ${ctx.organisation.name} on Alugence`,
+    content: {
+      heading: `Join ${ctx.organisation.name}`,
+      intro: `You have been invited to see how AI assistants describe <strong>${esc(ctx.organisation.name)}</strong>. The invitation lasts 7 days.`,
+      button: { label: "Accept invitation", url: appUrl(`/invite/${secret}`) },
+    },
   });
   await audit(ctx, "member.invited", email, { role: input.role });
   return secret;
 }
 export async function inviteByToken(secret: string): Promise<Row | null> {
-  const [row] = await db()`select i.*, o.name as organisation from invites i join organisations o on o.id = i.organisation_id where token_hash = ${sha256(secret)} and accepted_at is null and expires_at > now()`;
+  const [row] =
+    await db()`select i.*, o.name as organisation from invites i join organisations o on o.id = i.organisation_id where token_hash = ${sha256(secret)} and accepted_at is null and expires_at > now()`;
   return row ?? null;
 }
 export async function acceptInvite(user: { id: string; email: string }, secret: string): Promise<string> {
@@ -133,7 +156,9 @@ export async function changeMember(ctx: OrgCtx, memberId: string, role: string |
   const unlocked = { ...ctx, access: { ...ctx.access, level: "full" as const } };
   try {
     await write(unlocked, async (tx) => {
-      const rows = role ? await tx`update members set role = ${role}, project_ids = null where id = ${memberId} and organisation_id = ${ctx.organisationId} returning id` : await tx`delete from members where id = ${memberId} and organisation_id = ${ctx.organisationId} returning id`;
+      const rows = role
+        ? await tx`update members set role = ${role}, project_ids = null where id = ${memberId} and organisation_id = ${ctx.organisationId} returning id`
+        : await tx`delete from members where id = ${memberId} and organisation_id = ${ctx.organisationId} returning id`;
       if (!rows.length) throw notFound("That person");
     });
   } catch (e) {
@@ -144,7 +169,11 @@ export async function changeMember(ctx: OrgCtx, memberId: string, role: string |
 }
 
 // ---------- API keys ----------
-export const apiKeys = (ctx: OrgCtx) => read(ctx, (tx) => tx`select id, name, prefix, scopes, project_ids, created_at, last_used_at from api_keys where organisation_id = ${ctx.organisationId} and revoked_at is null order by created_at desc`);
+export const apiKeys = (ctx: OrgCtx) =>
+  read(
+    ctx,
+    (tx) => tx`select id, name, prefix, scopes, project_ids, created_at, last_used_at from api_keys where organisation_id = ${ctx.organisationId} and revoked_at is null order by created_at desc`,
+  );
 export async function createApiKey(ctx: OrgCtx, input: { name: string; canWrite: boolean; projectIds: string[] | null }): Promise<string> {
   assertAdmin(ctx);
   assertCanWrite(ctx);
@@ -159,5 +188,6 @@ export async function revokeApiKey(ctx: OrgCtx, id: string): Promise<void> {
   await db()`update api_keys set revoked_at = now() where id = ${id} and organisation_id = ${ctx.organisationId}`;
   await audit(ctx, "api_key.revoked", id);
 }
-export const auditLog = (ctx: OrgCtx, limit = 200) => read(ctx, (tx) => tx`select a.*, p.email from audit_log a left join profiles p on p.id = a.user_id where a.organisation_id = ${ctx.organisationId} order by a.id desc limit ${limit}`);
+export const auditLog = (ctx: OrgCtx, limit = 200) =>
+  read(ctx, (tx) => tx`select a.*, p.email from audit_log a left join profiles p on p.id = a.user_id where a.organisation_id = ${ctx.organisationId} order by a.id desc limit ${limit}`);
 export { type CreditAction, PLAN_IDS };

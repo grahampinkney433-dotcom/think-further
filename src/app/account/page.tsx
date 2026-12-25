@@ -18,7 +18,16 @@ export default async function Account() {
               <Input name="name" defaultValue={user.name ?? ""} maxLength={120} />
             </Field>
             <Field label="Your role" name="homeRole" hint="Changes what your home page shows first.">
-              <Select name="homeRole" defaultValue={user.homeRole} options={[{ value: "owner", label: "Business owner" }, { value: "marketer", label: "Marketer" }, { value: "agency", label: "Agency or consultant" }, { value: "ecommerce", label: "Ecommerce manager" }]} />
+              <Select
+                name="homeRole"
+                defaultValue={user.homeRole}
+                options={[
+                  { value: "owner", label: "Business owner" },
+                  { value: "marketer", label: "Marketer" },
+                  { value: "agency", label: "Agency or consultant" },
+                  { value: "ecommerce", label: "Ecommerce manager" },
+                ]}
+              />
             </Field>
             <Submit>Save</Submit>
           </ActionForm>

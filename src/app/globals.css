@@ -1,71 +1,252 @@
 @import "tailwindcss";
 @import "../../brand/tokens.css";
 
-@font-face { font-family: "Space Grotesk"; src: url("../../brand/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Space Grotesk"; src: url("../../brand/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans"; src: url("../../brand/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans"; src: url("../../brand/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans"; src: url("../../brand/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url("../../brand/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../brand/fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../brand/fonts/space-grotesk-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../../brand/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../../brand/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../../brand/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../../brand/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 
 @layer base {
-  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-page font-sans text-text antialiased; font-size: 15px; line-height: 1.55; }
-  h1, h2, h3, h4 { @apply font-display font-semibold text-text; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
-  h3, h4 { @apply font-medium; }
-  a { text-underline-offset: 0.2em; }
-  button, summary, [role="button"] { cursor: pointer; }
-  button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
-  .on-ink :focus-visible { outline-color: var(--color-volt); }
-  ::selection { background: var(--color-indigo); color: var(--color-white); }
-  table { font-variant-numeric: tabular-nums; }
-  summary::-webkit-details-marker { display: none; }
-  summary { list-style: none; }
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-sans text-text antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-text;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    @apply font-medium;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-volt);
+  }
+  ::selection {
+    background: var(--color-indigo);
+    color: var(--color-white);
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary {
+    list-style: none;
+  }
 }
 @layer components {
-  .eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
-  .field { @apply w-full rounded-control border border-control bg-card px-3 py-2 text-text placeholder:text-muted; min-height: 40px; }
-  .prose-answer { @apply max-w-none; }
-  .prose-answer p, .prose-answer ul, .prose-answer ol, .prose-answer table { margin: 0 0 0.9em; }
-  .prose-answer ul { list-style: disc; padding-left: 1.3em; }
-  .prose-answer ol { list-style: decimal; padding-left: 1.5em; }
-  .prose-answer h1, .prose-answer h2, .prose-answer h3 { font-size: 1.1em; margin: 1.2em 0 0.4em; }
-  .prose-answer a { color: var(--link); text-decoration: underline; }
-  .prose-answer td, .prose-answer th { @apply border border-line px-2 py-1 text-left; }
-  .prose-answer mark { background: var(--beam-soft); color: var(--text); box-shadow: inset 0 -2px 0 var(--beam); padding: 0 2px; }
-  .prose-answer mark[data-kind="competitor"] { background: var(--sunk); box-shadow: inset 0 -2px 0 var(--series-3); }
-  .prose-doc { @apply max-w-prose; }
-  .prose-doc h2 { font-size: 1.35rem; margin: 2em 0 0.5em; }
-  .prose-doc h3 { font-size: 1.1rem; margin: 1.5em 0 0.4em; }
-  .prose-doc p, .prose-doc ul, .prose-doc ol, .prose-doc table, .prose-doc pre { margin: 0 0 1em; }
-  .prose-doc ul { list-style: disc; padding-left: 1.3em; }
-  .prose-doc ol { list-style: decimal; padding-left: 1.5em; }
-  .prose-doc a { color: var(--link); text-decoration: underline; }
-  .prose-doc code { @apply rounded-control bg-sunk px-1 font-mono; font-size: 0.85em; }
-  .prose-doc pre { @apply overflow-x-auto rounded-control bg-sunk p-3; }
-  .prose-doc pre code { background: none; padding: 0; }
-  .prose-doc td, .prose-doc th { @apply border border-line px-3 py-2 text-left align-top; }
-  .skip-link { position: absolute; left: 1rem; top: -100%; z-index: 50; }
-  .skip-link:focus { top: 1rem; }
-  ins { background: var(--good-soft); text-decoration: none; box-shadow: inset 0 -2px 0 var(--good); }
-  del { background: var(--bad-soft); text-decoration-color: var(--bad); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .field {
+    @apply w-full rounded-control border border-control bg-card px-3 py-2 text-text placeholder:text-muted;
+    min-height: 40px;
+  }
+  .prose-answer {
+    @apply max-w-none;
+  }
+  .prose-answer p,
+  .prose-answer ul,
+  .prose-answer ol,
+  .prose-answer table {
+    margin: 0 0 0.9em;
+  }
+  .prose-answer ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-answer ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+  }
+  .prose-answer h1,
+  .prose-answer h2,
+  .prose-answer h3 {
+    font-size: 1.1em;
+    margin: 1.2em 0 0.4em;
+  }
+  .prose-answer a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .prose-answer td,
+  .prose-answer th {
+    @apply border border-line px-2 py-1 text-left;
+  }
+  .prose-answer mark {
+    background: var(--beam-soft);
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--beam);
+    padding: 0 2px;
+  }
+  .prose-answer mark[data-kind="competitor"] {
+    background: var(--sunk);
+    box-shadow: inset 0 -2px 0 var(--series-3);
+  }
+  .prose-doc {
+    @apply max-w-prose;
+  }
+  .prose-doc h2 {
+    font-size: 1.35rem;
+    margin: 2em 0 0.5em;
+  }
+  .prose-doc h3 {
+    font-size: 1.1rem;
+    margin: 1.5em 0 0.4em;
+  }
+  .prose-doc p,
+  .prose-doc ul,
+  .prose-doc ol,
+  .prose-doc table,
+  .prose-doc pre {
+    margin: 0 0 1em;
+  }
+  .prose-doc ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-doc ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+  }
+  .prose-doc a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .prose-doc code {
+    @apply rounded-control bg-sunk px-1 font-mono;
+    font-size: 0.85em;
+  }
+  .prose-doc pre {
+    @apply overflow-x-auto rounded-control bg-sunk p-3;
+  }
+  .prose-doc pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose-doc td,
+  .prose-doc th {
+    @apply border border-line px-3 py-2 text-left align-top;
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 50;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  ins {
+    background: var(--good-soft);
+    text-decoration: none;
+    box-shadow: inset 0 -2px 0 var(--good);
+  }
+  del {
+    background: var(--bad-soft);
+    text-decoration-color: var(--bad);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 @media print {
-  .no-print { display: none !important; }
+  .no-print {
+    display: none !important;
+  }
 }
 @layer utilities {
-  .only-dark { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .only-dark { display: block; }
-    :root:not([data-theme="light"]) .only-light { display: none; }
+  .only-dark {
+    display: none;
   }
-  :root[data-theme="dark"] .only-dark { display: block; }
-  :root[data-theme="dark"] .only-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .only-dark {
+      display: block;
+    }
+    :root:not([data-theme="light"]) .only-light {
+      display: none;
+    }
+  }
+  :root[data-theme="dark"] .only-dark {
+    display: block;
+  }
+  :root[data-theme="dark"] .only-light {
+    display: none;
+  }
 }
 @layer components {
-  .fine-grid { background-image: linear-gradient(var(--color-ink-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-ink-2) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+  .fine-grid {
+    background-image: linear-gradient(var(--color-ink-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-ink-2) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+  }
 }

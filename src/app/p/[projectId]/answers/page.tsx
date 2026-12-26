@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Filters, link, type Query, queryOf, Sentiment } from "@/components/data";
 import { Badge, Card, EmptyState, PageHeader, Stack, Table, Td, TextLink } from "@/components/ui";
+import { SavedViews } from "@/components/views";
 import { engineName } from "@/lib/config";
 import { shortDate } from "@/lib/format";
 import { listAnswers } from "@/services/answers";
@@ -54,6 +55,7 @@ export default async function Answers({ params, searchParams }: { params: Promis
           </label>
         }
       />
+      <SavedViews ctx={ctx} page="answers" query={q} />
       <Stack>
         {rows.length ? (
           <Card>

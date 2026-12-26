@@ -2,7 +2,7 @@
 
 Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
 
-**41 done, 3 blocked, 0 in progress, 32 to do.**
+**52 done, 3 blocked, 0 in progress, 21 to do.**
 
 - **done**: works end to end on data that does not need an outside account, with a passing test.
 - **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
@@ -27,7 +27,7 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P14 | Composite per-prompt priority score | ZipTie | done | `src/lib/metrics.ts`<br>`src/services/measure.ts` | `tests/unit/metrics.test.ts` |  |
 | P15 | Brand perception: attributes AI associates with the brand, custom attributes | Peec, Semrush | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/visibility/perception.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Custom attributes group several wordings into one |
 | P16 | Objections AI raises about the brand | Peec | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/visibility/perception.tsx` | `tests/db/act.test.ts` |  |
-| P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | todo | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/settings/facts/page.tsx` | `tests/db/act.test.ts` | Checking works. Alerts arrive with P59 in Phase 5 |
+| P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | done | `src/services/accuracy.ts`<br>`src/services/alerts.ts` | `tests/db/act.test.ts`<br>`tests/db/report.test.ts` |  |
 | P18 | Lift analysis: before/after a change, with a predictor | Peec, Semrush Enterprise AIO | done | `src/services/lift.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` | Compared with matched prompts nobody worked on |
 | P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | todo |  |  |  |
 | P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | todo |  |  |  |
@@ -61,21 +61,21 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P48 | SKU-level visibility, price shown, merchant shown, position, shopping fan-outs | Profound, Peec, Searchable, Semrush Enterprise AIO | todo |  |  |  |
 | P49 | AI shopping agent readiness audit | Searchable | todo |  |  |  |
 | P50 | Library of ads shown in AI answers for tracked prompts | Peec, Searchable | todo |  |  |  |
-| P51 | Custom dashboards, saved views, date comparison, annotations | Peec | todo |  |  |  |
-| P52 | Shareable read-only links with expiry and password | Peec | todo |  |  |  |
-| P53 | Scheduled PDF and email reports, white label | Searchable | todo |  |  |  |
-| P54 | Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked | Market standard | todo |  |  |  |
-| P55 | CSV and JSON export, REST API, MCP server, Looker Studio connector | Peec, Otterly, Searchable, Profound | todo |  |  |  |
-| P56 | Projects/workspaces, unlimited seats, roles, client-only role, agency overview | Searchable, Peec | todo |  |  |  |
+| P51 | Custom dashboards, saved views, date comparison, annotations | Peec | done | `src/services/dashboards.ts`<br>`src/services/blocks.ts`<br>`src/components/dashboard-editor.tsx`<br>`src/components/views.tsx` | `tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
+| P52 | Shareable read-only links with expiry and password | Peec | done | `src/services/shares.ts`<br>`src/app/s/[token]/page.tsx` | `tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
+| P53 | Scheduled PDF and email reports, white label | Searchable | done | `src/services/reports.ts`<br>`src/providers/pdf/report.tsx`<br>`src/services/branding.ts` | `tests/db/report.test.ts`<br>`tests/unit/report.test.ts`<br>`tests/e2e/report.spec.ts` | A customer's own web address for links needs hosting keys. See NEEDS_GRAHAM.md |
+| P54 | Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked | Market standard | done | `src/services/alerts.ts`<br>`src/services/webhooks.ts` | `tests/db/report.test.ts` |  |
+| P55 | CSV and JSON export, REST API, MCP server, Looker Studio connector | Peec, Otterly, Searchable, Profound | done | `src/services/operations.ts`<br>`src/services/api.ts`<br>`src/services/mcp.ts`<br>`src/services/exports.ts`<br>`integrations/looker-studio/Code.gs` | `tests/db/report.test.ts`<br>`tests/unit/report.test.ts` | The Looker Studio connector is tested outside Google. Listing it in the gallery needs Graham |
+| P56 | Projects/workspaces, unlimited seats, roles, client-only role, agency overview | Searchable, Peec | done | `src/services/organisations.ts`<br>`src/services/portfolio.ts` | `tests/db/services.test.ts`<br>`tests/db/isolation.test.ts`<br>`tests/db/report.test.ts` |  |
 | P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | blocked | `src/providers/integrations/google.ts`<br>`src/providers/integrations/crm.ts`<br>`src/services/integrations.ts` | `tests/db/revenue.test.ts`<br>`tests/e2e/money.spec.ts` | Built and tested against a stand-in. Needs Google and Adobe app registrations |
 | P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | todo |  |  |  |
-| P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | todo |  |  |  |
+| P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | done | `docs/help/start.md`<br>`src/lib/help.ts`<br>`src/services/checklist.ts`<br>`scripts/seed-demo.ts` | `tests/unit/report.test.ts`<br>`tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
 | P60 | Local business and map cards shown in answers | Peec | done | `src/services/analysis.ts`<br>`src/app/p/[projectId]/answers/[answerId]/page.tsx` | `tests/db/tracking.test.ts` |  |
 | P61 | Answer feature flags (shopping, ads, maps, tables) with filters | Peec | done | `src/services/analysis.ts`<br>`src/services/answers.ts` | `tests/db/tracking.test.ts` |  |
 | P62 | Disambiguation for brand names that are also ordinary words | Ahrefs | done | `src/lib/extract.ts` | `tests/unit/extract.test.ts` |  |
 | P63 | Agent routines on a schedule that deliver a finished report | Peec | todo |  |  |  |
 | P64 | Human review step and team activity view | Profound | todo |  |  |  |
-| P65 | Agency pitch workspace for a prospect | Searchable, AthenaHQ | todo |  |  |  |
+| P65 | Agency pitch workspace for a prospect | Searchable, AthenaHQ | done | `src/services/organisations.ts`<br>`src/services/dashboards.ts`<br>`src/services/branding.ts` | `tests/db/report.test.ts` |  |
 | P66 | Telling AI agents from people by on-page behaviour | Profound | todo |  |  |  |
 | P67 | Buying ads or partner placements on the pages AI cites | Evertune | todo |  |  |  |
 | P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | todo |  |  |  |
@@ -83,10 +83,10 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | D1 | AI Revenue and Lead Share | Alugence | done | `src/services/revenue.ts`<br>`src/lib/attribution.ts`<br>`src/services/collect.ts` | `tests/db/revenue.test.ts`<br>`tests/unit/attribution.test.ts`<br>`tests/e2e/money.spec.ts` | Works today with CSV files and the website script. One-click connections wait for app registrations |
 | D2 | First-party personalisation | Alugence | done | `src/services/segments.ts` | `tests/db/revenue.test.ts` | Works today with CSV files. Smallest group is 20 people |
 | D3 | Paid and AI together | Alugence | blocked | `src/services/paid.ts` | `tests/db/revenue.test.ts` | Built and tested against a stand-in. Needs Google Ads API access |
-| D4 | Customer branding on reports, brand kit, role-based home | Alugence | todo |  |  |  |
+| D4 | Customer branding on reports, brand kit, role-based home | Alugence | done | `src/services/branding.ts`<br>`src/services/brandkit.ts` | `tests/db/report.test.ts`<br>`tests/unit/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
 | D5 | Proof: change log to outcome, evidence trail, confidence labels | Alugence | done | `src/services/lift.ts`<br>`src/services/recommend.ts`<br>`src/services/news.ts` | `tests/db/act.test.ts` | Every job lists its evidence, and every result shows its range |
 | D6 | Correction desk | Alugence | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` |  |
-| D7 | The Monday brief | Alugence | todo |  |  |  |
+| D7 | The Monday brief | Alugence | done | `src/services/brief.ts`<br>`src/services/reports.ts` | `tests/db/report.test.ts` |  |
 
 ## Market check, 25 December 2026
 

@@ -3,6 +3,7 @@ import { bulkPrompts } from "@/app/actions/project";
 import { Filters, link, queryOf, RateCell } from "@/components/data";
 import { ActionForm, Submit } from "@/components/form";
 import { Badge, ButtonLink, Card, EmptyState, Input, Meter, PageHeader, Stack, Table, Tabs, Td, Term, TextLink } from "@/components/ui";
+import { SavedViews } from "@/components/views";
 import { engineName, location } from "@/lib/config";
 import { number, percent, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
@@ -61,6 +62,7 @@ export default async function Prompts({ params, searchParams }: { params: Promis
         keep={{ status: q.status, sort: q.sort }}
         extra={<input name="q" type="search" defaultValue={q.q} placeholder="Search prompts" aria-label="Search prompts" className="field w-44 py-1" />}
       />
+      <SavedViews ctx={ctx} page="prompts" query={q} />
       <Stack>
         <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
           <span className="w-40">

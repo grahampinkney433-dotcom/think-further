@@ -64,3 +64,14 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 58 | Drafts may use only the customer's facts and the sources shown. Missing facts become [ADD: …] and unbacked figures are listed | Stops made-up claims reaching a live site | Yes |
 | 59 | The content score measures coverage and clarity, and says it is not a forecast | No score has been shown to predict AI mentions | Yes |
 | 60 | Home lists only changes outside the 95% range, plus dated events | Small moves are noise | Yes |
+| 61 | One set of report blocks, drawn for the web, PDF, email and shared links | A number cannot differ between them | Yes |
+| 62 | One list of operations behind the REST API, the MCP server and the assistant | Limits and isolation are enforced once | Yes |
+| 63 | MCP uses an API key in a header. No sign-in page for it yet | Works with most tools now. Some assistants accept only OAuth servers | Yes |
+| 64 | Shared links hide money unless switched on, and then show totals only | Links get forwarded | Yes |
+| 65 | Pitch projects track for 14 days, then stop | They must not use up paying clients' prompts | Yes |
+| 66 | Logos are PNG or JPEG only | SVG can carry scripts, and email apps ignore it | Yes |
+| 67 | Report fonts come from a short list we host | No outside font service, and the PDF matches the web page | Yes |
+| 68 | A report is kept as it was sent, and is not redrawn when later answers arrive | A client's copy must match ours | Yes |
+| 69 | Exports, the API and Looker Studio leave out answer wording, single orders and single leads | Supplier terms are not agreed, and orders are private | Yes, once a supplier agrees in writing |
+| 70 | A new report starts with the next full period | Nobody gets a surprise email about last week | Yes |
+| 71 | A customer's own report address needs a TXT record as well as a CNAME | A CNAME alone does not prove who is asking | No |

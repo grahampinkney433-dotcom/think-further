@@ -16,6 +16,7 @@ import { TASKS } from "../tests/mocks/llm";
 import { AD_TERMS, ordersBetween, searchesOn, sessionsFor } from "../tests/mocks/money";
 import { makeAnswer, rng, WORLD } from "../tests/mocks/world";
 import { seedAct } from "./seed-demo-act";
+import { seedReport } from "./seed-demo-report";
 
 if (!process.env.DATABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
 const DAYS = Number(process.env.DEMO_DAYS ?? 120);
@@ -234,6 +235,7 @@ await sql`insert into customer_questions ${sql([
   { ...at, source: "reviews", text: "Is the decaf made with water or chemicals?", times: 6 },
 ])}`;
 await seedAct(editor, { changed: CHANGED, days: 45 });
+await seedReport(editor);
 await sql`delete from audit_log where organisation_id = ${org.id}`;
 console.log(`Demo workspace ready: ${answers} answers over ${DAYS} days. /p/${project.id}`);
 await closeDb();

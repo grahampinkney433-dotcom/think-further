@@ -95,3 +95,14 @@ export function classifySource(url: string, brands: TrackedBrand[]): ClassifiedS
   const path = new URL(url).pathname.toLowerCase();
   return { host, domain, type: new RegExp(sources.editorialPath).test(path) ? "editorial" : "other", brandId: null };
 }
+export const SOURCE_NAMES: Record<string, string> = {
+  owned: "Your site",
+  competitor: "Competitor",
+  editorial: "Articles",
+  review: "Review sites",
+  forum: "Forums",
+  video: "Video",
+  reference: "Reference",
+  marketplace: "Shops",
+  other: "Other",
+};

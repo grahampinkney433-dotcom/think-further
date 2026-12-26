@@ -4,8 +4,10 @@ import { asService, db, type Row } from "@/lib/db";
 import { domainOf } from "@/lib/domains";
 import { appUrl } from "@/lib/env";
 import { forbidden, notFound, quotaReached, UserError } from "@/lib/errors";
+import { addDays, isoDay } from "@/lib/format";
 import { sendEmail } from "@/providers/email";
 import { esc } from "@/providers/email/layout";
+import { copyBranding } from "./branding";
 import { assertAdmin, assertCanWrite, audit, type Ctx, type OrgCtx, read, write } from "./context";
 
 export async function createOrganisation(userId: string, name: string): Promise<string> {
@@ -44,6 +46,16 @@ export async function updateSso(ctx: OrgCtx, input: { domain: string | null; req
 }
 
 // ---------- projects ----------
+/** A pitch tracks for two weeks and then stops, so a prospect never uses up a client's prompts for long. */
+export const PITCH_DAYS = 14;
+export async function pitchTo(ctx: Ctx, to: "client" | "extend"): Promise<void> {
+  assertAdmin(ctx);
+  assertCanWrite(ctx);
+  if (ctx.project.kind !== "pitch") throw new UserError("This is already a client project.");
+  if (to === "client") await db()`update projects set kind = 'client', pitch_ends_on = null where id = ${ctx.projectId} and organisation_id = ${ctx.organisationId}`;
+  else await db()`update projects set pitch_ends_on = ${addDays(isoDay(), PITCH_DAYS)} where id = ${ctx.projectId} and organisation_id = ${ctx.organisationId}`;
+  await audit(ctx, to === "client" ? "pitch.won" : "pitch.extended", ctx.project.name);
+}
 export async function createProject(
   ctx: OrgCtx,
   input: { name: string; domain: string; country: string; language: string; industry?: string | null; kind?: "client" | "pitch"; brandName?: string },
@@ -57,15 +69,20 @@ export async function createProject(
   const domain = domainOf(input.domain);
   if (!domain) throw new UserError("Enter a website address like example.com.");
   const id = await asService(async (tx) => {
-    const [p] = await tx`insert into projects (organisation_id, name, domain, country, language, industry, kind) values
-      (${ctx.organisationId}, ${input.name.trim().slice(0, 120) || domain}, ${domain}, ${input.country}, ${input.language}, ${input.industry ?? null}, ${input.kind ?? "client"}) returning id`;
+    const [p] = await tx`insert into projects (organisation_id, name, domain, country, language, industry, kind, pitch_ends_on) values
+      (${ctx.organisationId}, ${input.name.trim().slice(0, 120) || domain}, ${domain}, ${input.country}, ${input.language}, ${input.industry ?? null}, ${input.kind ?? "client"}, ${input.kind === "pitch" ? addDays(isoDay(), PITCH_DAYS) : null}) returning id`;
     await tx`insert into brands (organisation_id, project_id, kind, name, domains) values (${ctx.organisationId}, ${p.id}, 'own', ${(input.brandName ?? input.name).trim().slice(0, 120) || domain}, ${[domain]})`;
     await tx`insert into brand_kits (project_id, organisation_id) values (${p.id}, ${ctx.organisationId})`;
     await tx`insert into attribution_settings (project_id, organisation_id, currency) values (${p.id}, ${ctx.organisationId}, ${ctx.organisation.currency})`;
     for (const kind of ["visibility_drop", "competitor_overtakes", "new_negative_claim", "lost_citation", "bot_blocked"])
       await tx`insert into alert_rules (organisation_id, project_id, kind, emails) values (${ctx.organisationId}, ${p.id}, ${kind}, ${ctx.organisation.billing_email ? [ctx.organisation.billing_email] : []})`;
+    await tx`insert into reports (organisation_id, project_id, name, sections, recipients, kind) values (${ctx.organisationId}, ${p.id}, 'Monday brief', '{}', ${ctx.organisation.billing_email ? [ctx.organisation.billing_email] : []}, 'brief')`;
     return p.id as string;
   });
+  // An agency sets its look once. New projects start with the look of the newest project that has one.
+  const [styled] =
+    await db()`select project_id from brand_kits where organisation_id = ${ctx.organisationId} and project_id <> ${id} and (logo_data is not null or primary_colour <> '') order by updated_at desc limit 1`;
+  if (styled) await copyBranding(ctx, styled.project_id, id);
   await audit(ctx, "project.created", domain);
   return id;
 }

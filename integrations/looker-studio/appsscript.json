@@ -1,0 +1,20 @@
+{
+  "timeZone": "Europe/London",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": ["https://www.googleapis.com/auth/script.external_request"],
+  "urlFetchWhitelist": ["https://app.alugence.ai/"],
+  "dataStudio": {
+    "name": "Alugence AI Visibility",
+    "logoUrl": "https://app.alugence.ai/brand/icon-192.png",
+    "company": "Alugence",
+    "companyUrl": "https://alugence.ai",
+    "addonUrl": "https://app.alugence.ai/docs/looker-studio",
+    "supportUrl": "https://app.alugence.ai/docs/looker-studio",
+    "description": "How AI assistants name, link to and recommend your brand, next to your other data.",
+    "sources": [],
+    "authType": ["KEY"],
+    "feeType": ["PAID"]
+  }
+}

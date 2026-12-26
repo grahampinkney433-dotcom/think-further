@@ -3,25 +3,15 @@ import { BarList } from "@/components/chart";
 import { Filters, link, queryOf, RateCell } from "@/components/data";
 import { AutoSelect } from "@/components/form";
 import { Badge, Card, EmptyState, Grid, PageHeader, Stack, Table, Tabs, Td, Term, TextLink } from "@/components/ui";
+import { SavedViews } from "@/components/views";
 import { engineName } from "@/lib/config";
-import { SOURCE_TYPES } from "@/lib/extract";
+import { SOURCE_NAMES, SOURCE_TYPES } from "@/lib/extract";
 import { percent } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { brands, facets, filterFrom } from "@/services/measure";
 import { citationGap, mentionGap, sourceTable, sourceTypes } from "@/services/sources";
 
 export const metadata: Metadata = { title: "Sources" };
-const TYPE_NAMES: Record<string, string> = {
-  owned: "Your site",
-  competitor: "Competitor",
-  editorial: "Articles",
-  review: "Review sites",
-  forum: "Forums",
-  video: "Video",
-  reference: "Reference",
-  marketplace: "Shops",
-  other: "Other",
-};
 export default async function Sources({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
   const { projectId } = await params;
   const { ctx } = await requireProject(projectId);
@@ -45,6 +35,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
         ].map(([key, label]) => ({ key, label, href: link(here, queryOf(f), { view: key }) }))}
       />
       <Filters filter={f} engines={ctx.project.engines} facets={fc} keep={{ view, level: q.level, type: q.type, rival: q.rival }} extra={extra} />
+      <SavedViews ctx={ctx} page="sources" query={q} />
     </>
   );
   if (view === "gaps") {
@@ -97,7 +88,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
                       </a>
                     </Td>
                     <Td>
-                      <Badge>{TYPE_NAMES[c.type]}</Badge>
+                      <Badge>{SOURCE_NAMES[c.type]}</Badge>
                     </Td>
                     <Td>{c.answers}</Td>
                     <Td>{c.prompts}</Td>
@@ -131,7 +122,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
               { value: "url", label: "Page" },
             ]}
           />
-          <AutoSelect name="type" label="Type" value={type ?? ""} options={[{ value: "", label: "All types" }, ...SOURCE_TYPES.map((v) => ({ value: v, label: TYPE_NAMES[v] }))]} />
+          <AutoSelect name="type" label="Type" value={type ?? ""} options={[{ value: "", label: "All types" }, ...SOURCE_TYPES.map((v) => ({ value: v, label: SOURCE_NAMES[v] }))]} />
           <input name="q" type="search" defaultValue={q.q} aria-label="Search sources" placeholder="Search" className="field w-36 py-1" />
         </>,
       )}
@@ -139,7 +130,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
         <Stack className="space-y-6">
           <Grid>
             <Card title="What kind of website">
-              <BarList title="Links by type of website" rows={types.map((x) => ({ label: TYPE_NAMES[x.type], value: x.share, own: x.type === "owned", detail: `${x.n} links` }))} />
+              <BarList title="Links by type of website" rows={types.map((x) => ({ label: SOURCE_NAMES[x.type], value: x.share, own: x.type === "owned", detail: `${x.n} links` }))} />
             </Card>
             <Card title="Your share of links" note={`${t.total} links in ${t.answers} answers.`}>
               <p className="font-display text-5xl font-semibold text-beam">{percent(types.find((x) => x.type === "owned")?.share ?? 0)}</p>
@@ -175,7 +166,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
                     {level === "url" && <span className="block text-sm font-normal text-muted">{r.key}</span>}
                   </Td>
                   <Td>
-                    <Badge tone={r.type === "owned" ? "beam" : "neutral"}>{r.type === "competitor" && r.brand ? r.brand : TYPE_NAMES[r.type]}</Badge>
+                    <Badge tone={r.type === "owned" ? "beam" : "neutral"}>{r.type === "competitor" && r.brand ? r.brand : SOURCE_NAMES[r.type]}</Badge>
                   </Td>
                   <Td>{percent(r.share, 1)}</Td>
                   <Td>{r.citations}</Td>

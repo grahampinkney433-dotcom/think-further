@@ -14,3 +14,8 @@ Filled in as the build goes. The final order is at the end of the build.
 - **Trello:** paste your own key and token, and send one task. The request format was written without access to Trello's docs.
 - **Crawler logs:** point one real log feed at `/api/logs`. Cloudflare is the quickest.
 - **alugence.ai/bot:** our crawler links to this page to say who we are. It needs to exist before the first real crawl.
+
+## Reports
+
+- **Customers' own report addresses:** set `VERCEL_TOKEN` (limited to this project), `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`. Until then, a new address raises an alert in Admin and you add it by hand in the hosting dashboard.
+- **Looker Studio:** follow `integrations/looker-studio/README.md` once with a real key. To list it in Google's gallery, submit it for review.

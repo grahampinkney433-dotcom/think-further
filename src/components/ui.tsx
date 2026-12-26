@@ -31,7 +31,7 @@ export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
 }
 
 // ---------- layout ----------
-export function PageHeader({ title, intro, eyebrow, children }: { title: ReactNode; intro?: ReactNode; eyebrow?: string; children?: ReactNode }) {
+export function PageHeader({ title, intro, eyebrow, children }: { title: ReactNode; intro?: ReactNode; eyebrow?: ReactNode; children?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!docs", "!package-lock.json", "!brand/logo", "!public"]
+    "includes": ["**", "!docs", "!package-lock.json", "!brand/logo", "!integrations/looker-studio", "!public"]
   },
   "formatter": {
     "enabled": true,

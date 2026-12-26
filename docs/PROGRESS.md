@@ -77,3 +77,20 @@ What works, what does not, and the test results at each phase gate. Cost figures
 **Gate: passed.** A browser test finds a missing page summary, is refused when it is not fixed, fixes it, and sees it verified and the task closed.
 **Found and fixed:** the crawler counted www and plain addresses as two pages; problem names read like passes; the same crawler block was listed as two jobs.
 
+
+## Phase 5: report and personalise
+
+**Works**
+- Dashboards built from blocks, saved views, your own dates, and comparison with the period before or a year earlier.
+- Read-only links with an end date, a password, and money hidden unless switched on.
+- Branded PDF and email reports, weekly or monthly, with a copy kept of each. The Monday brief. Readers can stop either from the email.
+- Five alerts by email, Slack or webhook, each sent once.
+- CSV and JSON downloads, a full workspace export, a REST API with an OpenAPI file, an MCP server, and a Looker Studio connector.
+- Agency overview, pitch projects, a home page that starts with what matters to each role, a set-up checklist, 23 help pages, a glossary and a public methodology page.
+
+**Not proven yet**
+- The Looker Studio connector ran in a stand-in, not inside Google.
+- No assistant from another company has connected to the MCP server. The official client library has.
+
+**Gate: passed.** Tests run the daily job, receive a branded email with its PDF once and only once, and check that API and MCP keys stop at the plan's limit and see one workspace only.
+**Found and fixed:** the "crawler blocked" alert asked for a column that does not exist; mid-grey brand colours gave hard-to-read text.

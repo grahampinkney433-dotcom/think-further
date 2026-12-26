@@ -18,6 +18,7 @@ export async function makeTenant(name: string, opts: { plan?: string; status?: s
   const domain = opts.domain ?? `${name.toLowerCase().replace(/\W+/g, "")}.example`;
   const [project] = await db()`insert into projects (organisation_id, name, domain) values (${org.id}, ${name}, ${domain}) returning id`;
   const [brand] = await db()`insert into brands (organisation_id, project_id, kind, name, domains) values (${org.id}, ${project.id}, 'own', ${opts.brand ?? name}, ${[domain]}) returning id`;
+  await db()`insert into brand_kits (project_id, organisation_id) values (${project.id}, ${org.id})`;
   return { userId, orgId: org.id, projectId: project.id, ownBrandId: brand.id, ctx: await projectContext(userId, project.id) };
 }
 export const refresh = async (t: Tenant): Promise<Ctx> => projectContext(t.userId, t.projectId);

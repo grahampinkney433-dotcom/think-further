@@ -38,10 +38,11 @@ export async function startMocks(port = 4010, smtpPort = 2525): Promise<{ url: s
           sent.push({ ...mail, to: [mail.to].flat() });
           return send(200, { id: `mail-${sent.length}` });
         }
-        if (url.pathname.startsWith("/hooks/")) {
+        if (/^\/(site\/)?hooks[./]/.test(url.pathname)) {
           hooks.push({ path: url.pathname, body, headers: req.headers });
           return send(url.pathname.includes("fail") ? 500 : 200, "ok", "text/plain");
         }
+        if (/^\/v(9|10)\/projects\/[^/]+\/domains/.test(url.pathname)) return send(200, { name: "reports.example", verified: true });
         if (url.pathname === "/_mail") return send(200, [...inbox.map((m) => ({ to: [m.to], subject: m.subject, html: m.html })), ...sent]);
         if (url.pathname === "/_hooks") return send(200, hooks);
         if (url.pathname === "/_page") {

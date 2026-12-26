@@ -4,9 +4,23 @@ import { addDays, isoDay } from "@/lib/format";
 import { DEFAULT_WEIGHTS, EMPTY, type Metrics, metricsFor, type Opportunity, opportunity, rate, type Totals, type Trend, trend, type Weights } from "@/lib/metrics";
 import { type Ctx, read } from "./context";
 
-export type Filter = { from: string; to: string; engine?: string; topic?: string; tag?: string; country?: string; branded?: "yes" | "no"; persona?: string; segment?: string; prompt?: string };
+export type Filter = {
+  from: string;
+  to: string;
+  engine?: string;
+  topic?: string;
+  tag?: string;
+  country?: string;
+  branded?: "yes" | "no";
+  persona?: string;
+  segment?: string;
+  prompt?: string;
+  compare?: "year";
+};
 export const lastDays = (n: number, to = isoDay()): { from: string; to: string } => ({ from: addDays(to, -(n - 1)), to });
+/** What a period is compared with: the same number of days just before it, or the same weeks a year earlier (52 whole weeks, so weekdays line up). */
 export const before = (f: Filter): Filter => {
+  if (f.compare === "year") return { ...f, from: addDays(f.from, -364), to: addDays(f.to, -364) };
   const days = Math.round((Date.parse(f.to) - Date.parse(f.from)) / 86_400_000) + 1;
   return { ...f, from: addDays(f.from, -days), to: addDays(f.from, -1) };
 };
@@ -32,8 +46,10 @@ export function filterFrom(q: Record<string, string | string[] | undefined>): Fi
     segment: v("segment"),
     persona: v("persona"),
     branded: branded === "yes" || branded === "no" ? branded : undefined,
+    compare: v("compare") === "year" ? "year" : undefined,
   };
 }
+export const beforeLabel = (f: Filter): string => (f.compare === "year" ? "a year earlier" : "the period before");
 
 const COLUMNS = {
   day: "d.day::text",

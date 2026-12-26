@@ -5,7 +5,7 @@ import type { TermKey } from "@/lib/glossary";
 import { type Metrics, type Rate, trend } from "@/lib/metrics";
 import type { Filter } from "@/services/measure";
 import { AutoSelect } from "./form";
-import { Badge, cx, type Evidence, EvidenceTag, Stat, Term, type Tone } from "./ui";
+import { Badge, Button, cx, type Evidence, EvidenceTag, Stat, Term, type Tone } from "./ui";
 
 export type Query = Record<string, string | undefined | null>;
 /** Builds a link that keeps the current filters. */
@@ -24,6 +24,7 @@ export const queryOf = (f: Filter & { range?: string }): Query => ({
   branded: f.branded,
   segment: f.segment,
   persona: f.persona,
+  compare: f.compare,
 });
 
 export function Filters({
@@ -40,35 +41,58 @@ export function Filters({
   extra?: ReactNode;
 }) {
   const any = (label: string) => ({ value: "", label });
+  const carried = { ...keep, compare: filter.compare, engine: filter.engine, topic: filter.topic, tag: filter.tag, country: filter.country, branded: filter.branded };
   return (
-    <form method="get" className="no-print mb-5 flex flex-wrap items-end gap-2">
-      {Object.entries(keep).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
-      <AutoSelect
-        name="range"
-        label="Dates"
-        value={filter.range === "custom" ? "" : filter.range}
-        options={[
-          ...(filter.range === "custom" ? [any(`${shortDate(filter.from)} to ${shortDate(filter.to)}`)] : []),
-          { value: "7", label: "Last 7 days" },
-          { value: "28", label: "Last 28 days" },
-          { value: "90", label: "Last 90 days" },
-          { value: "365", label: "Last 12 months" },
-        ]}
-      />
-      <AutoSelect name="engine" label="Engine" value={filter.engine ?? ""} options={[any("All engines"), ...engines.map((e) => ({ value: e, label: engineName(e) }))]} />
-      {facets && facets.topics.length > 1 && <AutoSelect name="topic" label="Topic" value={filter.topic ?? ""} options={[any("All topics"), ...facets.topics.map((t) => ({ value: t, label: t }))]} />}
-      {facets && facets.tags.length > 0 && <AutoSelect name="tag" label="Tag" value={filter.tag ?? ""} options={[any("All tags"), ...facets.tags.map((t) => ({ value: t, label: t }))]} />}
-      {facets && facets.countries.length > 1 && (
-        <AutoSelect name="country" label="Country" value={filter.country ?? ""} options={[any("All countries"), ...facets.countries.map((c) => ({ value: c, label: location(c).name }))]} />
-      )}
-      <AutoSelect
-        name="branded"
-        label="Prompt type"
-        value={filter.branded ?? ""}
-        options={[any("All prompts"), { value: "no", label: "Without your name" }, { value: "yes", label: "With your name" }]}
-      />
-      {extra}
-    </form>
+    <div className="no-print mb-5 flex flex-wrap items-end gap-2">
+      <form method="get" className="flex flex-wrap items-end gap-2">
+        {Object.entries(keep).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
+        <AutoSelect
+          name="range"
+          label="Dates"
+          value={filter.range === "custom" ? "" : filter.range}
+          options={[
+            ...(filter.range === "custom" ? [any(`${shortDate(filter.from)} to ${shortDate(filter.to)}`)] : []),
+            { value: "7", label: "Last 7 days" },
+            { value: "28", label: "Last 28 days" },
+            { value: "90", label: "Last 90 days" },
+            { value: "365", label: "Last 12 months" },
+          ]}
+        />
+        <AutoSelect name="compare" label="Compared with" value={filter.compare ?? ""} options={[any("The period before"), { value: "year", label: "A year earlier" }]} />
+        <AutoSelect name="engine" label="Engine" value={filter.engine ?? ""} options={[any("All engines"), ...engines.map((e) => ({ value: e, label: engineName(e) }))]} />
+        {facets && facets.topics.length > 1 && (
+          <AutoSelect name="topic" label="Topic" value={filter.topic ?? ""} options={[any("All topics"), ...facets.topics.map((t) => ({ value: t, label: t }))]} />
+        )}
+        {facets && facets.tags.length > 0 && <AutoSelect name="tag" label="Tag" value={filter.tag ?? ""} options={[any("All tags"), ...facets.tags.map((t) => ({ value: t, label: t }))]} />}
+        {facets && facets.countries.length > 1 && (
+          <AutoSelect name="country" label="Country" value={filter.country ?? ""} options={[any("All countries"), ...facets.countries.map((c) => ({ value: c, label: location(c).name }))]} />
+        )}
+        <AutoSelect
+          name="branded"
+          label="Prompt type"
+          value={filter.branded ?? ""}
+          options={[any("All prompts"), { value: "no", label: "Without your name" }, { value: "yes", label: "With your name" }]}
+        />
+        {extra}
+      </form>
+      <details className="relative" open={filter.range === "custom" || undefined}>
+        <summary className="flex min-h-10 items-center text-sm font-medium text-link">Pick dates</summary>
+        <form method="get" className="mt-2 flex flex-wrap items-end gap-2">
+          {Object.entries(carried).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
+          <label className="text-sm text-muted">
+            From
+            <input type="date" name="from" required defaultValue={filter.from} className="field block" />
+          </label>
+          <label className="text-sm text-muted">
+            To
+            <input type="date" name="to" required defaultValue={filter.to} className="field block" />
+          </label>
+          <Button small variant="secondary">
+            Show
+          </Button>
+        </form>
+      </details>
+    </div>
   );
 }
 
@@ -83,6 +107,7 @@ export function RateStat({
   hero,
   good = true,
   evidence = "Observed",
+  since = "the period before",
 }: {
   term: TermKey;
   label: string;
@@ -92,6 +117,7 @@ export function RateStat({
   hero?: boolean;
   good?: boolean;
   evidence?: Evidence;
+  since?: string;
 }) {
   const t = before ? trend(now, before) : null;
   return (
@@ -105,7 +131,7 @@ export function RateStat({
       trend={
         t && {
           direction: t.certain ? t.direction : "flat",
-          text: t.certain ? `${Math.abs(Math.round(t.change * 100))} points ${t.direction} on the period before` : "No clear change on the period before",
+          text: t.certain ? `${Math.abs(Math.round(t.change * 100))} points ${t.direction} on ${since}` : `No clear change on ${since}`,
           good: t.direction === "up" ? good : !good,
         }
       }

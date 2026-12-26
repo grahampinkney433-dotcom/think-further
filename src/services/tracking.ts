@@ -36,7 +36,7 @@ export async function scheduleRuns(day: string, projectId?: string): Promise<num
   const made = await db()`
     with ent as (select * from jsonb_to_recordset(${json(db(), ent)}) as x(organisation_id uuid, prompts int, countries int, projects int, trial boolean)),
     proj as (select p.id, p.organisation_id, p.engines, e.prompts, e.countries, e.projects, e.trial, row_number() over (partition by p.organisation_id order by p.created_at, p.id) as n
-      from projects p join ent e using (organisation_id) where p.archived_at is null),
+      from projects p join ent e using (organisation_id) where p.archived_at is null and (p.pitch_ends_on is null or p.pitch_ends_on >= ${day}::date)),
     q as (select pr.*, j.engines as project_engines, j.prompts as max_prompts, j.countries as max_countries, j.trial,
         row_number() over (partition by pr.organisation_id order by pr.created_at, pr.id) as n,
         min(pr.created_at) over (partition by pr.organisation_id, pr.country) as country_since
@@ -60,7 +60,8 @@ export async function scheduleRuns(day: string, projectId?: string): Promise<num
 async function scheduleOptional(day: string, ent: Row[], projectId?: string): Promise<number> {
   const extra = LIVE_ENGINES.filter((e) => !e.core && !e.scheduled && engineReady(e.id)).map((e) => e.id);
   if (!extra.length) return 0;
-  const rows = await db()`select pr.id, pr.project_id, pr.organisation_id, e.engine from prompts pr join projects p on p.id = pr.project_id and p.archived_at is null
+  const rows =
+    await db()`select pr.id, pr.project_id, pr.organisation_id, e.engine from prompts pr join projects p on p.id = pr.project_id and p.archived_at is null and (p.pitch_ends_on is null or p.pitch_ends_on >= ${day}::date)
     cross join unnest(pr.engines) as e(engine)
     where pr.status = 'active' and e.engine = any(${extra}) and pr.organisation_id = any(${ent.map((e) => e.organisation_id)}::uuid[]) ${projectId ? db()`and pr.project_id = ${projectId}` : db()``}
       and not exists (select 1 from runs x where x.prompt_id = pr.id and x.engine = e.engine and x.slot = 'scheduled' and x.run_on > ${day}::date - 7)

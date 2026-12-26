@@ -28,6 +28,7 @@ const DEFAULTS = {
   trello: "https://api.trello.com",
   exchange: "https://www.ecb.europa.eu",
   salesforce: "https://login.salesforce.com",
+  vercel: "https://api.vercel.com",
 } as const;
 export type Service = keyof typeof DEFAULTS;
 

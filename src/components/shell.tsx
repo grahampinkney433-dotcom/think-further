@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { setTheme, signOut } from "@/app/actions/auth";
+import { helpFor } from "@/lib/help";
 import type { CurrentUser, Workspace } from "@/services/auth";
 import type { OrgCtx } from "@/services/context";
 import { Lockup } from "./brand";
@@ -161,6 +162,11 @@ export async function Shell({ user, ctx, workspaces, projectId, children }: { us
           </Banner>
         )}
         <main id="main" className="mx-auto max-w-[1240px] p-4 pb-24 sm:p-8">
+          <p className="no-print -mt-1 mb-3 text-right text-sm">
+            <Link href={helpFor(path)} className="text-link underline">
+              Help with this page
+            </Link>
+          </p>
           {children}
         </main>
         {projectId && (

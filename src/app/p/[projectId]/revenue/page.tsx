@@ -5,13 +5,14 @@ import { BarList, LineChart } from "@/components/chart";
 import { link, queryOf } from "@/components/data";
 import { ActionForm, AutoSelect, Submit } from "@/components/form";
 import { Badge, ButtonLink, Card, Check, EmptyState, EvidenceTag, Field, Grid, Input, More, Notice, PageHeader, Select, Stack, Stat, Table, Tabs, Td, Term, TextLink } from "@/components/ui";
+import { SavedViews } from "@/components/views";
 import { CHANNELS, ENGINE_LABELS, type Span } from "@/lib/attribution";
 import { ENGINES, engineName, integrations } from "@/lib/config";
 import { money, number, percent, plural, shortDate } from "@/lib/format";
 import type { Rate } from "@/lib/metrics";
 import { requireProject } from "@/services/auth";
 import type { Ctx } from "@/services/context";
-import { before, type Filter, filterFrom } from "@/services/measure";
+import { before, beforeLabel, type Filter, filterFrom } from "@/services/measure";
 import { type PaidGroup, paidAndAi } from "@/services/paid";
 import { type Basis, CUTS, type Cut, cut, market, overviewWithTrend, promptWorth, quality, reconcile, revenueSeries, type Split, searchInfluence, settings } from "@/services/revenue";
 
@@ -88,7 +89,7 @@ async function Overview({ ctx, f, base, by, kind }: { ctx: Ctx; f: Filter; base:
               trend={
                 change === null || Math.min(now.orders.observed.n || 99, old.orders.observed.n || 99) < 10
                   ? null
-                  : { direction: change > 0.02 ? "up" : change < -0.02 ? "down" : "flat", text: `${percent(Math.abs(change))} on the period before`, good: change > 0 }
+                  : { direction: change > 0.02 ? "up" : change < -0.02 ? "down" : "flat", text: `${percent(Math.abs(change))} on ${beforeLabel(f)}`, good: change > 0 }
               }
             />
             <Stat label={<Term k="ai_revenue_share">AI revenue share</Term>} value={percent(h.share, 1)} evidence="Observed" detail={`Of ${money(h.total, cur)} in total`} />
@@ -556,6 +557,7 @@ export default async function Revenue({ params, searchParams }: { params: Promis
     <>
       <PageHeader title="Revenue" intro="Is AI search making you money? Every number says how we know it." />
       <Tabs label="Revenue views" current={view} items={VIEWS.map(([key, label]) => ({ key, label, href: link(`${base}/revenue`, queryOf(f), { view: key }) }))} />
+      <SavedViews ctx={ctx} page="revenue" query={q} />
       {view !== "settings" && (
         <form method="get" className="no-print mb-5">
           {view && <input type="hidden" name="view" value={view} />}

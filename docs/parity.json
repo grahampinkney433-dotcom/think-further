@@ -230,15 +230,16 @@
   "id": "P17",
   "feature": "Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts",
   "seenIn": "Peec, Scrunch",
-  "status": "todo",
+  "status": "done",
   "files": [
    "src/services/accuracy.ts",
-   "src/app/p/[projectId]/settings/facts/page.tsx"
+   "src/services/alerts.ts"
   ],
   "tests": [
-   "tests/db/act.test.ts"
+   "tests/db/act.test.ts",
+   "tests/db/report.test.ts"
   ],
-  "note": "Checking works. Alerts arrive with P59 in Phase 5"
+  "note": ""
  },
  {
   "id": "P18",
@@ -641,54 +642,97 @@
   "id": "P51",
   "feature": "Custom dashboards, saved views, date comparison, annotations",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/dashboards.ts",
+   "src/services/blocks.ts",
+   "src/components/dashboard-editor.tsx",
+   "src/components/views.tsx"
+  ],
+  "tests": [
+   "tests/db/report.test.ts",
+   "tests/e2e/report.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P52",
   "feature": "Shareable read-only links with expiry and password",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/shares.ts",
+   "src/app/s/[token]/page.tsx"
+  ],
+  "tests": [
+   "tests/db/report.test.ts",
+   "tests/e2e/report.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P53",
   "feature": "Scheduled PDF and email reports, white label",
   "seenIn": "Searchable",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/reports.ts",
+   "src/providers/pdf/report.tsx",
+   "src/services/branding.ts"
+  ],
+  "tests": [
+   "tests/db/report.test.ts",
+   "tests/unit/report.test.ts",
+   "tests/e2e/report.spec.ts"
+  ],
+  "note": "A customer's own web address for links needs hosting keys. See NEEDS_GRAHAM.md"
  },
  {
   "id": "P54",
   "feature": "Alerts by email, Slack and webhook: visibility drop, competitor overtakes, new negative claim, lost citation, bot blocked",
   "seenIn": "Market standard",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/alerts.ts",
+   "src/services/webhooks.ts"
+  ],
+  "tests": [
+   "tests/db/report.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P55",
   "feature": "CSV and JSON export, REST API, MCP server, Looker Studio connector",
   "seenIn": "Peec, Otterly, Searchable, Profound",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/operations.ts",
+   "src/services/api.ts",
+   "src/services/mcp.ts",
+   "src/services/exports.ts",
+   "integrations/looker-studio/Code.gs"
+  ],
+  "tests": [
+   "tests/db/report.test.ts",
+   "tests/unit/report.test.ts"
+  ],
+  "note": "The Looker Studio connector is tested outside Google. Listing it in the gallery needs Graham"
  },
  {
   "id": "P56",
   "feature": "Projects/workspaces, unlimited seats, roles, client-only role, agency overview",
   "seenIn": "Searchable, Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/organisations.ts",
+   "src/services/portfolio.ts"
+  ],
+  "tests": [
+   "tests/db/services.test.ts",
+   "tests/db/isolation.test.ts",
+   "tests/db/report.test.ts"
+  ],
   "note": ""
  },
  {
@@ -720,9 +764,18 @@
   "id": "P59",
   "feature": "Embedded help, glossary, onboarding checklist, demo workspace",
   "seenIn": "Market standard",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "docs/help/start.md",
+   "src/lib/help.ts",
+   "src/services/checklist.ts",
+   "scripts/seed-demo.ts"
+  ],
+  "tests": [
+   "tests/unit/report.test.ts",
+   "tests/db/report.test.ts",
+   "tests/e2e/report.spec.ts"
+  ],
   "note": ""
  },
  {
@@ -788,9 +841,15 @@
   "id": "P65",
   "feature": "Agency pitch workspace for a prospect",
   "seenIn": "Searchable, AthenaHQ",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/organisations.ts",
+   "src/services/dashboards.ts",
+   "src/services/branding.ts"
+  ],
+  "tests": [
+   "tests/db/report.test.ts"
+  ],
   "note": ""
  },
  {
@@ -880,9 +939,16 @@
   "id": "D4",
   "feature": "Customer branding on reports, brand kit, role-based home",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/branding.ts",
+   "src/services/brandkit.ts"
+  ],
+  "tests": [
+   "tests/db/report.test.ts",
+   "tests/unit/report.test.ts",
+   "tests/e2e/report.spec.ts"
+  ],
   "note": ""
  },
  {
@@ -918,9 +984,14 @@
   "id": "D7",
   "feature": "The Monday brief",
   "seenIn": "Alugence",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/brief.ts",
+   "src/services/reports.ts"
+  ],
+  "tests": [
+   "tests/db/report.test.ts"
+  ],
   "note": ""
  }
 ]

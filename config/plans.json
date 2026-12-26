@@ -13,6 +13,7 @@
   "minStarterMargin": 0.35,
   "costAlertThreshold": 0.8,
   "globalDailySpendCapUsd": 50,
+  "apiCallsPerMinute": 120,
   "plans": {
     "trial": {
       "name": "Trial",

@@ -4,11 +4,12 @@ import { BarList, LineChart } from "@/components/chart";
 import { FailureNote, Filters, link, queryOf, RateCell, RateStat, ScoreParts, Sentiment } from "@/components/data";
 import { ActionForm, AutoSelect, Submit } from "@/components/form";
 import { Card, cx, EmptyState, Field, Grid, Input, More, Notice, PageHeader, Stack, Stat, Table, Tabs, Td, Term, TextLink, Updated } from "@/components/ui";
+import { SavedViews } from "@/components/views";
 import { engineName, location } from "@/lib/config";
 import { ago, isoDay, number, percent, shortDate } from "@/lib/format";
 import { difference } from "@/lib/metrics";
 import { requireProject } from "@/services/auth";
-import { annotations, breakdown, facets, filterFrom, lastUpdated, METRIC_LABELS, type Metric, series, summary } from "@/services/measure";
+import { annotations, beforeLabel, breakdown, facets, filterFrom, lastUpdated, METRIC_LABELS, type Metric, series, summary } from "@/services/measure";
 
 import { Perception } from "./perception";
 
@@ -50,6 +51,7 @@ export default async function Visibility({ params, searchParams }: { params: Pro
         keep={{ view, metric: q.metric, rival: q.rival }}
         extra={!view && <AutoSelect name="metric" label="Chart" value={metric} options={Object.entries(METRIC_LABELS).map(([value, label]) => ({ value, label }))} />}
       />
+      <SavedViews ctx={ctx} page="visibility" query={q} />
     </>
   );
   if (!own || !s.hasData)
@@ -230,13 +232,20 @@ export default async function Visibility({ params, searchParams }: { params: Pro
             label={<Term k="alugence_score">Alugence Score</Term>}
             value={own.now.score ?? "No data"}
             evidence="Observed"
-            detail={own.previous?.score != null ? `${own.previous.score} in the period before` : "Out of 100"}
+            detail={own.previous?.score != null ? `Was ${own.previous.score}, ${beforeLabel(f)}` : "Out of 100"}
             href={answers({})}
           />
-          <RateStat term="mention_rate" label="Mention rate" now={own.now.mentionRate} before={own.previous?.mentionRate} href={answers({ mentioned: own.brand.id })} />
-          <RateStat term="citation_rate" label="Citation rate" now={own.now.citationRate} before={own.previous?.citationRate} href={answers({ cited: "1" })} />
-          <RateStat term="recommendation_rate" label="Recommendation rate" now={own.now.recommendationRate} before={own.previous?.recommendationRate} href={answers({ mentioned: own.brand.id })} />
-          <RateStat term="share_of_voice" label="Share of voice" now={own.now.shareOfVoice} before={own.previous?.shareOfVoice} href={answers({ mentioned: own.brand.id })} />
+          <RateStat term="mention_rate" label="Mention rate" now={own.now.mentionRate} before={own.previous?.mentionRate} href={answers({ mentioned: own.brand.id })} since={beforeLabel(f)} />
+          <RateStat term="citation_rate" label="Citation rate" now={own.now.citationRate} before={own.previous?.citationRate} href={answers({ cited: "1" })} since={beforeLabel(f)} />
+          <RateStat
+            term="recommendation_rate"
+            label="Recommendation rate"
+            now={own.now.recommendationRate}
+            before={own.previous?.recommendationRate}
+            href={answers({ mentioned: own.brand.id })}
+            since={beforeLabel(f)}
+          />
+          <RateStat term="share_of_voice" label="Share of voice" now={own.now.shareOfVoice} before={own.previous?.shareOfVoice} href={answers({ mentioned: own.brand.id })} since={beforeLabel(f)} />
           <Stat label={<Term k="weighted_share">Weighted share of voice</Term>} value={percent(own.now.weightedShare)} evidence="Observed" detail="Being named earlier counts for more" />
           <Stat
             label={<Term k="average_position">Average position</Term>}

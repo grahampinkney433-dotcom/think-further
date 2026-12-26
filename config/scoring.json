@@ -8,5 +8,6 @@
   "minSampleForAttributionModel": 28,
   "minSegmentSize": 20,
   "industryBenchmark": { "minOrganisations": 5, "minAnswers": 100 },
-  "edgeSimilarityMin": 0.92
+  "edgeSimilarityMin": 0.92,
+  "alerts": { "visibilityDropPoints": 5, "lostCitationAnswers": 3 }
 }

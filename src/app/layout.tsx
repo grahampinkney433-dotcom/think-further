@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { ReactNode } from "react";
 import { appUrl, isProduction } from "@/lib/env";
 import "./globals.css";
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const theme = (await cookies()).get("theme")?.value;
+  // Shared reports are always light, because a customer's own colours are chosen and checked against white.
+  const shared = (await headers()).get("x-path")?.startsWith("/s/");
+  const theme = shared ? "light" : (await cookies()).get("theme")?.value;
   return (
     <html lang="en-GB" data-theme={theme === "dark" || theme === "light" ? theme : undefined}>
       <body>

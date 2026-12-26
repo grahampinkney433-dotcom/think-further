@@ -41,7 +41,7 @@ test("a problem is found, fixed and checked, and a page is written, approved and
 
   // Who can get in.
   await page.goto(`${base}/site?view=access`);
-  await page.getByRole("button", { name: "Check now" }).click();
+  await page.getByRole("button", { name: /^Check (now|again)$/ }).click();
   await expect(page.getByRole("row", { name: /CCBot/ })).toContainText("Kept out by robots.txt", { timeout: 30_000 });
 
   // Facts first, then write, correct, approve.

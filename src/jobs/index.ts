@@ -2,6 +2,7 @@ import { db, json } from "@/lib/db";
 import { addDays, isoDay } from "@/lib/format";
 import { log } from "@/lib/log";
 import { checkClaims } from "@/services/accuracy";
+import { checkAll } from "@/services/alerts";
 import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
 import { sendTrialReminders } from "@/services/billing";
 import { findNewCompetitors } from "@/services/brands";
@@ -10,8 +11,9 @@ import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/h
 import { syncAll, syncOne, updateRates } from "@/services/integrations";
 import { measureAll, measureChange } from "@/services/lift";
 import { refreshAll } from "@/services/recommend";
+import { sendDue } from "@/services/reports";
 import { questionsFromSearch, refreshSegments } from "@/services/segments";
-import { runCrawl, weeklyCrawls } from "@/services/site";
+import { accessCheck, runCrawl, weeklyCrawls } from "@/services/site";
 import { runSnapshot } from "@/services/snapshots";
 import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
 import type { JobName } from "./queue";
@@ -90,7 +92,14 @@ export const JOBS: Partial<Record<JobName, Job>> = {
     cron: "12 1 * * *",
     concurrency: 3,
     description: "Reads customers' websites and looks for problems",
-    run: async (p) => (p.auditId ? runCrawl(p.auditId) : { started: await weeklyCrawls() }),
+    run: async (p) => {
+      if (!p.auditId) return { started: await weeklyCrawls() };
+      const done = await runCrawl(p.auditId);
+      // The weekly read also asks whether AI crawlers are let in, so a new block is noticed without anyone looking.
+      const [a] = await db()`select project_id from audits where id = ${p.auditId}`;
+      if (a) await accessCheck(await systemContext(a.project_id)).catch((e) => log("warn", "access_check.failed", { reason: (e as Error).message }));
+      return done;
+    },
   },
   recommend: {
     cron: "26 6 * * *",
@@ -115,6 +124,8 @@ export const JOBS: Partial<Record<JobName, Job>> = {
     description: "Tests recorded changes against matched prompts",
     run: async (p) => (p.id ? measureChange(p.id) : { measured: await measureAll() }),
   },
+  alerts: { cron: "8 7 * * *", concurrency: 1, description: "Looks for drops, lost links, wrong claims and blocked crawlers, and tells people", run: (p) => checkAll(p.projectId, p.day) },
+  reports: { cron: "24 7 * * *", concurrency: 1, description: "Sends reports and the Monday brief that are due", run: (p) => sendDue(p.day) },
   snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },
   housekeeping: {
     cron: "17 3 * * *",

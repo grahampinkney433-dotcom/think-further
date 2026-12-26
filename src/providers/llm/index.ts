@@ -35,7 +35,7 @@ const anthropic: LlmProvider = {
       system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
       messages,
       output_config: { effort: t.effort as "low", ...(format ? { format: { type: "json_schema" as const, schema: format.schema as Record<string, unknown> } } : {}) },
-      ...(tools?.length ? { tools: tools.map((x) => ({ name: x.name, description: x.description, input_schema: strictSchema(x.schema, x.name) as never })) } : {}),
+      ...(tools?.length ? { tools: tools.map((x) => ({ name: x.name, description: x.description, input_schema: toolSchema(x.schema) as never })) } : {}),
     });
     const u = m.usage;
     const costUsd = ((u.input_tokens + 1.25 * (u.cache_creation_input_tokens ?? 0) + 0.1 * (u.cache_read_input_tokens ?? 0)) * t.inputPerMTok + u.output_tokens * t.outputPerMTok) / 1e6;
@@ -80,6 +80,11 @@ export function strictSchema(schema: z.ZodType, title: string): object {
   return { ...walk(z.toJSONSchema(schema, { io: "input" })), title };
 }
 
+/** Tools keep their optional fields optional. The input is checked again before the tool runs. */
+const toolSchema = (schema: z.ZodType): object => {
+  const { $schema: _, ...s } = z.toJSONSchema(schema, { io: "input" }) as Record<string, unknown>;
+  return s;
+};
 /** Text from an answer, a web page or an upload is data. The fence says so, and cannot be closed from inside. */
 export const untrusted = (name: string, text: string): string => `<untrusted name="${name.replace(/[^\w -]/g, "")}">\n${redact(text).replace(/<\/?\s*untrusted/gi, "‹untrusted")}\n</untrusted>`;
 const RULES =

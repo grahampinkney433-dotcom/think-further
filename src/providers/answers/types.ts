@@ -3,6 +3,8 @@ export type Cited = { url: string; title: string; position: number };
 export type ShownProduct = { title: string; position: number; price: number | null; currency: string | null; merchant: string | null; url: string | null; query: string | null };
 export type ShownAd = { title: string; snippet: string | null; url: string | null; domain: string | null; advertiser: string | null; shown: boolean };
 export type ShownPlace = { name: string; position: number; address: string | null; rating: number | null; url: string | null };
+/** A forum or video page Google ranks for the question, whether or not the AI answer used it. */
+export type Thread = { url: string; title: string; snippet: string | null; rank: number; channel: string };
 export type Answer = {
   engine: string;
   surface: "API" | "Interface";
@@ -17,6 +19,7 @@ export type Answer = {
   products: ShownProduct[];
   ads: ShownAd[];
   places: ShownPlace[];
+  threads?: Thread[];
   features: string[];
   /** False when the search ran but the engine showed no AI answer. That is a finding, not a failure. */
   hasAnswer: boolean;

@@ -2,13 +2,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { GET as snapshotStatus } from "@/app/api/v1/snapshots/[token]/route";
 import { POST as snapshotApi } from "@/app/api/v1/snapshots/route";
 import { runJob } from "@/jobs";
-import { closeDb, db } from "@/lib/db";
+import { closeDb, db, withSession } from "@/lib/db";
 import { getAnswer, listAnswers } from "@/services/answers";
 import { allBrands, decideBrand, findNewCompetitors, removeBrand, saveBrand } from "@/services/brands";
-import { projectContext } from "@/services/context";
+import { needsSso, orgContext, projectContext } from "@/services/context";
 import { discover, finishSetup } from "@/services/discovery";
 import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
 import { breakdown, facets, lastDays, promptTable, series, summary } from "@/services/measure";
+import { auditLog, updateOrganisation, updateSso } from "@/services/organisations";
 import { addPrompts, editPrompts, readImport, suggestions, suggestPrompts } from "@/services/prompts";
 import { claimSnapshot, publicSnapshot, runSnapshot, snapshotByToken, startSnapshot } from "@/services/snapshots";
 import { citationGap, mentionGap, sourceTable, sourceTypes } from "@/services/sources";
@@ -237,6 +238,38 @@ describe("housekeeping", () => {
     expect(await purgeCancelled()).toBe(0);
     await db()`update subscriptions set cancelled_at = now() - interval '400 days' where organisation_id = ${t.orgId}`;
     expect(await purgeCancelled()).toBe(1);
+  });
+  it("keeps data for as long as the workspace chose, within its plan", async () => {
+    const t = await tracked("Short", true, ["best beans"]);
+    const details = { name: "Short", billingEmail: "bills@example.com", currency: "GBP" };
+    await expect(updateOrganisation(t.ctx, { ...details, retentionMonths: 600 })).rejects.toThrow(/Choose between 1 and/);
+    await updateOrganisation(t.ctx, { ...details, retentionMonths: 1 });
+    await db()`select app.ensure_partitions(4, 1)`;
+    await db()`update daily_metrics set day = day - 60 where project_id = ${t.projectId}`;
+    await applyRetention();
+    expect((await db()`select count(*)::int as n from daily_metrics where project_id = ${t.projectId}`)[0].n).toBe(0);
+  });
+  it("asks for company sign-in only from people who are not owners, and only for a domain you proved", async () => {
+    const t = await makeTenant("Signs");
+    const [other, viewer] = [await makeTenant("Elsewhere"), await makeUser("viewer")];
+    await expect(updateSso(t.ctx, { domain: null, required: true })).rejects.toThrow(/domain first/);
+    await expect(updateSso(t.ctx, { domain: "signs.example", required: true })).rejects.toThrow(/Verify that you own/);
+    for (const o of [t, other])
+      await db()`insert into verified_domains (organisation_id, project_id, domain, token, verified_at) values (${o.orgId}, ${o.projectId}, 'signs.example', ${o.orgId}, now())`;
+    await updateSso(t.ctx, { domain: "signs.example", required: true });
+    await expect(updateSso(other.ctx, { domain: "signs.example", required: false })).rejects.toThrow(/already uses that domain/);
+    await db()`insert into members (organisation_id, user_id, role) values (${t.orgId}, ${viewer}, 'viewer')`;
+    const [owner, member] = [await orgContext(t.userId, t.orgId), await orgContext(viewer, t.orgId)];
+    expect([needsSso(owner, { sso: false }), needsSso(member, { sso: false }), needsSso(member, { sso: true })]).toEqual([false, true, false]);
+    await expect(updateSso(member, { domain: null, required: false })).rejects.toThrow();
+  });
+  it("records who changed what, and nobody can rewrite it", async () => {
+    const t = await makeTenant("Logged");
+    await updateOrganisation(t.ctx, { name: "Logged", billingEmail: "a@example.com", currency: "GBP", retentionMonths: null });
+    const [row] = await auditLog(t.ctx);
+    expect(row).toMatchObject({ action: "workspace.updated", user_id: t.userId });
+    for (const change of ["update audit_log set action = 'x'", "delete from audit_log"]) await expect(withSession(t.ctx.session, (tx) => tx.unsafe(change))).rejects.toThrow(/permission denied/);
+    expect(await auditLog((await makeTenant("Nosy")).ctx)).toHaveLength(0);
   });
   it("warns the owner once when a workspace nears its cost cap", async () => {
     process.env.PLATFORM_ADMIN_EMAILS = "owner@example.com";

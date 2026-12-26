@@ -31,8 +31,26 @@ const ENGINE: Record<string, string> = {
 };
 const today = () => dfs.day ?? new Date().toISOString().slice(0, 10);
 
+/** A plain search for a name on one website. The third result is a near miss that never names it. */
+function serpFor(q: string): Obj {
+  const site = q.match(/(?<!-)site:(\S+)/)?.[1] ?? "coffeeforum.example";
+  const term = q.match(/"([^"]+)"/)?.[1] ?? q;
+  return {
+    keyword: q,
+    items: [1, 2, 3].map((i) => ({
+      type: "organic",
+      rank_group: i,
+      rank_absolute: i,
+      url: `https://www.${site}/example/${i}-${encodeURIComponent(term.toLowerCase().replace(/ /g, "-"))}`,
+      domain: site,
+      title: i === 3 ? "Something else entirely" : `${term}: ${i === 1 ? "is it worth it?" : "my honest review"}`,
+      description: i === 3 ? "A page about tea." : `People talk about ${term} here.`,
+    })),
+  };
+}
 function result(kind: string, body: Obj): Obj | "fail" | "none" {
   const engine = ENGINE[kind];
+  if (/^".+" -?site:/.test(body.keyword)) return serpFor(body.keyword);
   const o = dfs.override?.(body.keyword, engine);
   if (o === "fail") return "fail";
   const a = { ...makeAnswer(body.keyword, engine, today(), dfs.strength), ...(o && o !== "none" ? o : {}) };
@@ -161,7 +179,7 @@ export function handleDataForSeo(req: IncomingMessage, res: ServerResponse, url:
   if (path === "ai_optimization/llm_mentions/search/live") {
     const target = input[0].target[0];
     const word = target.keyword ?? target.domain;
-    const items = WORLD.prompts.map((q, i) => ({
+    const items = [...WORLD.prompts.slice(0, 7), "do coffee subscriptions post to flats"].map((q, i) => ({
       question: q,
       ai_search_volume: 900 - i * 80,
       sources: WORLD.sources.slice(0, 3).map((s) => ({ url: s.url, title: s.title, domain: host2(s.url) })),
@@ -172,33 +190,7 @@ export function handleDataForSeo(req: IncomingMessage, res: ServerResponse, url:
     }));
     return send(envelope([done("mentions", { target: word, total_count: 128, items: items.slice(0, input[0].limit ?? 10) }, 0.11)]));
   }
-  if (path === "serp/google/organic/live/regular" || path === "serp/google/organic/live/advanced") {
-    const q = String(input[0].keyword);
-    const site = q.match(/site:(\S+)/)?.[1] ?? "www.reddit.com";
-    const term = q
-      .replace(/site:\S+/, "")
-      .replace(/"/g, "")
-      .trim();
-    return send(
-      envelope([
-        done(
-          "serp",
-          {
-            keyword: q,
-            items: [1, 2, 3].map((i) => ({
-              type: "organic",
-              rank_group: i,
-              url: `https://${site.replace(/\/.*/, "")}/example/${i}-${encodeURIComponent(term)}`,
-              domain: site,
-              title: `${term}: post ${i}`,
-              description: i === 1 ? `People discuss ${WORLD.brand.name} and Old Quay Roasters here.` : `People discuss Old Quay Roasters here.`,
-            })),
-          },
-          0.002,
-        ),
-      ]),
-    );
-  }
+  if (path === "serp/google/organic/live/regular" || path === "serp/google/organic/live/advanced") return send(envelope([done("serp", serpFor(String(input[0].keyword)), 0.002)]));
   return send({ status_code: 40400, status_message: `No mock for ${path}`, tasks: [] });
 }
 const host2 = (u: string) => new URL(u).hostname;

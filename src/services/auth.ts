@@ -4,7 +4,7 @@ import { asUser, db, type Row } from "@/lib/db";
 import { optional } from "@/lib/env";
 import { UserError } from "@/lib/errors";
 import { authClient } from "@/lib/supabase";
-import { type Ctx, type OrgCtx, orgContext, projectContext } from "./context";
+import { type Ctx, needsSso, type OrgCtx, orgContext, projectContext } from "./context";
 
 export type CurrentUser = { id: string; email: string; name: string | null; homeRole: "owner" | "marketer" | "agency" | "ecommerce"; sso: boolean; isPlatformAdmin: boolean };
 
@@ -29,9 +29,8 @@ export async function requireUser(next = "/start"): Promise<CurrentUser> {
   return (await currentUser()) ?? redirect(`/login?next=${encodeURIComponent(next)}`);
 }
 
-/** When a workspace requires single sign-on, only owners may still use a password, so nobody is locked out. */
 function checkSso(user: CurrentUser, ctx: OrgCtx) {
-  if (ctx.organisation.sso_required && !user.sso && ctx.role !== "owner") redirect("/login?problem=sso");
+  if (needsSso(ctx, user)) redirect("/login?problem=sso");
 }
 /** Someone else's workspace looks exactly like one that does not exist. */
 async function orNotFound<T>(work: Promise<T>): Promise<T> {

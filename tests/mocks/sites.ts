@@ -26,6 +26,7 @@ export const FERNBROOK: Record<string, string> = {
     `<link rel="canonical" href="https://${WORLD.brand.domain}/subscriptions">`,
   ),
   "/about": shell("About us", "", "<h1>About Fernbrook</h1><p>A small roastery.</p>"),
+  "/cart": shell("Your basket", "", "<h1>Your basket</h1><p>Your basket is empty.</p>"),
   "/thin": `<!doctype html><html><head><title></title></head><body><div id="root"></div><script src="/app.js"></script></body></html>`,
 };
 for (const p of WORLD.products)
@@ -35,6 +36,15 @@ for (const p of WORLD.products)
     `<h1>${p.title}</h1><p>£${p.price.toFixed(2)}</p><button>Add to basket</button>`,
     `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.title, sku: p.sku, offers: { "@type": "Offer", price: p.price, priceCurrency: "GBP", availability: "https://schema.org/InStock" } })}</script>`,
   );
+
+/** A Google Merchant Center feed with one product missing its barcode and picture. */
+export const feedXml = (host: string): string =>
+  `<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel><title>Fernbrook</title>${WORLD.products
+    .map(
+      (p, i) =>
+        `<item><g:id>${p.sku}</g:id><title>${p.title}</title><link>https://${host}/products/${p.sku.toLowerCase()}</link><g:price>${p.price.toFixed(2)} GBP</g:price><g:availability>${i === 3 ? "out_of_stock" : "in_stock"}</g:availability><g:brand>Fernbrook</g:brand><description>Fresh roasted coffee, ground to suit how you brew it at home or sent as whole beans.</description>${i ? `<g:gtin>501234567890${[0, 0, 7, 4][i]}</g:gtin><g:image_link>https://${host}/img/${i}.jpg</g:image_link>` : ""}<g:product_type>Coffee</g:product_type></item>`,
+    )
+    .join("")}</channel></rss>`;
 
 export function handleSites(req: IncomingMessage, res: ServerResponse, url: URL): boolean {
   const m = url.pathname.match(/^\/site\/([^/]+)(\/.*)?$/);
@@ -47,6 +57,13 @@ export function handleSites(req: IncomingMessage, res: ServerResponse, url: URL)
   };
   const set = pages.get(`${host}${path}${url.search}`) ?? pages.get(`${host}${path}`);
   if (set) return send(typeof set === "function" ? set(req.headers["user-agent"] ?? "") : set);
+  if (path === "/ads.txt")
+    return host === "dailygrindreview.example"
+      ? send({ html: "# sellers\ngoogle.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\nadnetwork.example, 123, RESELLER", type: "text/plain" })
+      : send({ status: 404, html: "Not found" });
+  if (host === "dailygrindreview.example" && path === "/")
+    return send({ html: shell("Daily Grind Review", "Coffee, tested", `<h1>Coffee, tested</h1><p>Reviews.</p><a href="/media-kit">Advertise with us</a>`) });
+  if (path === "/feed.xml") return send({ html: feedXml(host), type: "application/xml" });
   if (path === "/robots.txt") return send({ html: `User-agent: *\nAllow: /\nDisallow: /private\n\nUser-agent: CCBot\nDisallow: /\n\nSitemap: https://${host}/sitemap.xml`, type: "text/plain" });
   if (path === "/sitemap.xml")
     return send({

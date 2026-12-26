@@ -10,7 +10,7 @@ Copy your line from Settings, Connections, Your website. Put it before `</head>`
 <script async src="https://app.alugence.ai/t.js" data-key="YOUR_KEY"></script>
 ```
 
-On WordPress, use our plugin. On Shopify, use the theme snippet.
+On WordPress, [download our plugin](/api/downloads/alugence-ai-visibility.zip) and upload it under Plugins, Add New. On Shopify, [download the theme snippet](/api/downloads/alugence.liquid), add it to your theme and put your website key on its first line.
 
 ## Forms
 
@@ -37,3 +37,7 @@ window.alugence.consent(true);
 Call `window.alugence.consent(false)` to forget it. By default it is kept for 30 days. Change that with `data-days`, up to 180.
 
 It never collects names, email addresses, form answers or IP addresses.
+
+## Count AI agents
+
+Add `data-agents="on"` to the line, and switch it on in the app under Site, AI crawler visits. The script then counts visits that behave like software. It sends the page and the signs it saw, and nothing about the visitor.

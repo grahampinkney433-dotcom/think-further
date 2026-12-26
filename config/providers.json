@@ -23,7 +23,11 @@
       "llm_mentions_request": 0.1,
       "llm_mentions_row": 0.001,
       "ai_keyword_request": 0.01,
-      "ai_keyword_row": 0.0001
+      "ai_keyword_row": 0.0001,
+      "web_search": {
+        "standard": 0.0006,
+        "live": 0.002
+      }
     }
   },
   "perplexity": {

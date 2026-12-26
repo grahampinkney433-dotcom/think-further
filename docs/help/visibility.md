@@ -28,3 +28,11 @@ You can change how much each part counts towards the score. The formulas are on 
 Use “Compared with” to pick the period just before, or the same weeks a year earlier. Use “Pick dates” for your own dates. Add a note to a day, such as a launch, and it appears on every chart.
 
 Save any set of filters with “Save this view”. Everyone in your workspace can use it.
+
+## Next to search
+
+Puts your mention rate above your Google searches for the same weeks. If both rise, that is worth noticing. It does not prove one caused the other.
+
+## Your industry
+
+See where you stand among other workspaces in your industry. It is off until you join. If you join, your results are added to a total. Nobody sees your name, prompts or answers, and we show nothing until at least five workspaces in the same industry and country take part.

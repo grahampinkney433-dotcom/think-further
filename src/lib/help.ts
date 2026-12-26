@@ -21,8 +21,10 @@ export const HELP: { title: string; pages: [slug: string, name: string][] }[] = 
       ["sources", "Sources"],
       ["revenue", "Revenue"],
       ["actions", "Actions"],
+      ["workflows", "Workflows and routines"],
       ["content", "Content"],
       ["site", "Site"],
+      ["edge-pages", "Pages for AI crawlers"],
       ["products", "Products"],
       ["reports", "Reports"],
       ["alerts", "Alerts"],
@@ -42,6 +44,7 @@ export const HELP: { title: string; pages: [slug: string, name: string][] }[] = 
     title: "Connect other tools",
     pages: [
       ["website-script", "The website script"],
+      ["browser-extension", "Browser extension"],
       ["looker-studio", "Looker Studio"],
       ["mcp", "Your own AI assistant"],
       ["api", "REST API"],

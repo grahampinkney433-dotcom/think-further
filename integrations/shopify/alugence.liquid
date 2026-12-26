@@ -1,4 +1,5 @@
 {%- assign alugence_key = 'pk_YOUR_WEBSITE_KEY' -%}
+{%- assign alugence_agents = 'off' -%}{%- comment -%} 'on' counts AI agents that use a browser. {%- endcomment -%}
 {%- if question -%}
   <p class="cart-attribute__field">
     <label for="alugence-heard">How did you hear about us?</label>
@@ -11,7 +12,7 @@
     </select>
   </p>
 {%- else -%}
-  <script async src="https://app.alugence.ai/t.js" data-key="{{ alugence_key }}" onload="alugenceCart()"></script>
+  <script async src="https://app.alugence.ai/t.js" data-key="{{ alugence_key }}" data-agents="{{ alugence_agents }}" onload="alugenceCart()"></script>
   <script>
     // Puts the visit on the cart, so it reaches the order without a cookie.
     function alugenceCart() {

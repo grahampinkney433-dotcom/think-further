@@ -3,11 +3,12 @@ import { integrations as config } from "@/lib/config";
 import { headerKey, parseCsv, parseTable } from "@/lib/csv";
 import { json, type Row, type Tx } from "@/lib/db";
 import { UserError } from "@/lib/errors";
+import { EMPTY, type Metrics, metricsFor, type Rate, rate } from "@/lib/metrics";
 import { findPersonalData, redact } from "@/lib/pii";
 import { fold } from "@/lib/text";
 import { askJson, systemPrompt, untrusted } from "@/providers/llm";
 import { audit, type Ctx, read, write } from "./context";
-import { breakdown, type Filter } from "./measure";
+import { breakdown, type Filter, summary } from "./measure";
 import { addPrompts } from "./prompts";
 import { withCredits } from "./quota";
 import { facts, settings } from "./revenue";
@@ -86,9 +87,9 @@ export async function refreshSegments(ctx: Ctx): Promise<void> {
   });
 }
 
-const Persona = z.object({ name: z.string(), description: z.string(), questions: z.array(z.object({ text: z.string(), topic: z.string() })).max(20) });
+const Persona = z.object({ name: z.string(), description: z.string(), voice: z.string(), questions: z.array(z.object({ text: z.string(), topic: z.string() })).max(20) });
 const PERSONA = systemPrompt(
-  "You describe one typical customer from group totals, for a marketing team. Use only the facts given. Do not invent an age, a gender, a job, a photo or a real person's name. The name is a short role such as 'Repeat bean buyer'. The description is two plain sentences. Then write questions this customer would type into an AI assistant before buying: natural, under 15 words, mostly without a brand name.",
+  "You describe one typical customer from group totals, for a marketing team. Use only the facts given. Do not invent an age, a gender, a job, a photo or a real person's name. The name is a short role such as 'Repeat bean buyer'. The description is two plain sentences. The voice is one or two sentences this customer would type before a question, in the first person, such as 'I buy coffee beans every month for a small office.' It must not name any brand. Then write questions this customer would type into an AI assistant before buying: natural, under 15 words, mostly without a brand name.",
 );
 /** A persona made from group totals only. Its questions wait as suggestions until someone accepts them. */
 export async function makePersona(ctx: Ctx, segmentId: string): Promise<{ id: string; questions: number }> {
@@ -111,7 +112,7 @@ export async function makePersona(ctx: Ctx, segmentId: string): Promise<{ id: st
   const [row] = await write(
     ctx,
     (tx) =>
-      tx`insert into personas ${tx({ organisation_id: ctx.organisationId, project_id: ctx.projectId, name: p.name.slice(0, 80), description: p.description.slice(0, 600), segment_id: segmentId } as never)} returning id`,
+      tx`insert into personas ${tx({ organisation_id: ctx.organisationId, project_id: ctx.projectId, name: p.name.slice(0, 80), description: p.description.slice(0, 600), voice: p.voice.slice(0, 300), segment_id: segmentId } as never)} returning id`,
   );
   const r = await addPrompts(
     ctx,
@@ -273,3 +274,73 @@ export const isHeld = (text: string, held: Hold[]): Hold | undefined => {
   const t = ` ${fold(text)} `;
   return held.find((h) => h.title.length > 4 && t.includes(` ${fold(h.title)} `));
 };
+
+// ---------- asking as a persona ----------
+export async function savePersona(ctx: Ctx, i: { name: string; description: string; voice: string }, id?: string): Promise<string> {
+  const row = { name: i.name.trim().slice(0, 80), description: i.description.trim().slice(0, 600) || i.voice.trim().slice(0, 600), voice: i.voice.replace(/\s+/g, " ").trim().slice(0, 300) };
+  if (!row.name || row.voice.length < 10) throw new UserError("Give the persona a name, and say what they would tell an assistant first.");
+  const personal = findPersonalData(`${row.name} ${row.description} ${row.voice}`);
+  if (personal) throw new UserError(`This looks like it contains ${personal}. Describe a type of customer, not a real person.`);
+  const [r] = await write(ctx, (tx) =>
+    id
+      ? tx`update personas set ${tx(row as never)} where id = ${id} and project_id = ${ctx.projectId} returning id`
+      : tx`insert into personas ${tx({ ...row, organisation_id: ctx.organisationId, project_id: ctx.projectId } as never)} returning id`,
+  );
+  if (!r) throw new UserError("Choose a persona.");
+  return r.id;
+}
+/** Asks the same questions again as this persona. Each copy counts as a prompt, and the plain one stays so the two can be compared. */
+export async function askAs(ctx: Ctx, personaId: string, promptIds: string[]): Promise<{ added: number; duplicates: number }> {
+  const [persona] = await read(ctx, (tx) => tx`select id from personas where id = ${personaId} and project_id = ${ctx.projectId}`);
+  if (!persona) throw new UserError("Choose a persona.");
+  const plain = await read(ctx, (tx) => tx`select * from prompts where project_id = ${ctx.projectId} and id = any(${promptIds}::uuid[]) and persona_id is null`);
+  if (!plain.length) throw new UserError("Choose prompts that are not already asked by a persona.");
+  const r = await addPrompts(
+    ctx,
+    plain.map((p) => ({
+      text: p.text,
+      country: p.country,
+      language: p.language,
+      topic: p.topic,
+      tags: p.tags,
+      engines: p.engines,
+      frequency: p.frequency,
+      intent: p.intent,
+      funnel: p.funnel,
+      demand: null,
+      origin: "persona",
+      personaId,
+      basedOn: p.id,
+    })) as never,
+  );
+  // The city is copied as stored. It has already been checked.
+  await write(ctx, (tx) => tx`update prompts c set city = p.city from prompts p where c.based_on = p.id and c.id = any(${r.added}::uuid[]) and p.city is not null`);
+  return { added: r.added.length, duplicates: r.duplicates };
+}
+export type PersonaResult = { id: string; name: string; prompts: number; own: Metrics; plain: Rate | null; leader: { name: string; rate: number | null } | null };
+/** Results for each persona. "plain" is the same questions, asked by nobody in particular, over the same days. */
+export async function personaResults(ctx: Ctx, f: Filter): Promise<PersonaResult[]> {
+  const list = await listPersonas(ctx);
+  return Promise.all(
+    list.map(async (p) => {
+      const s = await summary(ctx, { ...f, persona: p.id, compare: undefined });
+      const [n] = await read(
+        ctx,
+        (
+          tx,
+        ) => tx`select (select count(*)::int from prompts where project_id = ${ctx.projectId} and persona_id = ${p.id} and status = 'active') as prompts, sum(d.mentions)::int as k, sum(d.valid_answers)::int as n
+          from daily_metrics d join brands b on b.id = d.brand_id and b.kind = 'own' where d.project_id = ${ctx.projectId} and d.day between ${f.from} and ${f.to} ${f.engine ? tx`and d.engine = ${f.engine}` : tx``}
+          and d.prompt_id in (select based_on from prompts where persona_id = ${p.id} and based_on is not null)`,
+      );
+      const rival = s.brands.filter((b) => b.brand.kind === "competitor").sort((a, b) => (b.now.mentionRate.value ?? 0) - (a.now.mentionRate.value ?? 0))[0];
+      return {
+        id: p.id,
+        name: p.name,
+        prompts: n.prompts,
+        own: s.own?.now ?? metricsFor(EMPTY, { mentions: 0, positionWeight: 0 }),
+        plain: n.n ? rate(n.k, n.n) : null,
+        leader: rival ? { name: rival.brand.name, rate: rival.now.mentionRate.value } : null,
+      };
+    }),
+  );
+}

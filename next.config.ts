@@ -12,7 +12,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["postgres", "@react-pdf/renderer"],
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
-  outputFileTracingIncludes: { "/**": ["./brand/**/*", "./docs/help/**/*"] },
+  outputFileTracingIncludes: { "/**": ["./brand/**/*", "./docs/help/**/*"], "/api/downloads/[file]": ["./integrations/**/*"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -62,12 +62,12 @@ export function LineChart({
           return { stroke: STROKES[i], fill: FILLS[i], bg: BGS[i], dash: DASH[i] };
         })();
   const wide = W >= 560;
+  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.points.map((p) => p.high ?? p.value ?? 0))), format);
   const H = height,
-    L = format === "money" ? 60 : 44,
+    L = format === "money" ? 60 : max >= 10_000 ? 54 : 44,
     R = wide ? 150 : 14,
     T = 12,
     B = 28;
-  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.points.map((p) => p.high ?? p.value ?? 0))), format);
   const x = (i: number) => L + (days.length < 2 ? (W - L - R) / 2 : (i / (days.length - 1)) * (W - L - R));
   const y = (v: number) => T + (1 - v / max) * (H - T - B);
   if (!days.length) return <p className="text-muted">No data for these dates yet.</p>;
@@ -269,7 +269,7 @@ export function BarList({
                     <div aria-hidden="true" className="absolute top-1/2 h-px bg-text" style={{ left: `${(r.low / max) * 100}%`, width: `${((r.high - r.low) / max) * 100}%` }} />
                   )}
                 </div>
-                <span className="w-28 shrink-0 text-sm">
+                <span className="min-w-28 shrink-0 text-sm whitespace-nowrap">
                   {show(r.value, format, currency)}
                   {r.detail && <span className="text-muted"> {r.detail}</span>}
                 </span>

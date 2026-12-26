@@ -39,7 +39,7 @@ const attr = (e: Element | null, n: string) => (e ? (getAttributeValue(e, n) ?? 
 const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 export const typesOf = (n: Record<string, any>): string[] => ([] as unknown[]).concat(n["@type"] ?? []).map((t) => String(t).replace(/^https?:\/\/schema\.org\//i, ""));
 /** Every labelled item in the structured data, at any depth. */
-function allNodes(schema: unknown): Record<string, any>[] {
+export function allNodes(schema: unknown): Record<string, any>[] {
   const out: Record<string, any>[] = [];
   const walk = (v: any) => {
     if (Array.isArray(v)) v.forEach(walk);

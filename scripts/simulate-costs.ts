@@ -11,6 +11,7 @@ for (const queue of ["standard", "live"] as const) {
       core: usd(e.coreCost),
       perplexity: usd(e.perplexityCost),
       analysis: usd(e.analysisCost),
+      mentions: usd(e.mentionsCost),
       credits: usd(e.creditCost),
       "card fee": usd(e.cardFee),
       total: usd(e.total),

@@ -10,6 +10,7 @@ import { percent } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { brands, facets, filterFrom } from "@/services/measure";
 import { citationGap, mentionGap, sourceTable, sourceTypes } from "@/services/sources";
+import { Forums, Mentions, Places, SubQueries } from "./more";
 
 export const metadata: Metadata = { title: "Sources" };
 export default async function Sources({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -17,27 +18,50 @@ export default async function Sources({ params, searchParams }: { params: Promis
   const { ctx } = await requireProject(projectId);
   const q = await searchParams;
   const f = filterFrom(q);
-  const view = q.view === "gaps" ? "gaps" : "";
+  const view = ["gaps", "searches", "forums", "mentions", "places"].includes(q.view) ? q.view : "";
   const level = (["host", "url"].includes(q.level) ? q.level : "domain") as "domain" | "host" | "url";
   const base = `/p/${projectId}`,
     here = `${base}/sources`;
   const fc = await facets(ctx);
   const type = (SOURCE_TYPES as string[]).includes(q.type) ? q.type : undefined;
+  const tabs = (
+    <Tabs
+      label="Source views"
+      current={view}
+      items={[
+        ["", "Who gets linked to"],
+        ["gaps", "Gaps to close"],
+        ["searches", "Searches AI runs"],
+        ["forums", "Forums and video"],
+        ["mentions", "Where you are talked about"],
+        ["places", "Places to advertise"],
+      ].map(([key, label]) => ({ key, label, href: link(here, queryOf(f), { view: key }) }))}
+    />
+  );
   const head = (extra?: React.ReactNode) => (
     <>
       <PageHeader title="Sources" intro="The websites AI assistants read and link to when they answer your prompts." />
-      <Tabs
-        label="Source views"
-        current={view}
-        items={[
-          ["", "Who gets linked to"],
-          ["gaps", "Gaps to close"],
-        ].map(([key, label]) => ({ key, label, href: link(here, queryOf(f), { view: key }) }))}
-      />
+      {tabs}
       <Filters filter={f} engines={ctx.project.engines} facets={fc} keep={{ view, level: q.level, type: q.type, rival: q.rival }} extra={extra} />
       <SavedViews ctx={ctx} page="sources" query={q} />
     </>
   );
+  if (["searches", "forums", "mentions", "places"].includes(view)) {
+    const More = { searches: SubQueries, forums: Forums, mentions: Mentions, places: Places }[view as "forums"];
+    const can = ["owner", "admin", "editor"].includes(ctx.role) && ctx.access.level !== "read_only";
+    return (
+      <>
+        <PageHeader title="Sources" intro="The websites AI assistants read and link to when they answer your prompts." />
+        {tabs}
+        <Filters
+          filter={{ ...f, engine: undefined, topic: undefined, tag: undefined, country: undefined, branded: undefined }}
+          engines={[]}
+          keep={{ view, channel: q.channel, brand: q.brand, show: q.show }}
+        />
+        <More ctx={ctx} f={f} q={q} can={can} keep={{ view, ...(f.range === "custom" ? { from: f.from, to: f.to } : { range: f.range }) }} />
+      </>
+    );
+  }
   if (view === "gaps") {
     const [cites, names, list] = await Promise.all([citationGap(ctx, f), mentionGap(ctx, f, q.rival), brands(ctx)]);
     return (

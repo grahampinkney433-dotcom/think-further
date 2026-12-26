@@ -129,6 +129,8 @@ export async function checkProject(projectId: string, today = isoDay()): Promise
     if (!event) continue;
     made++;
     await send(ctx, rules.find((r) => r.kind === a.kind) as Row, event);
+    const { fireEvent } = await import("./workflows");
+    await fireEvent(ctx, `alert:${a.kind}`, event.id, { event: a.title, detail: a.detail, link: appUrl(a.link) });
   }
   return made;
 }

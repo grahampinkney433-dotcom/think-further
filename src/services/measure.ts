@@ -242,11 +242,11 @@ export const facets = (ctx: Ctx) =>
   });
 export const lastUpdated = async (ctx: Ctx): Promise<Date | null> =>
   (await read(ctx, (tx) => tx`select max(analysed_at) as at from answers where project_id = ${ctx.projectId} and answered_on > current_date - 45`))[0].at;
-export async function progress(ctx: Ctx): Promise<{ total: number; done: number; failed: number }> {
+export async function progress(ctx: Ctx): Promise<{ total: number; done: number; failed: number; justIn: boolean }> {
   const [r] = await read(
     ctx,
     (tx) =>
-      tx`select count(*)::int as total, count(*) filter (where status = 'done')::int as done, count(*) filter (where status = 'failed')::int as failed from runs where project_id = ${ctx.projectId} and run_on = (select max(run_on) from runs where project_id = ${ctx.projectId} and slot = 'scheduled') and slot = 'scheduled'`,
+      tx`select count(*)::int as total, count(*) filter (where status = 'done')::int as done, count(*) filter (where status = 'failed')::int as failed, coalesce(max(finished_at) > now() - interval '10 minutes', false) as "justIn" from runs where project_id = ${ctx.projectId} and run_on = (select max(run_on) from runs where project_id = ${ctx.projectId} and slot = 'scheduled') and slot = 'scheduled'`,
   );
   return r as never;
 }

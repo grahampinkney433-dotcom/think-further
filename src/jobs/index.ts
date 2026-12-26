@@ -4,18 +4,22 @@ import { log } from "@/lib/log";
 import { checkClaims } from "@/services/accuracy";
 import { checkAll } from "@/services/alerts";
 import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
+import { buildBenchmarks } from "@/services/benchmarks";
 import { sendTrialReminders } from "@/services/billing";
 import { findNewCompetitors } from "@/services/brands";
 import { systemContext } from "@/services/context";
+import { recheckEdge } from "@/services/edge";
 import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
 import { syncAll, syncOne, updateRates } from "@/services/integrations";
 import { measureAll, measureChange } from "@/services/lift";
 import { refreshAll } from "@/services/recommend";
 import { sendDue } from "@/services/reports";
+import { queueMentions, runLookups } from "@/services/research";
 import { questionsFromSearch, refreshSegments } from "@/services/segments";
 import { accessCheck, runCrawl, weeklyCrawls } from "@/services/site";
 import { runSnapshot } from "@/services/snapshots";
 import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
+import { dueWorkflows, runWorkflow } from "@/services/workflows";
 import type { JobName } from "./queue";
 
 export type Payload = Record<string, any>;
@@ -126,6 +130,23 @@ export const JOBS: Partial<Record<JobName, Job>> = {
   },
   alerts: { cron: "8 7 * * *", concurrency: 1, description: "Looks for drops, lost links, wrong claims and blocked crawlers, and tells people", run: (p) => checkAll(p.projectId, p.day) },
   reports: { cron: "24 7 * * *", concurrency: 1, description: "Sends reports and the Monday brief that are due", run: (p) => sendDue(p.day) },
+  watch: {
+    cron: "37 * * * *",
+    concurrency: 1,
+    description: "Weekly searches for brand mentions, industry comparisons, and the daily check on pages served to AI crawlers",
+    run: async (p) => {
+      const today = p.day ?? isoDay();
+      const monday = new Date(today).getUTCDay() === 1;
+      return {
+        queued: monday || p.force ? await queueMentions(today) : 0,
+        lookups: await runLookups(),
+        benchmarks: p.force || (new Date().getUTCHours() === 5 && monday) ? await buildBenchmarks(today) : null,
+        edge: await recheckEdge(p.projectId),
+      };
+    },
+  },
+  workflows: { cron: "48 * * * *", concurrency: 1, description: "Starts workflows and routines that are due", run: () => dueWorkflows() },
+  workflow_run: { concurrency: 5, description: "Runs one workflow", run: (p) => runWorkflow(p.id) },
   snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },
   housekeeping: {
     cron: "17 3 * * *",

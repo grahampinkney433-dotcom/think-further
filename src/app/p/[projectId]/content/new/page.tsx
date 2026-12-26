@@ -71,7 +71,7 @@ export default async function New({ params, searchParams }: { params: Promise<{ 
             </fieldset>
           )}
           <Field label="Notes for the writer" name="instructions" hint="Who it is for, what to include, what to avoid. Do not add personal details.">
-            <Textarea name="instructions" rows={4} maxLength={2000} />
+            <Textarea name="instructions" rows={4} maxLength={2000} defaultValue={typeof q.about === "string" ? `Answer this search: ${q.about.slice(0, 300)}` : ""} />
           </Field>
           <Submit pending="Writing. This can take a minute or two…">Write it</Submit>
         </ActionForm>

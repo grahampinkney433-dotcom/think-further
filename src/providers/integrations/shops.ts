@@ -5,6 +5,7 @@ import { domainOf } from "@/lib/domains";
 import { customerHost } from "@/lib/endpoints";
 import { env } from "@/lib/env";
 import { UserError } from "@/lib/errors";
+import { readFeed } from "@/lib/feed";
 import { ProviderError } from "@/lib/http";
 import { safeFetch } from "@/lib/net";
 import { stripHtml } from "@/lib/text";
@@ -88,7 +89,7 @@ const ORDERS = `query Orders($after: String, $q: String) { orders(first: 100, af
     customerJourneySummary { customerOrderIndex firstVisit { ${VISIT} } lastVisit { ${VISIT} } }
     lineItems(first: 50) { nodes { sku quantity discountedTotalSet { shopMoney { amount } } product { productType } variant { inventoryItem { unitCost { amount } } } } } } } }`;
 const PRODUCTS = `query Products($after: String) { shop { currencyCode } products(first: 100, after: $after, query: "status:active") { pageInfo { hasNextPage endCursor }
-  nodes { title vendor productType onlineStoreUrl variants(first: 100) { nodes { sku title barcode price inventoryQuantity availableForSale inventoryItem { unitCost { amount } } legacyResourceId } } } } }`;
+  nodes { title vendor productType onlineStoreUrl description(truncateAt: 5000) featuredMedia { preview { image { url } } } variants(first: 100) { nodes { sku title barcode price inventoryQuantity availableForSale inventoryItem { unitCost { amount } } legacyResourceId } } } } }`;
 const shopifyVisit = (v: any, site: string): Visit | null =>
   v ? classifyVisit({ referrer: v.referrerUrl, landing: v.landingPage, source: v.utmParameters?.source, medium: v.utmParameters?.medium, site }) : null;
 
@@ -177,6 +178,8 @@ export const shopifyConnector: Connector = {
               cost: v.inventoryItem?.unitCost ? Number(v.inventoryItem.unitCost.amount) : null,
               stock: v.inventoryQuantity,
               availability: v.availableForSale ? "in stock" : "out of stock",
+              description: p.description || null,
+              imageUrl: p.featuredMedia?.preview?.image?.url ?? null,
             }),
           ),
         ),
@@ -271,7 +274,7 @@ export const woocommerce: Connector = {
         }),
     );
     const { data: currency } = await shopJson("WooCommerce", `https://${creds.site}/wp-json/wc/v3/data/currencies/current?_fields=code`, { headers: wooAuth(creds) }).catch(() => ({ data: null }));
-    await all("products?status=publish&_fields=id,sku,name,permalink,price,stock_quantity,stock_status,categories,global_unique_id,short_description", (rows) =>
+    await all("products?status=publish&_fields=id,sku,name,permalink,price,stock_quantity,stock_status,categories,global_unique_id,short_description,images", (rows) =>
       save({
         products: rows.map(
           (p): ProductIn => ({
@@ -284,9 +287,39 @@ export const woocommerce: Connector = {
             stock: p.stock_quantity,
             availability: p.stock_status === "instock" ? "in stock" : p.stock_status === "onbackorder" ? "on back order" : "out of stock",
             category: p.categories?.[0]?.name ?? null,
+            description: p.short_description ? stripHtml(p.short_description).slice(0, 5000) : null,
+            imageUrl: p.images?.[0]?.src ?? null,
           }),
         ),
       }),
     );
   },
 };
+
+// ---------- Google Merchant Center product feed ----------
+/** The feed file a shop already gives Google. No Google sign-in is needed, and it has fields shop APIs leave out. */
+export const productFeed: Connector = {
+  id: "product_feed",
+  name: "Google product feed",
+  group: "shop",
+  reads: "Your product list: name, price, stock, barcode, picture and delivery. It holds no customer data.",
+  needs: [],
+  fields: [{ name: "url", label: "Feed address", hint: "In Merchant Center: Settings, Data sources, then your file. XML, TSV and CSV work." }],
+  withKeys: async (i) => {
+    const url = (i.url ?? "").trim();
+    if (!/^https:\/\//.test(url)) throw new UserError("Enter the full address of the feed, starting with https.");
+    const { products } = await loadFeed(url);
+    if (!products.length) throw new UserError("We could read that file, but found no products in it.");
+    const host = new URL(url).hostname;
+    return { creds: { url }, account: { id: host, name: `${host} (${products.length} products)` } };
+  },
+  sync: async ({ creds, currency, save }) => {
+    const { products } = await loadFeed(String(creds.url));
+    for (let i = 0; i < products.length; i += 1000) await save({ products: products.slice(i, i + 1000).map((p) => ({ ...p, currency: p.currency ?? currency })) });
+  },
+};
+async function loadFeed(url: string) {
+  const r = await safeFetch(url, { maxBytes: 40_000_000, timeoutMs: 60_000 });
+  if (r.status !== 200) throw new UserError(`The feed answered with code ${r.status}. Check that the address opens without signing in.`);
+  return readFeed(r.body);
+}

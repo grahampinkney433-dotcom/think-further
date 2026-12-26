@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Alugence: can AI quote this page?",
+  "short_name": "Alugence page check",
+  "version": "1.0.0",
+  "description": "Checks whether AI assistants can reach, read and quote the page you are on. It runs in your browser and sends nothing to us.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_title": "Can AI quote this page?" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "default-src 'self'; connect-src http: https:; style-src 'self'; object-src 'none'; frame-src 'none'" }
+}

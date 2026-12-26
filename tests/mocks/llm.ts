@@ -142,6 +142,22 @@ export const setTask = (name: string, fn: (input: string) => unknown) => {
   TASKS[name] = fn;
 };
 
+/** Stands in for the assistant: looks at the overview, then answers with the first rate it was given. Asked to track something, it proposes it. */
+function chat(b: Obj): Obj[] {
+  const last = b.messages.at(-1);
+  const words = typeof last.content === "string" ? last.content : "";
+  const has = (n: string) => b.tools?.some((t: Obj) => t.name === n);
+  const call = (name: string, input: Obj) => [{ type: "tool_use", id: `t${b.messages.length}`, name, input }];
+  if (words && has("add_prompts") && /\btrack\b/i.test(words)) return call("add_prompts", { prompts: [{ text: "best coffee subscription for a small office" }] });
+  if (words && has("get_overview")) return call("get_overview", {});
+  const got = JSON.stringify(last.content);
+  if (/Saved as a proposal/.test(got)) return [{ type: "text", text: "Shall I start tracking that question? It fits what offices ask you." }];
+  const rate = Number(got.match(/mention_rate\W+value\W+([\d.]+)/)?.[1]);
+  if (rate)
+    return [{ type: "text", text: `Assistants named you in **${Math.round(rate * 100)}%** of answers.\n\n- You are named less than your strongest competitor.\n- Subscriptions are your best topic.` }];
+  return [{ type: "text", text: "## This week\n\nYou were named more often than last week. Fix the page summary next." }];
+}
+
 export function handleLlm(req: IncomingMessage, res: ServerResponse, url: URL, body: string): boolean {
   const send = (status: number, o: unknown) => {
     res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(o));
@@ -199,7 +215,7 @@ export function handleLlm(req: IncomingMessage, res: ServerResponse, url: URL, b
   if (custom === "refusal") return message([], "refusal");
   if (typeof custom === "string") return message([{ type: "text", text: custom }]);
   if (task === "chat" && !custom) {
-    const content = llm.chat?.(b) ?? [{ type: "text", text: "Here is what I found." }];
+    const content = llm.chat?.(b) ?? chat(b);
     return message(content, content.some((c) => c.type === "tool_use") ? "tool_use" : "end_turn");
   }
   return message([{ type: "text", text: JSON.stringify(custom ?? TASKS[task]?.(input) ?? fill(b.output_config.format.schema)) }]);

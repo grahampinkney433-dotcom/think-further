@@ -43,7 +43,7 @@ export default async function Connections({ params, searchParams }: { params: Pr
   // Only ask a provider for its account list when there is a choice to make.
   const choices = new Map<string, Account[] | string>();
   if (admin) await Promise.all(rows.filter((r) => !r.account_id || q.change === r.provider).map(async (r) => choices.set(r.provider, await accountsOf(ctx, r.provider).catch((e) => messageOf(e)))));
-  const tag = `<script async src="${appUrl("/t.js")}" data-key="${key}"></script>`;
+  const tag = `<script async src="${appUrl("/t.js")}" data-key="${key}"${ctx.project.watch_agents ? ' data-agents="on"' : ""}></script>`;
   return (
     <>
       <PageHeader title="Settings" intro="Connect the tools you already use. We only read from them, except where you choose to send drafts or tasks. You can disconnect at any time." />
@@ -239,8 +239,8 @@ export default async function Connections({ params, searchParams }: { params: Pr
               <Snippet label="3. Pass the visit into a form (optional)" code={`<form data-alugence> … </form>`} />
               <Snippet label="4. When a visitor agrees to analytics cookies (optional)" code={`<script>window.alugence && window.alugence.consent(true)</script>`} />
               <p className="text-muted">
-                On Shopify, add the script in your theme and use the order number in step 2. On WordPress and WooCommerce, install our plugin, which does all of this for you.{" "}
-                <TextLink href="/docs/website-script">Read the full guide</TextLink>
+                On WordPress and WooCommerce, install <TextLink href="/api/downloads/alugence-ai-visibility.zip">our plugin</TextLink>, which does all of this for you. On Shopify, use{" "}
+                <TextLink href="/api/downloads/alugence.liquid">our theme snippet</TextLink>. <TextLink href="/docs/website-script">Read the full guide</TextLink>
               </p>
             </Stack>
           </Card>

@@ -23,6 +23,7 @@
     "jobs": "tsx scripts/run-job.ts",
     "simulate-costs": "tsx scripts/simulate-costs.ts",
     "parity": "tsx scripts/check-parity.ts",
+    "build:extension": "tsx scripts/build-extension.ts",
     "check": "scripts/check.sh",
     "dev:services": "scripts/dev-services.sh && tsx tests/mocks/server.ts"
   },

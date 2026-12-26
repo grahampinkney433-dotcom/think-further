@@ -1,11 +1,16 @@
 import { CORE_ENGINES, PLAN_IDS, type PlanId, plan, plans, providers } from "./config";
 
+/** One brand and two rivals, on three sites, once a week. A test compares this with what the job queues. */
+export const MENTION_SEARCHES = 9;
+
 export type PlanEconomics = {
   plan: PlanId;
   coreAnswers: number;
   coreCost: number;
   perplexityCost: number;
   analysisCost: number;
+  /** The weekly search for pages that mention the brand and its two main competitors. */
+  mentionsCost: number;
   creditCost: number;
   cardFee: number;
   total: number;
@@ -24,9 +29,10 @@ export function planEconomics(id: PlanId, queue: "standard" | "live" = "standard
   const perplexityAnswers = p.prompts * p.perplexityPerMonth;
   const perplexityCost = perplexityAnswers * providers.perplexity.budgetPerAnswer;
   const analysisCost = (coreAnswers + perplexityAnswers) * providers.analysis.budgetPerAnswer;
+  const mentionsCost = p.projects * MENTION_SEARCHES * (days / 7) * providers.dataforseo.prices.web_search.standard;
   const creditCost = p.modelledCreditSpendUsd;
   const cardFee = p.priceUsd > 0 ? p.priceUsd * plans.cardFee.percent + plans.cardFee.fixed : 0;
-  const fixed = coreCost + perplexityCost + analysisCost;
+  const fixed = coreCost + perplexityCost + analysisCost + mentionsCost;
   const total = fixed + creditCost + cardFee;
   return {
     plan: id,
@@ -34,6 +40,7 @@ export function planEconomics(id: PlanId, queue: "standard" | "live" = "standard
     coreCost,
     perplexityCost,
     analysisCost,
+    mentionsCost,
     creditCost,
     cardFee,
     total,

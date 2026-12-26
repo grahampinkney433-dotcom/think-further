@@ -49,11 +49,32 @@ async function analyse(run: Row, brands: TrackedBrand[]): Promise<void> {
     if (raw.fanout.length)
       await tx`insert into fanout_queries ${tx([...new Set((raw.fanout as string[]).map((q) => q.trim().toLowerCase()).filter(Boolean))].map((query) => ({ ...at, prompt_id: run.prompt_id, engine: run.engine, query, seen_on: run.run_on })))} on conflict (prompt_id, engine, query, seen_on) do update set times = fanout_queries.times + 1`;
     if (raw.products.length) {
-      const catalogue = await tx`select id, title, gtin, url from products where project_id = ${run.project_id}`;
-      await tx`insert into product_mentions ${tx((raw.products as Row[]).map((p) => ({ ...extra, product_id: matchProduct(p as { title: string }, catalogue), position: p.position, title: p.title, merchant: p.merchant, price: p.price, currency: p.currency, url: p.url, fanout_query: p.query })) as never)}`;
+      const match = productMatcher(await tx`select id, title, url from products where project_id = ${run.project_id}`);
+      await tx`insert into product_mentions ${tx((raw.products as Row[]).map((p) => ({ ...extra, product_id: match(p as { title: string }), position: p.position, title: p.title, merchant: p.merchant, price: p.price, currency: p.currency, url: p.url, fanout_query: p.query })) as never)}`;
     }
     if (raw.ads.length)
       await tx`insert into ad_observations ${tx((raw.ads as Row[]).map((a) => ({ ...extra, advertiser: a.advertiser, title: a.title, snippet: a.snippet, url: a.url, domain: a.domain, shown: a.shown })) as never)}`;
+    if (raw.threads.length) {
+      const used = new Set((raw.citations as Row[]).map((c) => c.url));
+      await tx`insert into ranked_threads ${tx(
+        (raw.threads as Row[]).map((t) => {
+          const named = findMentions(`${t.title}\n${t.snippet ?? ""}`, brands).mentions.map((m) => brands.find((b) => b.id === m.brandId));
+          return {
+            ...at,
+            prompt_id: run.prompt_id,
+            seen_on: run.run_on,
+            channel: t.channel,
+            url: t.url,
+            title: t.title,
+            snippet: t.snippet,
+            rank: t.rank,
+            cited: used.has(t.url),
+            own_named: named.some((b) => b?.kind === "own"),
+            rivals: named.flatMap((b) => (b?.kind === "competitor" ? [b.name] : [])),
+          };
+        }) as never,
+      )} on conflict do nothing`;
+    }
     if (raw.places.length)
       await tx`insert into place_observations ${tx((raw.places as Row[]).map((p) => ({ ...extra, position: p.position, name: p.name, address: p.address, rating: p.rating, url: p.url, brand_id: findMentions(p.name, brands).mentions[0]?.brandId ?? null })) as never)}`;
   });
@@ -65,27 +86,55 @@ export const featuresOf = (raw: Row): string[] =>
     Boolean,
   ) as string[];
 
-/** Same address first, then every word of the catalogue title present in the shown title. */
-export function matchProduct(shown: { title: string; url?: string | null }, catalogue: Row[]): string | null {
-  const path = (u: string | null | undefined) => {
-    try {
-      const x = new URL(u ?? "");
-      return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "");
-    } catch {
-      return null;
-    }
+const wordsOf = (t: string) =>
+  fold(t)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+const addressOf = (u: string | null | undefined) => {
+  try {
+    const x = new URL(u ?? "");
+    return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "");
+  } catch {
+    return null;
+  }
+};
+/** Same address first, then every word of the catalogue title present in the shown title. Built once so a big catalogue stays quick. */
+export function productMatcher(catalogue: Row[]): (shown: { title: string; url?: string | null }) => string | null {
+  const byAddress = new Map<string, string>();
+  const byFirst = new Map<string, { id: string; words: string[]; length: number }[]>();
+  for (const c of catalogue) {
+    const at = addressOf(c.url);
+    if (at && !byAddress.has(at)) byAddress.set(at, c.id);
+    const words = wordsOf(c.title);
+    if (words.length < 2) continue;
+    const entry = { id: c.id as string, words, length: c.title.length as number };
+    const same = byFirst.get(words[0]);
+    if (same) same.push(entry);
+    else byFirst.set(words[0], [entry]);
+  }
+  return (shown) => {
+    const at = addressOf(shown.url);
+    const exact = at && byAddress.get(at);
+    if (exact) return exact;
+    const words = new Set(wordsOf(shown.title));
+    const fits = [...words].flatMap((w) => byFirst.get(w) ?? []).filter((c) => c.words.every((x) => words.has(x)));
+    return fits.sort((a, b) => b.length - a.length)[0]?.id ?? null;
   };
-  const at = path(shown.url);
-  const byUrl = at && catalogue.find((c) => path(c.url) === at);
-  if (byUrl) return byUrl.id;
-  const words = new Set(fold(shown.title).split(/[^\p{L}\p{N}]+/u));
-  const fits = catalogue.filter((c) => {
-    const w = fold(c.title)
-      .split(/[^\p{L}\p{N}]+/u)
-      .filter(Boolean);
-    return w.length > 1 && w.every((x) => words.has(x));
-  });
-  return fits.sort((a, b) => b.title.length - a.title.length)[0]?.id ?? null;
+}
+/** Links products AI has already shown to a catalogue that arrived, or changed, afterwards. */
+export async function relinkProducts(projectId: string): Promise<number> {
+  const sql = db();
+  const catalogue = await sql`select id, title, url from products where project_id = ${projectId}`;
+  if (!catalogue.length) return 0;
+  const match = productMatcher(catalogue);
+  const open = await sql`select title, url from product_mentions where project_id = ${projectId} and product_id is null group by title, url`;
+  const found = open.map((o) => ({ title: o.title as string, url: o.url as string | null, id: match(o as { title: string }) })).filter((o) => o.id);
+  for (let i = 0; i < found.length; i += 1000) {
+    const part = found.slice(i, i + 1000);
+    await sql`update product_mentions m set product_id = f.id from unnest(${part.map((f) => f.title)}::text[], ${part.map((f) => f.url)}::text[], ${part.map((f) => f.id)}::uuid[]) as f(title, url, id)
+      where m.project_id = ${projectId} and m.product_id is null and m.title = f.title and m.url is not distinct from f.url`;
+  }
+  return found.length;
 }
 
 /** Rebuilds the totals for these project days from the stored answers. Only scheduled checks count, so extra checks cannot skew a rate. */

@@ -259,28 +259,44 @@
   "id": "P19",
   "feature": "Industry benchmarks and category leaderboards from pooled, anonymised public answers",
   "seenIn": "Semrush, Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/benchmarks.ts",
+   "src/app/p/[projectId]/visibility/beside.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
+  "note": "Off until a workspace joins. Nothing shows below five workspaces. The board is empty until enough customers join"
  },
  {
   "id": "P20",
   "feature": "AI prompt and keyword demand estimates",
   "seenIn": "Profound, Peec, Semrush, Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/research.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
+  "note": "Exact question first, then its main phrase. Always labelled Estimated"
  },
  {
   "id": "P21",
   "feature": "Research any brand or topic without setup, using a licensed mentions database",
   "seenIn": "Ahrefs, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/research.ts",
+   "src/app/p/[projectId]/prompts/research/page.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
+  "note": "Runs on the supplier's mentions database. Results are kept for a week"
  },
  {
   "id": "P22",
@@ -299,18 +315,30 @@
   "id": "P23",
   "feature": "Personas applied to prompts",
   "seenIn": "Peec, Scrunch, Bluefish",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/segments.ts",
+   "src/app/p/[projectId]/prompts/personas/page.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P24",
   "feature": "Query fan-out: the sub-queries engines run, with coverage per sub-query",
   "seenIn": "Surfer, Peec, Semrush Enterprise AIO",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/research.ts",
+   "src/app/p/[projectId]/sources/more.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/unit/parity.test.ts"
+  ],
   "note": ""
  },
  {
@@ -371,18 +399,28 @@
   "id": "P29",
   "feature": "YouTube, Reddit and TikTok brand-mention monitoring",
   "seenIn": "Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/research.ts",
+   "src/app/p/[projectId]/sources/more.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
+  "note": "Weekly, for the brand and two competitors, through Google results"
  },
  {
   "id": "P30",
   "feature": "Search demand and web mentions alongside AI visibility",
   "seenIn": "Ahrefs, Semrush",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/research.ts",
+   "src/app/p/[projectId]/visibility/beside.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
   "note": ""
  },
  {
@@ -482,19 +520,35 @@
   "id": "P37",
   "feature": "Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log",
   "seenIn": "Adobe, Scrunch",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/edge.ts",
+   "src/lib/edge.ts",
+   "src/app/api/edge/route.ts",
+   "integrations/cloudflare-worker/worker.js"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/unit/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
+  "note": "The Worker has run in tests, not yet on a real Cloudflare site"
  },
  {
   "id": "P38",
   "feature": "Browser extension: is this page citable?",
   "seenIn": "Adobe",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "extension/src/citable.ts",
+   "extension/src/popup.ts",
+   "scripts/build-extension.ts"
+  ],
+  "tests": [
+   "tests/unit/extension.test.ts",
+   "tests/e2e/extension.spec.ts"
+  ],
+  "note": "Works when loaded by hand. The store listing needs the owner's account"
  },
  {
   "id": "P39",
@@ -573,18 +627,30 @@
   "id": "P44",
   "feature": "AI agent chat over the workspace: company context, memory, reusable skills",
   "seenIn": "Peec, Searchable, Profound",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/assistant.ts",
+   "src/app/p/[projectId]/assistant/page.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
   "note": ""
  },
  {
   "id": "P45",
   "feature": "Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid",
   "seenIn": "Profound",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/workflows.ts",
+   "src/components/workflow-editor.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
   "note": ""
  },
  {
@@ -606,36 +672,56 @@
   "id": "P47",
   "feature": "Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/integrations.ts",
+   "src/lib/feed.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/db/revenue.test.ts",
+   "tests/unit/parity.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P48",
   "feature": "SKU-level visibility, price shown, merchant shown, position, shopping fan-outs",
   "seenIn": "Profound, Peec, Searchable, Semrush Enterprise AIO",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/products.ts",
+   "src/app/p/[projectId]/products/page.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P49",
   "feature": "AI shopping agent readiness audit",
   "seenIn": "Searchable",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/products.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
+  "note": "Reads pages as an agent would. Never adds to a basket or buys"
  },
  {
   "id": "P50",
   "feature": "Library of ads shown in AI answers for tracked prompts",
   "seenIn": "Peec, Searchable",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/products.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
   "note": ""
  },
  {
@@ -755,10 +841,16 @@
   "id": "P58",
   "feature": "SSO/SAML, audit log, data retention controls",
   "seenIn": "Profound, Peec, Searchable",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "blocked",
+  "files": [
+   "src/services/organisations.ts",
+   "src/services/context.ts",
+   "src/app/o/[orgId]/settings/page.tsx"
+  ],
+  "tests": [
+   "tests/db/services.test.ts"
+  ],
+  "note": "Audit log and retention work. Single sign-on rules are tested, but a real sign-in needs SAML switched on in Supabase and a company identity provider"
  },
  {
   "id": "P59",
@@ -823,18 +915,28 @@
   "id": "P63",
   "feature": "Agent routines on a schedule that deliver a finished report",
   "seenIn": "Peec",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/workflows.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
   "note": ""
  },
  {
   "id": "P64",
   "feature": "Human review step and team activity view",
   "seenIn": "Profound",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/workflows.ts",
+   "src/app/p/[projectId]/actions/reviews/page.tsx"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/e2e/parity.spec.ts"
+  ],
   "note": ""
  },
  {
@@ -856,27 +958,43 @@
   "id": "P66",
   "feature": "Telling AI agents from people by on-page behaviour",
   "seenIn": "Profound",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/collect.ts",
+   "src/lib/site-script.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts",
+   "tests/unit/parity.test.ts"
+  ],
+  "note": "Counts only, labelled Estimated"
  },
  {
   "id": "P67",
   "feature": "Buying ads or partner placements on the pages AI cites",
   "seenIn": "Evertune",
-  "status": "todo",
-  "files": [],
-  "tests": [],
-  "note": ""
+  "status": "done",
+  "files": [
+   "src/services/products.ts",
+   "src/app/p/[projectId]/sources/placements/route.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
+  "note": "Finds places that sell space and exports a list. Never buys or changes an advert"
  },
  {
   "id": "P68",
   "feature": "Brand visibility in Reddit threads that rank in Google",
   "seenIn": "Ahrefs",
-  "status": "todo",
-  "files": [],
-  "tests": [],
+  "status": "done",
+  "files": [
+   "src/services/analysis.ts",
+   "src/services/research.ts"
+  ],
+  "tests": [
+   "tests/db/parity.test.ts"
+  ],
   "note": ""
  },
  {

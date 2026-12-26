@@ -75,3 +75,16 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 69 | Exports, the API and Looker Studio leave out answer wording, single orders and single leads | Supplier terms are not agreed, and orders are private | Yes, once a supplier agrees in writing |
 | 70 | A new report starts with the next full period | Nobody gets a surprise email about last week | Yes |
 | 71 | A customer's own report address needs a TXT record as well as a CNAME | A CNAME alone does not prove who is asking | No |
+| 72 | Industry comparison is off until a workspace joins, needs five workspaces and rounds to the nearest 5% | Pooled figures must not reveal one customer | Yes |
+| 73 | A question's demand uses its exact wording first, then its main phrase, and is always Estimated | Few long questions have a figure of their own | Yes |
+| 74 | Mentions are looked up weekly for the brand and its two most-named competitors, on the cheap queue | Costs about 2 cents a project each month | Yes |
+| 75 | Forum rankings come from the Google check we already pay for. We read the title and preview only | No extra cost, and no scraping of the forums | Yes |
+| 76 | We list places to advertise and never buy or change an advert | The spec forbids touching bids or budgets | No |
+| 77 | A persona adds a line before the question and is tracked as a separate prompt | The plain prompt stays, so the two can be compared | Yes |
+| 78 | A visit counts as an AI agent only with two signs, or when the browser says it is automated. Counts only | One sign alone catches people using a keyboard | Yes |
+| 79 | A page for AI crawlers is made only by taking things out, never by rewriting. Checked daily and taken down if it no longer matches | That is what keeps it from being cloaking | No |
+| 80 | Google's and Bing's crawlers never get the cleaner copy | They judge what people see | No |
+| 81 | The assistant suggests one change at a time and a person approves it. An email to someone outside the team needs an approval step | Nothing should happen by surprise | Yes |
+| 82 | The extension checks the page in the browser, sends nothing and asks for two permissions | Easier to trust and to get through store review | Yes |
+| 83 | Single sign-on is marked blocked | The rules are tested, but no real company sign-in has been possible | n/a |
+| 84 | The plugin, theme snippet, Worker and Looker files are downloaded from the app | Customers cannot be sent to a code repository | Yes |

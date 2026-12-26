@@ -12,3 +12,7 @@ Can AI read your website, and does it understand it?
 Some AI readers collect pages to train models. Others fetch a page to answer a question now. You can block the first and keep the second. The page says which is which.
 
 Pages checked count towards your plan each month.
+
+## AI agents using a browser
+
+Some assistants open your site in an ordinary browser, so their name is not in your logs. Switch this on and the [website script](/docs/website-script) counts visits that behave like software, such as clicks with no mouse movement. We keep counts only, never who visited. It is an estimate.

@@ -104,7 +104,7 @@ export default async function Customers({ params }: { params: Promise<{ projectI
           )}
         </Card>
         {personas.length > 0 && (
-          <Card title="Personas" note="Written by AI from group totals only. Use them to filter your prompts.">
+          <Card title="Personas" note="Written by AI from group totals only." action={<TextLink href={`/p/${projectId}/prompts/personas`}>Ask prompts as a persona</TextLink>}>
             <Grid>
               {personas.map((p) => (
                 <div key={p.id} className="rounded-control border border-line p-4">

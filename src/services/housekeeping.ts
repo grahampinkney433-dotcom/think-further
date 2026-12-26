@@ -28,6 +28,11 @@ export async function applyRetention(): Promise<Record<string, number>> {
         ["product_mentions", "seen_on"],
         ["ad_observations", "seen_on"],
         ["place_observations", "seen_on"],
+        ["ranked_threads", "seen_on"],
+        ["web_mentions", "seen_on"],
+        ["agent_visits", "day"],
+        ["workflow_runs", "created_at"],
+        ["agent_threads", "created_at"],
         ["runs", "run_on"],
         ["bot_hits", "day"],
         ["referral_daily", "day"],
@@ -51,6 +56,7 @@ export async function applyRetention(): Promise<Record<string, number>> {
   });
   bump("snapshots", (await db()`delete from snapshots where created_at < now() - interval '90 days'`).count);
   bump("research_cache", (await db()`delete from research_cache where expires_at < now()`).count);
+  bump("lookups", (await db()`delete from lookups where created_at < now() - interval '60 days'`).count);
   bump("job_runs", (await db()`delete from job_runs where started_at < now() - interval '30 days'`).count);
   bump("rate_limits", (await db()`delete from rate_limits where window_start < now() - interval '2 days'`).count);
   bump("email_log", (await db()`delete from email_log where created_at < now() - interval '400 days'`).count);

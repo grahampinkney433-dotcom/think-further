@@ -14,6 +14,7 @@ import { accessCheck, runCrawl } from "../src/services/site";
 import { addTask, moveTask } from "../src/services/tasks";
 import { FERNBROOK, handleSites, pages } from "../tests/mocks/sites";
 import { rng, WORLD } from "../tests/mocks/world";
+import { seedPages } from "./seed-demo-more";
 
 const FACTS = [
   ["price", "Monthly subscription", "£17 a month for 500g"],
@@ -105,6 +106,7 @@ export async function seedAct(ctx: Ctx, o: { changed: string; days: number }): P
     const [crawl] = await sql`insert into audits ${sql({ ...at, kind: "site", target: site, status: "queued", page_limit: 50 } as never)} returning id`;
     await runCrawl(crawl.id);
     await accessCheck(ctx, true);
+    await seedPages(ctx);
   } finally {
     server.close();
     process.env.MOCK_BASE_URL = was.base;

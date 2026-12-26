@@ -46,7 +46,8 @@ export default async function Home({ params, searchParams }: { params: Promise<{
   const canEdit = ["owner", "admin", "editor"].includes(ctx.role);
   const h = headline(m);
   const base = `/p/${projectId}`;
-  const running = p.total > 0 && p.done + p.failed < p.total;
+  // Answers land a moment before they are counted. Until they are, keep refreshing.
+  const running = p.total > 0 && (p.done + p.failed < p.total || (p.justIn && !s.hasData));
   const own = s.own;
   const answers = (extra: Record<string, string> = {}) => link(`${base}/answers`, { from: f.from, to: f.to }, extra);
   const rivals = s.brands.filter((b) => b.brand.kind === "competitor");

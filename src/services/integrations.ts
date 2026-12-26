@@ -14,6 +14,7 @@ import { log } from "@/lib/log";
 import { findPersonalData } from "@/lib/pii";
 import { connector, oauthReady } from "@/providers/integrations";
 import type { Account, Batch, Connector, Credentials, LeadIn, OrderIn } from "@/providers/integrations/types";
+import { relinkProducts } from "./analysis";
 import { assertAdmin, assertCanWrite, audit, type Ctx, read, systemContext } from "./context";
 
 const need = (id: string): Connector => {
@@ -159,6 +160,7 @@ export async function syncOne(id: string): Promise<{ ok: boolean; error?: string
     const creds = await credentialsOf(id);
     const currency = await currencyOf(ctx.projectId);
     await c.sync({ creds, accountId: row.account_id, settings: row.settings, from, to, currency, site: ctx.project.domain, save: (b) => saveBatch(ctx, c.id, b) });
+    await relinkProducts(ctx.projectId);
     if (!row.last_sync_at) await freshStats();
     await db()`update integrations set status = 'connected', last_sync_at = ${started}, last_error = null where id = ${id}`;
     return { ok: true };
@@ -313,10 +315,17 @@ export async function saveBatch(ctx: Ctx, system: string, b: Batch): Promise<voi
           stock: p.stock ?? null,
           availability: p.availability ?? null,
           category: p.category ?? null,
+          description: p.description?.slice(0, 5000) ?? null,
+          image_url: p.imageUrl ?? null,
+          shipping: p.shipping ?? null,
+          condition: p.condition ?? null,
+          mpn: p.mpn ?? null,
           source: system,
         })) as never,
       )} on conflict (project_id, sku) do update set title = excluded.title, brand = excluded.brand, url = excluded.url, gtin = excluded.gtin, price = excluded.price, currency = excluded.currency,
-        cost = coalesce(excluded.cost, products.cost), stock = excluded.stock, availability = excluded.availability, category = excluded.category, source = excluded.source, updated_at = now()`;
+        cost = coalesce(excluded.cost, products.cost), stock = excluded.stock, availability = excluded.availability, category = excluded.category,
+        description = coalesce(excluded.description, products.description), image_url = coalesce(excluded.image_url, products.image_url), shipping = coalesce(excluded.shipping, products.shipping),
+        condition = coalesce(excluded.condition, products.condition), mpn = coalesce(excluded.mpn, products.mpn), source = excluded.source, updated_at = now()`;
   });
 }
 const declare = async (tx: Tx, at: Row, kind: "order" | "lead", rows: { externalId: string; declared?: string | null; orderedAt?: string; createdOn?: string }[]) => {
@@ -352,7 +361,7 @@ export const IMPORTS = {
     also: ["stage", "value", "currency", "closed_date", "source", "medium", "referrer", "landing_page", "heard_about_us", "customer_id", "country", "segment"],
   },
   ad_terms: { name: "Google Ads search terms", needs: ["search_term", "month"], also: ["campaign", "clicks", "impressions", "cost", "conversions", "conv_value", "currency"] },
-  products: { name: "Products", needs: ["sku", "title"], also: ["brand", "url", "gtin", "price", "currency", "cost", "stock", "availability", "category"] },
+  products: { name: "Products", needs: ["sku", "title"], also: ["brand", "url", "gtin", "price", "currency", "cost", "stock", "availability", "category", "description", "image", "shipping", "mpn"] },
 } as const;
 export type ImportKind = keyof typeof IMPORTS;
 const ALIASES: Record<string, string> = {
@@ -398,6 +407,8 @@ const ALIASES: Record<string, string> = {
   product_type: "category",
   sku_list: "skus",
   barcode: "gtin",
+  image_link: "image",
+  image_url: "image",
 }; // prettier-ignore
 const STAGES: [RegExp, LeadIn["stage"]][] = [
   [/lost|disqual|unqual/, "lost"],
@@ -543,10 +554,15 @@ export async function importFile(ctx: Ctx, kind: ImportKind, text: string): Prom
         stock: r.stock ? Math.round(amount(r.stock)) : null,
         availability: r.availability || null,
         category: r.category || null,
+        description: r.description || null,
+        imageUrl: r.image || null,
+        shipping: r.shipping || null,
+        mpn: r.mpn || null,
       };
     });
   await saveBatch(ctx, "csv", b);
   await freshStats();
+  if (b.products?.length) await relinkProducts(ctx.projectId);
   const saved = rows.length - skipped.length;
   await audit(ctx, "data.imported", `${saved} ${spec.name.toLowerCase()}`);
   return { saved, skipped };

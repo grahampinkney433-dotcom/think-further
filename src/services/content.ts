@@ -3,6 +3,7 @@ import type { CreditAction } from "@/lib/config";
 import { type ContentScore, commonTerms, type Question, scoreContent, type Term, unbackedFigures } from "@/lib/content-score";
 import { json, type Row } from "@/lib/db";
 import { cleanUrl } from "@/lib/domains";
+import { appUrl } from "@/lib/env";
 import { UserError } from "@/lib/errors";
 import { pool } from "@/lib/http";
 import { safeFetch } from "@/lib/net";
@@ -11,7 +12,7 @@ import { findPersonalData } from "@/lib/pii";
 import { clip } from "@/lib/text";
 import { askJson, systemPrompt, untrusted } from "@/providers/llm";
 import { bannedIn, brandKit, facts } from "./brandkit";
-import { type Ctx, read, write } from "./context";
+import { audit, type Ctx, read, write } from "./context";
 import { withCredits } from "./quota";
 
 export const KINDS = { brief: "Brief", article: "Article", optimisation: "Better version of a page", faq: "Questions and answers", summary: "Summary", comparison: "Comparison" } as const;
@@ -110,7 +111,7 @@ const Section = z.object({ markdown: z.string().min(10) });
 const HOUSE = `Write Markdown. Start with the answer in one or two sentences. Give each section a clear heading. Keep paragraphs short. Use a list or table where it helps.
 Only state facts about the company that are in "Our facts" or on our own page. When a useful fact is missing, write [ADD: what is needed] and never guess it.
 Never invent reviews, customers, statistics, awards, prices, dates or sources. Do not say anything is "the best" without a source.`;
-async function voice(ctx: Ctx): Promise<{ system: string; input: string; sources: string[]; banned: string[] }> {
+export async function voice(ctx: Ctx): Promise<{ system: string; input: string; sources: string[]; banned: string[] }> {
   const [kit, list] = await Promise.all([brandKit(ctx), facts(ctx)]);
   const claims = (kit?.approved_claims ?? []) as string[],
     banned = (kit?.banned_phrases ?? []) as string[];
@@ -339,6 +340,12 @@ export async function setContentStatus(ctx: Ctx, id: string, status: string): Pr
     (tx) =>
       tx`update content_items set status = ${status}, reviewed_by = ${status === "approved" ? ctx.userId : null}, reviewed_at = ${status === "approved" ? tx`now()` : null}, updated_at = now() where id = ${id} and project_id = ${ctx.projectId}`,
   );
+  if (status === c.status) return;
+  await audit(ctx, { draft: "content.reopened", review: "content.sent_for_review", approved: "content.approved" }[status] as string, c.title);
+  if (status === "approved") {
+    const { fireEvent } = await import("./workflows");
+    await fireEvent(ctx, "content_approved", `${id}:${Date.now()}`, { event: `Approved: ${c.title}`, detail: clip(c.body, 900), link: appUrl(`/p/${ctx.projectId}/content/${id}`) });
+  }
 }
 export const removeContent = (ctx: Ctx, id: string) => write(ctx, (tx) => tx`delete from content_items where id = ${id} and project_id = ${ctx.projectId}`);
 

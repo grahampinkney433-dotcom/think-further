@@ -54,6 +54,11 @@ export type ProductIn = {
   stock?: number | null;
   availability?: string | null;
   category?: string | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  shipping?: string | null;
+  condition?: string | null;
+  mpn?: string | null;
 };
 export type Batch = {
   orders?: OrderIn[];

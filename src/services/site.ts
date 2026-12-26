@@ -98,10 +98,12 @@ export async function startCrawl(ctx: Ctx, pages?: number): Promise<string> {
   return a.id;
 }
 
+/** The words that show what a page covers: title, headings and the first part of the text. */
+const gistOf = (p: PageReport["page"]): string => [p.title, p.description, ...p.headings.map((h) => h.text), p.text.slice(0, 4000)].join("\n").slice(0, 6000);
 async function savePage(ctx: Ctx, auditId: string, url: string, r: PageReport, status: number): Promise<void> {
   const at = { organisation_id: ctx.organisationId, project_id: ctx.projectId };
-  await db()`insert into audit_pages ${db()({ ...at, audit_id: auditId, url, status_code: status, title: r.page.title.slice(0, 300), description: r.page.description.slice(0, 400), words: r.page.words, score: r.score, kind: r.kind, checks: json(db(), r.checks) } as never)}
-    on conflict (audit_id, url) do update set status_code = excluded.status_code, title = excluded.title, description = excluded.description, words = excluded.words, score = excluded.score, kind = excluded.kind, checks = excluded.checks, fetched_at = now()`;
+  await db()`insert into audit_pages ${db()({ ...at, audit_id: auditId, url, status_code: status, title: r.page.title.slice(0, 300), description: r.page.description.slice(0, 400), words: r.page.words, score: r.score, kind: r.kind, gist: gistOf(r.page), checks: json(db(), r.checks) } as never)}
+    on conflict (audit_id, url) do update set status_code = excluded.status_code, title = excluded.title, description = excluded.description, words = excluded.words, score = excluded.score, kind = excluded.kind, gist = excluded.gist, checks = excluded.checks, fetched_at = now()`;
 }
 /** Opens new issues, and closes ones that now pass. An issue someone chose to ignore stays ignored. */
 export async function recordIssues(ctx: Ctx, url: string, checks: CheckResult[]): Promise<{ fixed: number }> {

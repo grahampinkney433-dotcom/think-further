@@ -30,6 +30,12 @@ Every tenant table carries `organisation_id`, and most carry `project_id`. Polic
 
 `raw_answers`, `answers`, `mentions`, `citations` and `bot_hits` are partitioned by month. A nightly job creates partitions ahead of time and deletes rows past each plan's retention.
 
+## Assistant, workflows and pages for AI crawlers
+
+One list of operations (`src/services/operations.ts`) serves the REST API, the MCP server and the assistant. An operation that changes something is only ever proposed by the assistant, and runs when a person approves it. Workflows (`src/services/workflows.ts`) store each step's result, so a run can stop for approval and carry on later without repeating or paying for earlier steps.
+
+`src/lib/edge.ts` makes the cleaner copy by removing elements, then compares it with the page people see. `src/services/edge.ts` refuses to deploy a copy that fails and rechecks live ones daily. The Cloudflare Worker falls back to the normal page on any error or delay.
+
 ## Main risks
 
 | Risk | What we do |

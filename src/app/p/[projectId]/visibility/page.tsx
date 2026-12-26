@@ -11,6 +11,7 @@ import { difference } from "@/lib/metrics";
 import { requireProject } from "@/services/auth";
 import { annotations, beforeLabel, breakdown, facets, filterFrom, lastUpdated, METRIC_LABELS, type Metric, series, summary } from "@/services/measure";
 
+import { BesideSearch, Industry } from "./beside";
 import { Perception } from "./perception";
 
 export const metadata: Metadata = { title: "Visibility" };
@@ -19,7 +20,7 @@ export default async function Visibility({ params, searchParams }: { params: Pro
   const { ctx } = await requireProject(projectId);
   const q = await searchParams;
   const f = filterFrom(q);
-  const view = ["compare", "topics", "perception"].includes(q.view) ? q.view : "";
+  const view = ["compare", "topics", "perception", "search", "industry"].includes(q.view) ? q.view : "";
   const metric = (Object.keys(METRIC_LABELS).includes(q.metric) ? q.metric : "mentionRate") as Metric;
   const base = `/p/${projectId}`,
     here = `${base}/visibility`;
@@ -35,6 +36,8 @@ export default async function Visibility({ params, searchParams }: { params: Pro
         ["compare", "Head to head"],
         ["topics", "Topics and countries"],
         ["perception", "How AI describes you"],
+        ["search", "Next to search"],
+        ["industry", "Your industry"],
       ].map(([key, label]) => ({ key, label, href: link(here, queryOf(f), { view: key }) }))}
     />
   );
@@ -54,6 +57,14 @@ export default async function Visibility({ params, searchParams }: { params: Pro
       <SavedViews ctx={ctx} page="visibility" query={q} />
     </>
   );
+  if (view === "search" || view === "industry")
+    return (
+      <>
+        <PageHeader title="Visibility" intro="How often AI assistants name, link to and recommend you, next to your competitors." />
+        {tabs}
+        {view === "search" ? <BesideSearch ctx={ctx} f={f} /> : <Industry ctx={ctx} />}
+      </>
+    );
   if (!own || !s.hasData)
     return (
       <>

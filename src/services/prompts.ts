@@ -25,6 +25,7 @@ export type PromptInput = {
   engines?: string[] | null;
   frequency?: "daily" | "weekly";
   personaId?: string | null;
+  basedOn?: string | null;
   segmentId?: string | null;
   origin?: string;
   demand?: number | null;
@@ -103,6 +104,7 @@ export async function addPrompts(ctx: Ctx, inputs: PromptInput[], status: "activ
         status,
         origin: i.origin ?? "manual",
         persona_id: i.personaId || null,
+        based_on: i.basedOn || null,
         segment_id: i.segmentId || null,
         demand: i.demand ?? null,
         demand_source: i.demandSource ?? null,

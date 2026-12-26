@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { bulkPrompts } from "@/app/actions/project";
+import { findDemand } from "@/app/actions/research";
 import { Filters, link, queryOf, RateCell } from "@/components/data";
 import { ActionForm, Submit } from "@/components/form";
 import { Badge, ButtonLink, Card, EmptyState, Input, Meter, PageHeader, Stack, Table, Tabs, Td, Term, TextLink } from "@/components/ui";
 import { SavedViews } from "@/components/views";
-import { engineName, location } from "@/lib/config";
+import { creditCost, engineName, location } from "@/lib/config";
 import { number, percent, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { facets, filterFrom, promptTable } from "@/services/measure";
 import { usage } from "@/services/quota";
+import { demandNote } from "@/services/research";
 import { SelectAll } from "./select-all";
 
 export const metadata: Metadata = { title: "Prompts" };
@@ -42,6 +44,12 @@ export default async function Prompts({ params, searchParams }: { params: Promis
             <ButtonLink variant="secondary" href={`${here}/ideas`}>
               Find ideas
             </ButtonLink>
+            <ButtonLink variant="secondary" href={`${here}/research`}>
+              Research a topic
+            </ButtonLink>
+            <ButtonLink variant="secondary" href={`${here}/personas`}>
+              Personas
+            </ButtonLink>
             <ButtonLink href={`${here}/add`}>Add prompts</ButtonLink>
           </>
         )}
@@ -71,6 +79,13 @@ export default async function Prompts({ params, searchParams }: { params: Promis
           <span>
             {number(u.promptsUsed)} of {plural(u.promptsLimit, "prompt")} in your plan
           </span>
+          {edit && status === "active" && (
+            <ActionForm action={findDemand.bind(null, projectId)}>
+              <Submit small variant="quiet" pending="Looking…">
+                Estimate how often these are asked ({creditCost("demand_lookup")} credits)
+              </Submit>
+            </ActionForm>
+          )}
           <span className="ml-auto flex flex-wrap gap-2">
             Sort:{" "}
             {Object.entries(SORTS).map(([k, l]) =>
@@ -140,6 +155,7 @@ export default async function Prompts({ params, searchParams }: { params: Promis
                   </Term>,
                   "Citation rate",
                   "Strongest competitor",
+                  "Asked each month",
                   <Term key="o" k="opportunity_score">
                     Priority
                   </Term>,
@@ -167,6 +183,16 @@ export default async function Prompts({ params, searchParams }: { params: Promis
                     </Td>
                     <Td>{percent(p.metrics?.citationRate.value)}</Td>
                     <Td>{p.leader ? `${p.leader.name} ${percent(p.leader.rate)}` : "None named"}</Td>
+                    <Td>
+                      {p.demand === null ? (
+                        <span className="text-muted">Not known</span>
+                      ) : (
+                        <span title={demandNote(p.demand_source)}>
+                          {number(p.demand)}
+                          <span className="block text-sm text-muted">{p.demand_source === "manual" ? "Your figure" : "Estimate"}</span>
+                        </span>
+                      )}
+                    </Td>
                     <Td>
                       <span className="font-semibold">{p.opportunity.score}</span>
                       {p.opportunity.assumed.length > 0 && (

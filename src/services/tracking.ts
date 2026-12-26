@@ -81,7 +81,7 @@ async function scheduleOptional(day: string, ent: Row[], projectId?: string): Pr
 }
 
 type RunRow = Row & { id: string; engine: string; queue: Queue; attempts: number };
-const WITH_PROMPT = () => db()`r.*, p.text as prompt_text, p.country, p.city, p.language, s.description as persona`;
+const WITH_PROMPT = () => db()`r.*, p.text as prompt_text, p.country, p.city, p.language, coalesce(s.voice, s.description) as persona`;
 export const requestOf = (r: Row): AnswerRequest => ({
   engine: r.engine,
   prompt: r.persona ? `${String(r.persona).replace(/\s*[.]?\s*$/, ".")} ${r.prompt_text}` : r.prompt_text,
@@ -228,6 +228,7 @@ async function saveAnswer(run: RunRow, a: Answer): Promise<void> {
           products: json(tx, a.products),
           ads: json(tx, a.ads),
           places: json(tx, a.places),
+          threads: json(tx, a.threads ?? []),
           features: a.features,
           has_answer: a.hasAnswer,
           payload_ref: run.provider_task_id ?? null,

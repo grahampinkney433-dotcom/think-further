@@ -4,7 +4,7 @@ import { correction, decide, deleteChange, findOutreach, newChange, newTask, ref
 import { link, range } from "@/components/data";
 import { ActionForm, Copy, Submit } from "@/components/form";
 import { PromptPicker } from "@/components/prompt-picker";
-import { Badge, ButtonLink, Card, cx, EmptyState, EvidenceTag, Field, Grid, Input, More, Notice, PageHeader, Select, Stack, Tabs, Textarea, TextLink, type Tone } from "@/components/ui";
+import { Badge, ButtonLink, Card, cx, EmptyState, EvidenceTag, Field, Grid, Input, More, Notice, Select, Stack, Textarea, TextLink, type Tone } from "@/components/ui";
 import type { Row } from "@/lib/db";
 import { ago, date, isoDay, money, percent, plural, shortDate } from "@/lib/format";
 import { CORRECTION_STATUS, corrections } from "@/services/accuracy";
@@ -17,27 +17,21 @@ import { OUTREACH_STATUS, outreach } from "@/services/outreach";
 import { places } from "@/services/publish";
 import { AREAS, type Area, type Evidence, recommendations } from "@/services/recommend";
 import { owners, TASK_STATUS, tasks } from "@/services/tasks";
+import { ActionTabs } from "./tabs";
 
 export const metadata: Metadata = { title: "Actions" };
 export const maxDuration = 120;
-const VIEWS = [
-  ["", "What to do next"],
-  ["tasks", "Tasks"],
-  ["wrong", "Wrong claims"],
-  ["outreach", "Outreach"],
-  ["changes", "Did it work?"],
-] as const;
+const VIEWS = ["", "tasks", "wrong", "outreach", "changes"];
 type Props = { ctx: Ctx; can: boolean; base: string; q: Record<string, string> };
 
 export default async function Actions({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
   const { projectId } = await params;
   const [{ ctx }, q] = await Promise.all([requireProject(projectId), searchParams]);
-  const view = VIEWS.some(([k]) => k === q.view) ? q.view : "";
+  const view = VIEWS.includes(q.view) ? q.view : "";
   const p: Props = { ctx, q, base: `/p/${projectId}`, can: ["owner", "admin", "editor"].includes(ctx.role) && ctx.access.level !== "read_only" };
   return (
     <>
-      <PageHeader title="Actions" intro="The jobs most likely to get you named, linked to and bought from. Each one shows why it is on the list." />
-      <Tabs label="Actions views" current={view} items={VIEWS.map(([key, label]) => ({ key, label, href: link(`${p.base}/actions`, { view: key }) }))} />
+      <ActionTabs projectId={projectId} current={view} />
       {view === "tasks" ? <Tasks {...p} /> : view === "wrong" ? <Wrong {...p} /> : view === "outreach" ? <Outreach {...p} /> : view === "changes" ? <Changes {...p} /> : <Next {...p} />}
     </>
   );

@@ -71,7 +71,10 @@ export function assertCanTrack(ctx: OrgCtx): void {
 }
 
 export async function audit(ctx: OrgCtx, action: string, target?: string | null, detail: Record<string, unknown> = {}): Promise<void> {
-  await db()`insert into audit_log (organisation_id, user_id, actor, action, target, detail)
-    values (${ctx.organisationId}, ${ctx.userId}, ${ctx.actor}, ${action}, ${target ?? null}, ${db().json(detail as never)})`;
+  await db()`insert into audit_log (organisation_id, project_id, user_id, actor, action, target, detail)
+    values (${ctx.organisationId}, ${(ctx as Partial<Ctx>).projectId ?? null}, ${ctx.userId}, ${ctx.actor}, ${action}, ${target ?? null}, ${db().json(detail as never)})`;
 }
 export { asService };
+
+/** When a workspace requires single sign-on, only owners may still use a password, so nobody is locked out. */
+export const needsSso = (ctx: OrgCtx, user: { sso: boolean }): boolean => Boolean(ctx.organisation.sso_required) && !user.sso && ctx.role !== "owner";

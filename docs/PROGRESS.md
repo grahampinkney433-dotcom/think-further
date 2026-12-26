@@ -94,3 +94,24 @@ What works, what does not, and the test results at each phase gate. Cost figures
 
 **Gate: passed.** Tests run the daily job, receive a branded email with its PDF once and only once, and check that API and MCP keys stop at the plan's limit and see one workspace only.
 **Found and fixed:** the "crawler blocked" alert asked for a column that does not exist; mid-grey brand colours gave hard-to-read text.
+
+
+## Phase 6: match the market
+
+**Works**
+- Products: which of a shop's products AI shows, the price it quotes, gaps in the product feed, wrong prices, a "Can an agent buy?" check that never buys, and a library of adverts seen beside answers.
+- Research on any brand or topic, how often questions are asked, and prompts asked as a type of customer.
+- Sources: the searches AI runs and whether a page covers each, forum and video pages that rank, new mentions each week, and places that sell advertising.
+- Visibility beside Google searches, and an industry comparison for those who join.
+- The assistant, with memory and skills. Workflows and routines, runs over a pasted list, approvals and an activity log.
+- Cleaner copies of pages for AI crawlers through a Cloudflare Worker, blocked unless they match the page.
+- A browser extension, and downloads for the plugin, theme snippet and Worker.
+
+**Not proven yet**
+- The Worker, extension and plugins have run in tests only, not in Cloudflare, the Chrome Web Store or a real shop.
+- Industry comparisons stay empty until at least five workspaces in one industry join.
+- Single sign-on has not been tried with a real identity provider.
+
+**Gate:** nothing in `docs/PARITY.md` is left to do. Four items are blocked, each with its reason.
+**Found and fixed:** the home page could stop refreshing just before first results and say "No answers yet"; products added after tracking began were never matched to earlier answers; a workflow step read a column that does not exist; customers had no way to download the plugin or snippets.
+**Cost against model:** web mentions add about 2 cents a project a month. All plans stay under their caps.

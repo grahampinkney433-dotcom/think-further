@@ -25,6 +25,7 @@ function alugence_settings(): array {
 			'app'      => 'https://app.alugence.ai',
 			'key'      => '',
 			'question' => 1,
+			'agents'   => 0,
 			'log_key'  => '',
 		)
 	);
@@ -64,6 +65,9 @@ add_filter(
 	function ( array $attributes ): array {
 		if ( 'alugence-js' === ( $attributes['id'] ?? '' ) ) {
 			$attributes['data-key'] = alugence_settings()['key'];
+			if ( alugence_settings()['agents'] ) {
+				$attributes['data-agents'] = 'on';
+			}
 			// Works with consent plugins that support the WP Consent API.
 			if ( function_exists( 'wp_has_consent' ) && wp_has_consent( 'statistics' ) ) {
 				$attributes['data-consent'] = 'granted';
@@ -156,6 +160,7 @@ add_action(
 						'app'      => $app ? untrailingslashit( $app ) : 'https://app.alugence.ai',
 						'key'      => preg_match( '/^pk_[a-f0-9]{32}$/', (string) ( $in['key'] ?? '' ) ) ? $in['key'] : '',
 						'question' => empty( $in['question'] ) ? 0 : 1,
+						'agents'   => empty( $in['agents'] ) ? 0 : 1,
 						'log_key'  => sanitize_text_field( (string) ( $in['log_key'] ?? '' ) ),
 					);
 				},
@@ -190,6 +195,10 @@ function alugence_settings_page(): void {
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Question', 'alugence-ai-visibility' ); ?></th>
 					<td><label><input type="checkbox" name="<?php echo esc_attr( $field( 'question' ) ); ?>" value="1" <?php checked( $s['question'] ); ?>> <?php esc_html_e( 'Ask “How did you hear about us?” at checkout', 'alugence-ai-visibility' ); ?></label></td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'AI agents', 'alugence-ai-visibility' ); ?></th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( $field( 'agents' ) ); ?>" value="1" <?php checked( $s['agents'] ); ?>> <?php esc_html_e( 'Count visits that behave like an AI agent using a browser. Switch it on in the app too, under Site, AI crawler visits.', 'alugence-ai-visibility' ); ?></label></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="alugence-log"><?php esc_html_e( 'Bot log key (optional)', 'alugence-ai-visibility' ); ?></label></th>

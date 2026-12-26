@@ -59,7 +59,7 @@ export function Filters({
           ]}
         />
         <AutoSelect name="compare" label="Compared with" value={filter.compare ?? ""} options={[any("The period before"), { value: "year", label: "A year earlier" }]} />
-        <AutoSelect name="engine" label="Engine" value={filter.engine ?? ""} options={[any("All engines"), ...engines.map((e) => ({ value: e, label: engineName(e) }))]} />
+        {engines.length > 0 && <AutoSelect name="engine" label="Engine" value={filter.engine ?? ""} options={[any("All engines"), ...engines.map((e) => ({ value: e, label: engineName(e) }))]} />}
         {facets && facets.topics.length > 1 && (
           <AutoSelect name="topic" label="Topic" value={filter.topic ?? ""} options={[any("All topics"), ...facets.topics.map((t) => ({ value: t, label: t }))]} />
         )}
@@ -67,12 +67,14 @@ export function Filters({
         {facets && facets.countries.length > 1 && (
           <AutoSelect name="country" label="Country" value={filter.country ?? ""} options={[any("All countries"), ...facets.countries.map((c) => ({ value: c, label: location(c).name }))]} />
         )}
-        <AutoSelect
-          name="branded"
-          label="Prompt type"
-          value={filter.branded ?? ""}
-          options={[any("All prompts"), { value: "no", label: "Without your name" }, { value: "yes", label: "With your name" }]}
-        />
+        {(facets || filter.branded) && (
+          <AutoSelect
+            name="branded"
+            label="Prompt type"
+            value={filter.branded ?? ""}
+            options={[any("All prompts"), { value: "no", label: "Without your name" }, { value: "yes", label: "With your name" }]}
+          />
+        )}
         {extra}
       </form>
       <details className="relative" open={filter.range === "custom" || undefined}>

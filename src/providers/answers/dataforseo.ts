@@ -1,10 +1,10 @@
-import { location, providers } from "@/lib/config";
+import { location, providers, sources } from "@/lib/config";
 import { cleanUrl, hostOf } from "@/lib/domains";
 import { endpoint } from "@/lib/endpoints";
 import { optional } from "@/lib/env";
 import { ProviderError, pool, requestJson } from "@/lib/http";
 import { plainText } from "@/lib/text";
-import type { Answer, AnswerProvider, AnswerRequest, Cited, Polled, Queue, ShownAd, ShownPlace, ShownProduct, Submitted } from "./types";
+import type { Answer, AnswerProvider, AnswerRequest, Cited, Polled, Queue, ShownAd, ShownPlace, ShownProduct, Submitted, Thread } from "./types";
 
 type Obj = Record<string, any>;
 const PATHS: Record<string, string> = {
@@ -63,6 +63,34 @@ const markdownOf = (i: Obj): string =>
     .map((x) => x.markdown || x.text || "")
     .filter(Boolean)
     .join("\n\n");
+/** Which forum or video site an address belongs to, or null. */
+export const channelOf = (url: string): Thread["channel"] | null => {
+  const h = hostOf(url) ?? "";
+  const on = (d: string) => h === d || h.endsWith(`.${d}`);
+  if (on("reddit.com")) return "reddit";
+  if (on("youtube.com") || on("youtu.be")) return "youtube";
+  if (on("tiktok.com")) return "tiktok";
+  if (on("quora.com")) return "quora";
+  return sources.forum.some(on) ? "forum" : null;
+};
+/** Forum and video pages among the normal results, and in Google's own "Discussions and forums" box. */
+export function threadsIn(items: Obj[]): Thread[] {
+  const out = new Map<string, Thread>();
+  for (const i of items)
+    for (const x of i.type === "organic" ? [i] : ["discussions_and_forums", "perspectives", "video", "short_videos"].includes(i.type) ? list(i.items) : []) {
+      const url = x?.url && cleanUrl(x.url);
+      const channel = url && channelOf(url);
+      if (url && channel && !out.has(url))
+        out.set(url, {
+          url,
+          channel,
+          title: String(x.title ?? "").slice(0, 300),
+          snippet: x.description ? String(x.description).slice(0, 500) : null,
+          rank: Number(i.rank_absolute ?? i.rank_group ?? 0),
+        });
+    }
+  return [...out.values()].slice(0, 20);
+}
 const when = (v: unknown): string => {
   const d = new Date(
     String(v ?? "")
@@ -143,6 +171,7 @@ export const dataforseo: AnswerProvider = {
         products: [],
         ads: [],
         places: [],
+        threads: engine === "ai_overviews" ? threadsIn(items) : [],
         features: [...new Set(items.map((i) => String(i.type)))],
         hasAnswer: Boolean(markdown),
       };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { addLogs, checkAccess, checkPageNow, crawlNow, issue, makeCode, removeLogs, uploadLogFile } from "@/app/actions/act";
+import { setAgentWatch } from "@/app/actions/research";
 import { LineChart } from "@/components/chart";
 import { CodeMaker } from "@/components/code-maker";
 import { link } from "@/components/data";
@@ -11,10 +12,12 @@ import { ago, dateTime, number, percent, plural, shortDate } from "@/lib/format"
 import { AREAS } from "@/lib/page-checks";
 import { requireProject } from "@/services/auth";
 import { botReport, LOG_SOURCES, logSources } from "@/services/bots";
+import { AGENT_SIGNS, agentVisits } from "@/services/collect";
 import type { Ctx } from "@/services/context";
 import { filterFrom } from "@/services/measure";
 import { usage } from "@/services/quota";
 import { type Access, auditHistory, auditWithPages, crawlSize, issueGroups, latestAudit } from "@/services/site";
+import { Edge } from "./edge";
 
 export const metadata: Metadata = { title: "Site" };
 export const maxDuration = 300;
@@ -24,6 +27,7 @@ const VIEWS = [
   ["access", "Who can get in"],
   ["bots", "AI crawler visits"],
   ["code", "Code for your site"],
+  ["edge", "Pages for AI crawlers"],
 ] as const;
 type Props = { ctx: Ctx; can: boolean; base: string; q: Record<string, string> };
 export default async function Site({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -35,7 +39,19 @@ export default async function Site({ params, searchParams }: { params: Promise<{
     <>
       <PageHeader title="Site" intro="Can AI assistants reach your website, read it and quote it?" />
       <Tabs label="Site views" current={view} items={VIEWS.map(([key, label]) => ({ key, label, href: link(`${p.base}/site`, { view: key }) }))} />
-      {view === "pages" ? <Pages {...p} /> : view === "access" ? <AccessView {...p} /> : view === "bots" ? <Bots {...p} /> : view === "code" ? <Code {...p} /> : <Problems {...p} />}
+      {view === "pages" ? (
+        <Pages {...p} />
+      ) : view === "access" ? (
+        <AccessView {...p} />
+      ) : view === "bots" ? (
+        <Bots {...p} />
+      ) : view === "code" ? (
+        <Code {...p} />
+      ) : view === "edge" ? (
+        <Edge {...p} />
+      ) : (
+        <Problems {...p} />
+      )}
     </>
   );
 }
@@ -302,6 +318,7 @@ async function Bots({ ctx, can, q }: Props) {
   const f = filterFrom(q);
   const [r, sources] = await Promise.all([botReport(ctx, f), logSources(ctx)]);
   const admin = can && ["owner", "admin"].includes(ctx.role);
+  const visits = await agentVisits(ctx, f);
   const total = r.bots.reduce((s, b) => s + b.verified + b.unverifiable, 0),
     fake = r.bots.reduce((s, b) => s + b.spoofed, 0);
   const days = [...new Set(r.days.map((d) => d.day))];
@@ -401,6 +418,56 @@ async function Bots({ ctx, can, q }: Props) {
             : "Google Analytics cannot see AI crawlers. Your server or CDN logs can. We keep hourly counts for each crawler and page, and never store a visitor's address."}
         </EmptyState>
       )}
+      <Card
+        title="AI agents using a browser"
+        note="Some assistants now browse like a person, so their name is not in your logs. Our website script can count visits that behave like software: clicks with no mouse movement, or whole phrases typed at once."
+        action={<EvidenceTag kind="Estimated" />}
+      >
+        {ctx.project.watch_agents ? (
+          visits.total ? (
+            <Grid>
+              <div>
+                <p className="mb-2 font-semibold">{plural(visits.total, "visit")} that behaved like an agent</p>
+                <Table caption="Pages visited by likely agents" head={["Page", "Visits"]}>
+                  {visits.pages.map((p) => (
+                    <tr key={p.page}>
+                      <Td className="break-all">{p.page}</Td>
+                      <Td>{number(p.visits)}</Td>
+                    </tr>
+                  ))}
+                </Table>
+              </div>
+              <div>
+                <p className="mb-2 font-semibold">What gave them away</p>
+                <ul className="space-y-1">
+                  {visits.signs.map((s) => (
+                    <li key={s.sign}>
+                      {AGENT_SIGNS[s.sign]}: {number(s.visits)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Grid>
+          ) : (
+            <p className="text-muted">
+              None seen in these dates. Check that the script on your site has data-agents="on" in it. <TextLink href={`/p/${ctx.projectId}/settings/integrations`}>Get the script</TextLink>
+            </p>
+          )
+        ) : (
+          <p>This is off. Mouse and typing behaviour is personal to some visitors, so you choose whether to use it.</p>
+        )}
+        <p className="mt-3 text-sm text-muted">
+          We keep only a count for each page and day. We do not record who it was, what they typed or where they came from. People who use assistive software can look the same, so treat this as a
+          guide and never block anyone because of it.
+        </p>
+        {admin && (
+          <ActionForm action={setAgentWatch.bind(null, ctx.projectId)} className="mt-3">
+            <Submit small variant="secondary" name="do" value={ctx.project.watch_agents ? "off" : "on"}>
+              {ctx.project.watch_agents ? "Switch off" : "Switch on"}
+            </Submit>
+          </ActionForm>
+        )}
+      </Card>
       <Card title="Your logs" note="Send logs from your CDN, your host or WordPress, or upload a file.">
         <Stack className="space-y-5">
           {sources.length > 0 && (

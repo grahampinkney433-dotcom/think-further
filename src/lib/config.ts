@@ -8,9 +8,10 @@ import plans from "@config/plans.json";
 import providers from "@config/providers.json";
 import referrers from "@config/referrers.json";
 import scoring from "@config/scoring.json";
+import sectors from "@config/sectors.json";
 import sources from "@config/sources.json";
 
-export { audit, bots, engines, integrations, llm, locations, plans, providers, referrers, scoring, sources };
+export { audit, bots, engines, integrations, llm, locations, plans, providers, referrers, scoring, sectors, sources };
 
 export type PlanId = keyof typeof plans.plans;
 export type Plan = {
@@ -84,3 +85,5 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   ja: "Japanese",
   ar: "Arabic",
 };
+
+export const sectorName = (id: string | null | undefined): string | null => sectors.find((s) => s.id === id)?.name ?? null;

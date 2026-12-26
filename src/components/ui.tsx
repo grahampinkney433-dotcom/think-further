@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { GLOSSARY, type TermKey } from "@/lib/glossary";
+import { TabRow } from "./tab-row";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -14,7 +15,7 @@ const VARIANTS = {
   danger: "border-bad bg-card text-bad hover:bg-bad-soft",
 };
 export type Variant = keyof typeof VARIANTS;
-export const buttonClass = (variant: Variant = "primary", small = false) => cx(BUTTON, VARIANTS[variant], small ? "min-h-8 px-3 py-1 text-sm" : "min-h-10");
+export const buttonClass = (variant: Variant = "primary", small = false) => cx(BUTTON, VARIANTS[variant], small ? "min-h-8 px-3 py-1 text-sm whitespace-nowrap" : "min-h-10");
 export function Button({ variant = "primary", small, className, type = "submit", ...props }: ComponentProps<"button"> & { variant?: Variant; small?: boolean }) {
   return <button type={type} className={cx(buttonClass(variant, small), className)} {...props} />;
 }
@@ -236,7 +237,7 @@ export function Check({ name, label, value = "1", ...p }: ComponentProps<"input"
 }
 export function Tabs({ items, current, label }: { items: { href: string; label: string; key: string }[]; current: string; label: string }) {
   return (
-    <nav aria-label={label} className="mb-5 flex gap-1 overflow-x-auto border-b border-line">
+    <TabRow label={label} current={current}>
       {items.map((i) => (
         <Link
           key={i.key}
@@ -247,7 +248,7 @@ export function Tabs({ items, current, label }: { items: { href: string; label: 
           {i.label}
         </Link>
       ))}
-    </nav>
+    </TabRow>
   );
 }
 export function More({ summary, children }: { summary: ReactNode; children: ReactNode }) {

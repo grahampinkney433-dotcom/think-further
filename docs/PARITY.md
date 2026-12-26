@@ -2,7 +2,7 @@
 
 Generated from `docs/parity.json` by `npm run parity`. Edit the JSON, not this file.
 
-**52 done, 3 blocked, 0 in progress, 21 to do.**
+**72 done, 4 blocked, 0 in progress, 0 to do.**
 
 - **done**: works end to end on data that does not need an outside account, with a passing test.
 - **blocked**: built and tested against responses written from the provider's documentation, but not yet proven with a real account, or not possible for the reason given.
@@ -29,38 +29,38 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P16 | Objections AI raises about the brand | Peec | done | `src/services/accuracy.ts`<br>`src/app/p/[projectId]/visibility/perception.tsx` | `tests/db/act.test.ts` |  |
 | P17 | Fact-checking of AI claims against a brand fact sheet, with wrong-claim alerts | Peec, Scrunch | done | `src/services/accuracy.ts`<br>`src/services/alerts.ts` | `tests/db/act.test.ts`<br>`tests/db/report.test.ts` |  |
 | P18 | Lift analysis: before/after a change, with a predictor | Peec, Semrush Enterprise AIO | done | `src/services/lift.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` | Compared with matched prompts nobody worked on |
-| P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | todo |  |  |  |
-| P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | todo |  |  |  |
-| P21 | Research any brand or topic without setup, using a licensed mentions database | Ahrefs, Semrush | todo |  |  |  |
+| P19 | Industry benchmarks and category leaderboards from pooled, anonymised public answers | Semrush, Ahrefs | done | `src/services/benchmarks.ts`<br>`src/app/p/[projectId]/visibility/beside.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` | Off until a workspace joins. Nothing shows below five workspaces. The board is empty until enough customers join |
+| P20 | AI prompt and keyword demand estimates | Profound, Peec, Semrush, Ahrefs | done | `src/services/research.ts` | `tests/db/parity.test.ts` | Exact question first, then its main phrase. Always labelled Estimated |
+| P21 | Research any brand or topic without setup, using a licensed mentions database | Ahrefs, Semrush | done | `src/services/research.ts`<br>`src/app/p/[projectId]/prompts/research/page.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` | Runs on the supplier's mentions database. Results are kept for a week |
 | P22 | Prompt suggestions from URL, keywords, Search Console and competitors | ZipTie, Adobe, Peec | done | `src/services/prompts.ts` | `tests/db/services.test.ts` | Search Console suggestions need a connected account |
-| P23 | Personas applied to prompts | Peec, Scrunch, Bluefish | todo |  |  |  |
-| P24 | Query fan-out: the sub-queries engines run, with coverage per sub-query | Surfer, Peec, Semrush Enterprise AIO | todo |  |  |  |
+| P23 | Personas applied to prompts | Peec, Scrunch, Bluefish | done | `src/services/segments.ts`<br>`src/app/p/[projectId]/prompts/personas/page.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` |  |
+| P24 | Query fan-out: the sub-queries engines run, with coverage per sub-query | Surfer, Peec, Semrush Enterprise AIO | done | `src/services/research.ts`<br>`src/app/p/[projectId]/sources/more.tsx` | `tests/db/parity.test.ts`<br>`tests/unit/parity.test.ts` |  |
 | P25 | Domain-, subdomain- and URL-level citation analytics, citation share | All | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
 | P26 | Source classification: owned, competitor, editorial, review, forum, video, reference, marketplace | Peec | done | `src/lib/extract.ts`<br>`config/sources.json` | `tests/unit/extract.test.ts` |  |
 | P27 | Mention gap and citation gap versus competitors | Surfer, Peec, Ahrefs | done | `src/services/sources.ts` | `tests/db/services.test.ts` |  |
 | P28 | Outreach list from gap sources, with status tracking and draft pitches | Market extension | done | `src/services/outreach.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts` | We never send a pitch |
-| P29 | YouTube, Reddit and TikTok brand-mention monitoring | Ahrefs | todo |  |  |  |
-| P30 | Search demand and web mentions alongside AI visibility | Ahrefs, Semrush | todo |  |  |  |
+| P29 | YouTube, Reddit and TikTok brand-mention monitoring | Ahrefs | done | `src/services/research.ts`<br>`src/app/p/[projectId]/sources/more.tsx` | `tests/db/parity.test.ts` | Weekly, for the brand and two competitors, through Google results |
+| P30 | Search demand and web mentions alongside AI visibility | Ahrefs, Semrush | done | `src/services/research.ts`<br>`src/app/p/[projectId]/visibility/beside.tsx` | `tests/db/parity.test.ts` |  |
 | P31 | Page-level audit: crawlability, extractability, structure, schema, freshness, authorship, evidence, rendering without JavaScript | Otterly, Searchable, Semrush | done | `src/lib/page-checks.ts`<br>`src/services/site.ts`<br>`src/app/p/[projectId]/site/[auditId]/page.tsx` | `tests/unit/site.test.ts`<br>`tests/db/act.test.ts` |  |
 | P32 | Site-wide crawl, issue list, scheduled re-crawl, fix verification | Searchable, Semrush | done | `src/services/site.ts`<br>`src/app/p/[projectId]/site/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Weekly, plus on demand. A fix is confirmed by reading the page again |
 | P33 | AI crawler access check for 40+ bots: robots.txt, status codes, CDN/WAF blocks | Peec | done | `src/services/site.ts`<br>`src/lib/robots.ts`<br>`config/bots.json` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
 | P34 | Bot analytics from logs: Cloudflare, CloudFront, Fastly, Akamai, Google Cloud, Vercel, Netlify, WordPress, webhook, file upload. Verify bots by published IP ranges or reverse DNS, not user agent alone | Profound, Peec, Adobe, Otterly | done | `src/services/bots.ts`<br>`src/lib/bot-logs.ts`<br>`src/app/api/logs/route.ts` | `tests/unit/site.test.ts`<br>`tests/db/act.test.ts` | Formats follow each provider's docs. Try one real feed of each before advertising it |
 | P35 | AI referral traffic from GA4 and logs | Searchable, Peec, Adobe | done | `src/services/bots.ts`<br>`src/services/revenue.ts`<br>`src/lib/site-script.ts` | `tests/db/act.test.ts`<br>`tests/db/revenue.test.ts` |  |
 | P36 | Schema and `llms.txt` generators. State plainly that `llms.txt` has no proven effect on visibility | Market standard | done | `src/lib/generators.ts`<br>`src/app/p/[projectId]/site/page.tsx` | `tests/unit/site.test.ts` | The page says llms.txt has no proven effect |
-| P37 | Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log | Adobe, Scrunch | todo |  |  |  |
-| P38 | Browser extension: is this page citable? | Adobe | todo |  |  |  |
+| P37 | Edge optimisation: serve agent-friendly rendering of the same content via a Cloudflare Worker first, with preview, deploy, rollback and audit log | Adobe, Scrunch | done | `src/services/edge.ts`<br>`src/lib/edge.ts`<br>`src/app/api/edge/route.ts`<br>`integrations/cloudflare-worker/worker.js` | `tests/db/parity.test.ts`<br>`tests/unit/parity.test.ts`<br>`tests/e2e/parity.spec.ts` | The Worker has run in tests, not yet on a real Cloudflare site |
+| P38 | Browser extension: is this page citable? | Adobe | done | `extension/src/citable.ts`<br>`extension/src/popup.ts`<br>`scripts/build-extension.ts` | `tests/unit/extension.test.ts`<br>`tests/e2e/extension.spec.ts` | Works when loaded by hand. The store listing needs the owner's account |
 | P39 | Prioritised recommendations across site, owned content, earned media and wrong claims | Peec, Adobe, Otterly | done | `src/services/recommend.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
 | P40 | Content briefs per page and section | ZipTie, Peec | done | `src/services/content.ts`<br>`src/app/p/[projectId]/content/new/page.tsx` | `tests/db/act.test.ts` |  |
 | P41 | Article drafting, optimisation of existing pages, FAQs, summaries, comparison tables | Searchable, Profound, Adobe | done | `src/services/content.ts`<br>`src/app/p/[projectId]/content/[contentId]/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` |  |
 | P42 | Content editor with live score, entity and question coverage | Surfer | done | `src/lib/content-score.ts`<br>`src/components/editor.tsx` | `tests/unit/site.test.ts`<br>`tests/e2e/act.spec.ts` |  |
 | P43 | Publishing to WordPress, Shopify and Webflow as drafts, plus Google Docs export | Profound, Surfer | blocked | `src/providers/integrations/publish.ts`<br>`src/services/publish.ts` | `tests/db/act.test.ts` | Built and tested against stand-ins. Needs a real WordPress site, a Shopify app, a Webflow app and Google's approval of the Drive scope |
-| P44 | AI agent chat over the workspace: company context, memory, reusable skills | Peec, Searchable, Profound | todo |  |  |  |
-| P45 | Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid | Profound | todo |  |  |  |
+| P44 | AI agent chat over the workspace: company context, memory, reusable skills | Peec, Searchable, Profound | done | `src/services/assistant.ts`<br>`src/app/p/[projectId]/assistant/page.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` |  |
+| P45 | Workflow builder: trigger, steps, approval, output; plus bulk runs in a grid | Profound | done | `src/services/workflows.ts`<br>`src/components/workflow-editor.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` |  |
 | P46 | Task board with owner, due date and proof of completion; Trello export | Market standard | done | `src/services/tasks.ts`<br>`src/app/p/[projectId]/actions/page.tsx` | `tests/db/act.test.ts`<br>`tests/e2e/act.spec.ts` | Trello export uses the customer's own Trello key |
-| P47 | Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV | Peec | todo |  |  |  |
-| P48 | SKU-level visibility, price shown, merchant shown, position, shopping fan-outs | Profound, Peec, Searchable, Semrush Enterprise AIO | todo |  |  |  |
-| P49 | AI shopping agent readiness audit | Searchable | todo |  |  |  |
-| P50 | Library of ads shown in AI answers for tracked prompts | Peec, Searchable | todo |  |  |  |
+| P47 | Catalogue import: Shopify, WooCommerce, Merchant Center feed, CSV | Peec | done | `src/services/integrations.ts`<br>`src/lib/feed.ts` | `tests/db/parity.test.ts`<br>`tests/db/revenue.test.ts`<br>`tests/unit/parity.test.ts` |  |
+| P48 | SKU-level visibility, price shown, merchant shown, position, shopping fan-outs | Profound, Peec, Searchable, Semrush Enterprise AIO | done | `src/services/products.ts`<br>`src/app/p/[projectId]/products/page.tsx` | `tests/db/parity.test.ts` |  |
+| P49 | AI shopping agent readiness audit | Searchable | done | `src/services/products.ts` | `tests/db/parity.test.ts` | Reads pages as an agent would. Never adds to a basket or buys |
+| P50 | Library of ads shown in AI answers for tracked prompts | Peec, Searchable | done | `src/services/products.ts` | `tests/db/parity.test.ts` |  |
 | P51 | Custom dashboards, saved views, date comparison, annotations | Peec | done | `src/services/dashboards.ts`<br>`src/services/blocks.ts`<br>`src/components/dashboard-editor.tsx`<br>`src/components/views.tsx` | `tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
 | P52 | Shareable read-only links with expiry and password | Peec | done | `src/services/shares.ts`<br>`src/app/s/[token]/page.tsx` | `tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
 | P53 | Scheduled PDF and email reports, white label | Searchable | done | `src/services/reports.ts`<br>`src/providers/pdf/report.tsx`<br>`src/services/branding.ts` | `tests/db/report.test.ts`<br>`tests/unit/report.test.ts`<br>`tests/e2e/report.spec.ts` | A customer's own web address for links needs hosting keys. See NEEDS_GRAHAM.md |
@@ -68,17 +68,17 @@ P01 to P59 and D1 to D7 come from the spec. P60 onwards were added in Phase 0 af
 | P55 | CSV and JSON export, REST API, MCP server, Looker Studio connector | Peec, Otterly, Searchable, Profound | done | `src/services/operations.ts`<br>`src/services/api.ts`<br>`src/services/mcp.ts`<br>`src/services/exports.ts`<br>`integrations/looker-studio/Code.gs` | `tests/db/report.test.ts`<br>`tests/unit/report.test.ts` | The Looker Studio connector is tested outside Google. Listing it in the gallery needs Graham |
 | P56 | Projects/workspaces, unlimited seats, roles, client-only role, agency overview | Searchable, Peec | done | `src/services/organisations.ts`<br>`src/services/portfolio.ts` | `tests/db/services.test.ts`<br>`tests/db/isolation.test.ts`<br>`tests/db/report.test.ts` |  |
 | P57 | GA4, Search Console and Adobe Analytics connections | Adobe, Semrush Enterprise AIO, Searchable | blocked | `src/providers/integrations/google.ts`<br>`src/providers/integrations/crm.ts`<br>`src/services/integrations.ts` | `tests/db/revenue.test.ts`<br>`tests/e2e/money.spec.ts` | Built and tested against a stand-in. Needs Google and Adobe app registrations |
-| P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | todo |  |  |  |
+| P58 | SSO/SAML, audit log, data retention controls | Profound, Peec, Searchable | blocked | `src/services/organisations.ts`<br>`src/services/context.ts`<br>`src/app/o/[orgId]/settings/page.tsx` | `tests/db/services.test.ts` | Audit log and retention work. Single sign-on rules are tested, but a real sign-in needs SAML switched on in Supabase and a company identity provider |
 | P59 | Embedded help, glossary, onboarding checklist, demo workspace | Market standard | done | `docs/help/start.md`<br>`src/lib/help.ts`<br>`src/services/checklist.ts`<br>`scripts/seed-demo.ts` | `tests/unit/report.test.ts`<br>`tests/db/report.test.ts`<br>`tests/e2e/report.spec.ts` |  |
 | P60 | Local business and map cards shown in answers | Peec | done | `src/services/analysis.ts`<br>`src/app/p/[projectId]/answers/[answerId]/page.tsx` | `tests/db/tracking.test.ts` |  |
 | P61 | Answer feature flags (shopping, ads, maps, tables) with filters | Peec | done | `src/services/analysis.ts`<br>`src/services/answers.ts` | `tests/db/tracking.test.ts` |  |
 | P62 | Disambiguation for brand names that are also ordinary words | Ahrefs | done | `src/lib/extract.ts` | `tests/unit/extract.test.ts` |  |
-| P63 | Agent routines on a schedule that deliver a finished report | Peec | todo |  |  |  |
-| P64 | Human review step and team activity view | Profound | todo |  |  |  |
+| P63 | Agent routines on a schedule that deliver a finished report | Peec | done | `src/services/workflows.ts` | `tests/db/parity.test.ts` |  |
+| P64 | Human review step and team activity view | Profound | done | `src/services/workflows.ts`<br>`src/app/p/[projectId]/actions/reviews/page.tsx` | `tests/db/parity.test.ts`<br>`tests/e2e/parity.spec.ts` |  |
 | P65 | Agency pitch workspace for a prospect | Searchable, AthenaHQ | done | `src/services/organisations.ts`<br>`src/services/dashboards.ts`<br>`src/services/branding.ts` | `tests/db/report.test.ts` |  |
-| P66 | Telling AI agents from people by on-page behaviour | Profound | todo |  |  |  |
-| P67 | Buying ads or partner placements on the pages AI cites | Evertune | todo |  |  |  |
-| P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | todo |  |  |  |
+| P66 | Telling AI agents from people by on-page behaviour | Profound | done | `src/services/collect.ts`<br>`src/lib/site-script.ts` | `tests/db/parity.test.ts`<br>`tests/unit/parity.test.ts` | Counts only, labelled Estimated |
+| P67 | Buying ads or partner placements on the pages AI cites | Evertune | done | `src/services/products.ts`<br>`src/app/p/[projectId]/sources/placements/route.ts` | `tests/db/parity.test.ts` | Finds places that sell space and exports a list. Never buys or changes an advert |
+| P68 | Brand visibility in Reddit threads that rank in Google | Ahrefs | done | `src/services/analysis.ts`<br>`src/services/research.ts` | `tests/db/parity.test.ts` |  |
 | P69 | Severity score on wrong claims | Bluefish | done | `src/services/accuracy.ts` | `tests/db/act.test.ts` |  |
 | D1 | AI Revenue and Lead Share | Alugence | done | `src/services/revenue.ts`<br>`src/lib/attribution.ts`<br>`src/services/collect.ts` | `tests/db/revenue.test.ts`<br>`tests/unit/attribution.test.ts`<br>`tests/e2e/money.spec.ts` | Works today with CSV files and the website script. One-click connections wait for app registrations |
 | D2 | First-party personalisation | Alugence | done | `src/services/segments.ts` | `tests/db/revenue.test.ts` | Works today with CSV files. Smallest group is 20 people |

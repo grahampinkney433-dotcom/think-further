@@ -1,18 +1,23 @@
 import { z } from "zod";
+import { sectorName } from "@/lib/config";
 import type { Row } from "@/lib/db";
 import { appUrl } from "@/lib/env";
 import { forbidden, UserError } from "@/lib/errors";
 import { SOURCE_TYPES } from "@/lib/extract";
+import { isoDay } from "@/lib/format";
 import type { Metrics } from "@/lib/metrics";
 import { corrections } from "./accuracy";
 import { alertEvents } from "./alerts";
 import { listAnswers } from "./answers";
+import { benchmark } from "./benchmarks";
 import { type Ctx, systemContext, write } from "./context";
 import { DATASETS, dataset } from "./exports";
 import { breakdown, type Filter, filterFrom, METRIC_LABELS, type Metric, promptTable, series, summary } from "./measure";
 import { whatChanged } from "./news";
+import { adLibrary, shelf, wrongPrices } from "./products";
 import { addPrompts } from "./prompts";
 import { recommendations } from "./recommend";
+import { rankedThreads, subQueries, webMentions } from "./research";
 import { cut, headline, overview } from "./revenue";
 import { citationGap, sourceTable } from "./sources";
 import { addTask, tasks } from "./tasks";
@@ -276,6 +281,109 @@ export const OPERATIONS: Operation[] = [
     description: "Alerts that have fired, newest first.",
     input: z.object({ limit: page.limit }),
     run: async (ctx, i) => ({ items: (await alertEvents(ctx, i.limit)).map((e) => ({ id: e.id, kind: e.kind, title: e.title, detail: e.detail, at: e.created_at, link: e.link && appUrl(e.link) })) }),
+  }),
+  op({
+    name: "list_products",
+    path: "products",
+    title: "Products in shopping answers",
+    description: "Which of the shop's products assistants show when people ask what to buy, with the price and shop shown, and which other products appear.",
+    input: z.object({ ...dates, engine: filters.engine, limit: page.limit }),
+    run: async (ctx, i) => {
+      const s = await shelf(ctx, filterOf(i));
+      return {
+        evidence: "Observed",
+        shopping_answers: s.answers,
+        yours: s.yours.slice(0, i.limit).map((p) => ({
+          sku: p.sku,
+          title: p.title,
+          shown: rate(p.shown),
+          average_position: p.position,
+          your_price: p.price,
+          lowest_shown: p.low,
+          highest_shown: p.high,
+          currency: p.currency,
+          shops_shown: p.merchants,
+        })),
+        others: s.others,
+        wrong: (await wrongPrices(ctx, filterOf(i))).map(({ answerId, ...w }) => ({ ...w, link: appUrl(`/p/${ctx.projectId}/answers/${answerId}`) })),
+      };
+    },
+  }),
+  op({
+    name: "list_ads",
+    path: "ads",
+    title: "Adverts beside answers",
+    description: "Adverts seen beside answers to tracked questions, with the advertiser and how often each was seen.",
+    input: z.object({ ...dates, engine: filters.engine, limit: page.limit }),
+    run: async (ctx, i) => {
+      const a = await adLibrary(ctx, filterOf(i));
+      return { evidence: "Observed", answers: a.answers, answers_with_ads: a.answersWithAds, items: a.ads.slice(0, i.limit) };
+    },
+  }),
+  op({
+    name: "list_sub_queries",
+    path: "sub-queries",
+    title: "Searches assistants run",
+    description: "The searches assistants run behind the scenes to answer tracked questions, whether a page on the brand's site covers each one, and how often the brand was linked when it ran.",
+    input: z.object({ ...dates, limit: page.limit }),
+    run: async (ctx, i) => ({
+      items: (await subQueries(ctx, filterOf(i), i.limit)).rows.map((r) => ({
+        search: r.query,
+        times: r.times,
+        prompts: r.prompts,
+        engines: r.engines,
+        covered: r.state,
+        page: r.page?.url ?? null,
+        linked: rate(r.linked),
+      })),
+    }),
+  }),
+  op({
+    name: "list_threads",
+    path: "threads",
+    title: "Forum and video pages in Google",
+    description: "Reddit, forum and video pages that rank in Google for tracked questions, and whether the title or preview names the brand.",
+    input: z.object({ ...dates, channel: z.enum(["reddit", "youtube", "tiktok", "quora", "forum"]).optional() }),
+    run: async (ctx, i) => ({
+      items: (await rankedThreads(ctx, filterOf(i), { channel: i.channel })).map((t) => ({
+        url: t.url,
+        title: t.title,
+        channel: t.channel,
+        best_rank: t.rank,
+        prompts: t.prompts,
+        names_you: t.own,
+        names_competitors: t.rivals,
+        used_by_ai: t.cited,
+      })),
+    }),
+  }),
+  op({
+    name: "list_web_mentions",
+    path: "web-mentions",
+    title: "Mentions on Reddit, YouTube, TikTok and the web",
+    description: "Pages that name the brand or its main competitors, found by a weekly search.",
+    input: z.object({ ...dates, channel: z.enum(["reddit", "youtube", "tiktok", "web"]).optional() }),
+    run: async (ctx, i) => ({
+      items: (await webMentions(ctx, filterOf(i), { channel: i.channel })).map((m) => ({
+        brand: m.brand,
+        channel: m.channel,
+        url: m.url,
+        title: m.title,
+        first_seen: isoDay(m.first_seen),
+        used_by_ai: m.used_by_ai,
+      })),
+    }),
+  }),
+  op({
+    name: "get_benchmark",
+    path: "benchmark",
+    title: "Industry comparison",
+    description: "How the brand's mention rate compares with other workspaces in the same industry and country, from pooled and anonymous results. Only for projects that have joined.",
+    input: z.object({}),
+    run: async (ctx) => {
+      const b = await benchmark(ctx);
+      return { joined: b.joined, industry: sectorName(b.sector), your_mention_rate: b.you, band: b.band, board: b.board };
+    },
   }),
   op({
     name: "export_data",

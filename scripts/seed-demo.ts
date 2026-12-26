@@ -8,7 +8,7 @@ import { addDays, isoDay } from "../src/lib/format";
 import { pool } from "../src/lib/http";
 import { plainText } from "../src/lib/text";
 import type { LeadIn, ReferralIn } from "../src/providers/integrations/types";
-import { analyseRuns, applyJudgement, brandsOf, JudgeSchema, rollup } from "../src/services/analysis";
+import { analyseRuns, applyJudgement, brandsOf, JudgeSchema, relinkProducts, rollup } from "../src/services/analysis";
 import { systemContext } from "../src/services/context";
 import { saveBatch } from "../src/services/integrations";
 import { addSegment } from "../src/services/segments";
@@ -16,6 +16,7 @@ import { TASKS } from "../tests/mocks/llm";
 import { AD_TERMS, ordersBetween, searchesOn, sessionsFor } from "../tests/mocks/money";
 import { makeAnswer, rng, WORLD } from "../tests/mocks/world";
 import { seedAct } from "./seed-demo-act";
+import { DEMO_PERSONA, seedMore } from "./seed-demo-more";
 import { seedReport } from "./seed-demo-report";
 
 if (!process.env.DATABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -48,7 +49,14 @@ const more = [
 const topic = (t: string) => (/subscription/.test(t) ? "Subscriptions" : /espresso|decaf|filter|ground|blend|cafetiere/.test(t) ? "Beans" : "Buying coffee");
 const texts = [...WORLD.prompts, ...more];
 const prompts =
-  await sql`insert into prompts ${sql(texts.map((text, i) => ({ ...at, text, country: "GB", topic: topic(text), demand: [2400, 880, 1300, 90, 720, 1900, 40, 320, 590, 480][i % 10], demand_source: "demo", commercial_value: /buy|best|subscription/.test(text) ? 0.8 : 0.4, tags: i % 4 ? [] : ["priority"], ...classifyPrompt(text, brands), created_at: new Date(Date.now() - DAYS * 86_400_000) })))} returning id, text, topic`;
+  await sql`insert into prompts ${sql(texts.map((text, i) => ({ ...at, text, country: "GB", topic: topic(text), demand: [2400, 880, 1300, 90, 720, 1900, 40, 320, 590, 480][i % 10], demand_source: "demo", commercial_value: /buy|best|subscription/.test(text) ? 0.8 : 0.4, tags: i % 4 ? [] : ["priority"], ...classifyPrompt(text, brands), created_at: new Date(Date.now() - DAYS * 86_400_000) })))} returning id, text, topic, null::text as voice`;
+// Three of the same questions, asked as one kind of customer.
+const [office] = await sql`insert into personas ${sql({ ...at, ...DEMO_PERSONA })} returning id`;
+const plain = prompts.filter((p) => /subscription in the uk|office|under £10/.test(p.text));
+prompts.push(
+  ...(await sql`insert into prompts (organisation_id, project_id, text, country, topic, intent, funnel, branded, commercial_value, persona_id, based_on, origin, created_at)
+    select organisation_id, project_id, text, country, topic, intent, funnel, branded, commercial_value, ${office.id}, id, 'persona', created_at from prompts where id = any(${plain.map((p) => p.id)}::uuid[]) returning id, text, topic, ${DEMO_PERSONA.voice}::text as voice`),
+);
 await sql`select app.ensure_partitions(${Math.ceil(DAYS / 28) + 1}, 2)`;
 
 const core = ENGINES.filter((e) => e.core).map((e) => e.id);
@@ -61,7 +69,12 @@ await pool(days, 4, async (day) => {
   const strength = 0.3 + 0.28 * (i / DAYS); // the brand gets steadily more visible
   const engines = i % 7 === 0 ? [...core, "perplexity"] : core;
   const rows = prompts.flatMap((p) =>
-    engines.map((engine) => ({ p, engine, a: makeAnswer(p.text, engine, day, strength + (p.topic === "Subscriptions" && day >= CHANGED ? 0.16 : 0)), key: `demo:${p.id}:${engine}:${day}` })),
+    engines.map((engine) => ({
+      p,
+      engine,
+      a: makeAnswer(p.voice ? `${p.voice} ${p.text}` : p.text, engine, day, strength - (p.voice ? 0.1 : 0) + (p.topic === "Subscriptions" && day >= CHANGED ? 0.16 : 0)),
+      key: `demo:${p.id}:${engine}:${day}`,
+    })),
   );
   const raws = await sql`insert into raw_answers ${sql(
     rows.map(({ engine, a, key }) => ({
@@ -235,6 +248,8 @@ await sql`insert into customer_questions ${sql([
   { ...at, source: "reviews", text: "Is the decaf made with water or chemicals?", times: 6 },
 ])}`;
 await seedAct(editor, { changed: CHANGED, days: 45 });
+await relinkProducts(project.id);
+await seedMore(editor, DAYS);
 await seedReport(editor);
 await sql`delete from audit_log where organisation_id = ${org.id}`;
 console.log(`Demo workspace ready: ${answers} answers over ${DAYS} days. /p/${project.id}`);

@@ -38,7 +38,9 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
             <Table caption="Leads" head={["Email", "Brand", "Source", "Trial status", "Marketing", "First seen", "Remove"]}>
               {rows.map((r) => (
                 <tr key={r.id}>
-                  <Td className="break-all">{r.email}</Td>
+                  <Td>
+                    <span className="block min-w-48 break-all">{r.email}</span>
+                  </Td>
                   <Td>
                     {r.brand ?? "Not given"}
                     {r.domain && <span className="block text-sm text-muted">{r.domain}</span>}

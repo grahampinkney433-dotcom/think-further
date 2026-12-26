@@ -734,7 +734,7 @@ function tf_content_store() {
 			'who' => '',
 			'faqs' => array(),
 			'sections' => array(array('h'=>'AI ROI Calculator','html'=>'<p>Estimate the hours and money AI could save your business, plus an AI readiness score out of 10. Instant on-screen results; optional branded AI Opportunity Report.</p>
-<p><a href="/tools/ai-roi-calculator/">Open the AI ROI Calculator →</a></p>'),array('h'=>'AI Visibility Checker','html'=>'<p>See how often ChatGPT and Google AI Mode name your brand when customers ask what to buy. Free, with no account needed.</p>
+<p><a href="/tools/ai-roi-calculator/">Open the AI ROI Calculator →</a></p>'),array('h'=>'AI Visibility Checker','html'=>'<p>See how often ChatGPT and Google AI Mode name your brand when customers ask what to buy. Free, with no card. We email you the result.</p>
 <p><a href="/tools/ai-visibility-checker/">Open the AI Visibility Checker →</a></p>')),
 		),
 		'/tools/ai-roi-calculator/' => array(

@@ -655,7 +655,7 @@ function tf_spec_pages() {
 		'/tools/ai-visibility-checker/' => array(
 			'h1'       => 'Free AI visibility checker',
 			'title'    => 'AI Visibility Checker | Check Your Brand in AI',
-			'meta'     => 'Free AI visibility checker. See how often ChatGPT and Google AI Mode name your brand when customers ask what to buy. No account needed.',
+			'meta'     => 'Free AI visibility checker. See how often ChatGPT and Google AI Mode name your brand when customers ask what to buy. No card needed.',
 			'kw'       => 'ai visibility checker, brand in chatgpt, ai search visibility',
 			'template' => 'ai-visibility-checker',
 			'arm'      => 'A2',
@@ -670,7 +670,7 @@ function tf_spec_pages() {
 		'/ai-visibility/' => array(
 			'h1'       => 'AI Visibility software',
 			'title'    => 'AI Visibility Software: Track Your Brand | Alugence',
-			'meta'     => 'See whether ChatGPT, Gemini and Google AI name your brand, who they name instead, and what to fix. Checked daily, from £8 a month. 7-day free trial.',
+			'meta'     => 'See whether ChatGPT, Gemini and Google AI name your brand, who they name instead, and what to fix. Checked daily, from $10 a month. 7-day free trial.',
 			'kw'       => 'ai visibility software, ai visibility tracker, track brand in chatgpt',
 			'template' => 'ai-visibility',
 			'arm'      => 'A2',

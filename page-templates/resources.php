@@ -15,7 +15,7 @@ $tf_cards = array(
 	array( home_url( '/guides/' ), __( 'Guides', 'thinkfurther' ), __( 'Definitive, definition-first guides to GEO, AEO, agentic AI and AI transformation.', 'thinkfurther' ) ),
 	array( home_url( '/blog/' ), __( 'Blog', 'thinkfurther' ), __( 'Articles, comparisons and tool round-ups on AI adoption and AI search.', 'thinkfurther' ) ),
 	array( home_url( '/glossary/' ), __( 'Glossary', 'thinkfurther' ), __( 'Plain-English definitions of the AI and AI-search terms that matter.', 'thinkfurther' ) ),
-	array( home_url( '/tools/' ), __( 'Free tools', 'thinkfurther' ), __( 'Interactive calculators and audits — instant results, no email required.', 'thinkfurther' ) ),
+	array( home_url( '/tools/' ), __( 'Free tools', 'thinkfurther' ), __( 'Interactive calculators and audits — quick answers about your own business.', 'thinkfurther' ) ),
 );
 ?>
 <section class="page-hero theme-dark">

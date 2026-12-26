@@ -3,7 +3,8 @@
  *
  * Sends the form to the theme's REST endpoint (inc/ai-visibility-checker.php),
  * which starts a check in the Alugence app, then asks every few seconds whether
- * it has finished. Shows the headline and links to the full result.
+ * it has finished. An email address is needed before anything runs. Shows the
+ * short result here; the app emails the full one.
  *
  * Every number shown comes from the app's reply. There is no sample data.
  * Settings arrive in window.tfAvcSettings (see tf_enqueue_assets).
@@ -88,6 +89,9 @@
 		var brand = el('input', { type: 'text', required: true, maxlength: 120, autocomplete: 'organization', value: was.brand || '' });
 		var domain = el('input', { type: 'text', required: true, maxlength: 253, inputmode: 'url', autocomplete: 'url', placeholder: 'example.com', value: was.domain || '' });
 		var sells = el('input', { type: 'text', required: true, maxlength: 80, value: was.sells || '' });
+		var email = el('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'email', value: was.email || '' });
+		// Always starts empty, even after an error.
+		var consent = el('input', { type: 'checkbox', id: 'avc-consent', name: 'marketing_consent' });
 		var country = el('select', {}, Object.keys(S.countries || {}).map(function (c) {
 			return el('option', { value: c, selected: c === (was.country || 'GB'), text: S.countries[c] });
 		}));
@@ -102,9 +106,10 @@
 		show(el('form', {
 			'class': 'avc-form', novalidate: true, onsubmit: function (e) {
 				e.preventDefault();
-				var v = { brand: brand.value.trim(), domain: domain.value.trim(), sells: sells.value.trim(), country: country.value, company_url: honey.value };
-				var empty = [[brand, 'Please enter your brand name.'], [domain, 'Please enter your website address.'], [sells, 'Please tell us what you sell.']].filter(function (f) { return !f[0].value.trim(); })[0];
-				if (empty) { fail(empty[1]); empty[0].focus(); return; }
+				var v = { email: email.value.trim(), consent: consent.checked, brand: brand.value.trim(), domain: domain.value.trim(), sells: sells.value.trim(), country: country.value, company_url: honey.value };
+				var empty = [[brand, 'Please enter your brand name.'], [domain, 'Please enter your website address.'], [email, 'Please enter your email address. We send the result there.'], [sells, 'Please tell us what you sell.']].filter(function (f) { return !f[0].value.trim(); })[0];
+				if (!empty && !email.checkValidity()) { empty = [email, 'Please enter a valid email address.']; }
+				if (empty) { fail(empty[1]); empty[0].focus({ preventScroll: true }); errorBox.scrollIntoView({ block: 'center' }); return; }
 				if (S.turnstile && !human) { fail('Please complete the “I am human” check.'); return; }
 				start(v);
 			}
@@ -113,16 +118,18 @@
 			el('div', { 'class': 'avc-form__grid' }, [
 				field('brand', 'Brand name', brand),
 				field('domain', 'Website', domain),
+				field('email', 'Work email', email, 'We email you the full result.'),
 				field('sells', 'What do you sell?', sells, 'A few words, like “coffee subscriptions”.'),
 				field('country', 'Country', country)
 			]),
+			el('label', { 'class': 'avc-consent', 'for': 'avc-consent' }, [consent, el('span', { text: S.consent })]),
 			el('div', { 'class': 'avc-hp', 'aria-hidden': 'true' }, [honey]),
 			check,
 			el('div', { 'class': 'avc-form__actions' }, [
 				el('button', { type: 'submit', 'class': 'btn btn--solid btn--lg' }, ['Check my brand ', el('span', { 'aria-hidden': 'true', text: '→' })]),
 				el('p', { 'class': 'avc-form__note' }, [
-					'Three free checks a day. No account needed. Please leave out personal details. ',
-					el('a', { href: S.privacyUrl, text: 'How we use what you enter' }), '.'
+					'Free, no card. A one-off snapshot, up to three a day. ',
+					el('a', { href: S.privacyUrl, text: 'How we use your email' }), '.'
 				])
 			])
 		]));
@@ -137,7 +144,7 @@
 		ask(S.restUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ brand: v.brand, domain: v.domain, sells: v.sells, country: v.country, company_url: v.company_url, turnstile_token: token, utm: utm() })
+			body: JSON.stringify({ email: v.email, marketing_consent: v.consent, brand: v.brand, domain: v.domain, sells: v.sells, country: v.country, company_url: v.company_url, turnstile_token: token, utm: utm() })
 		}).then(function (r) {
 			poll(r, v, Date.now(), 0);
 		}).catch(function (e) {
@@ -177,36 +184,39 @@
 		], onLoad);
 	}
 	function slow(r) {
-		message('This is taking longer than usual', 'Your check is still running. Create a free account and the result will be waiting there.', [
-			el('a', { 'class': 'btn btn--solid', href: r.signup_url, text: 'Create a free account' })
+		message('This is taking longer than usual', 'Your check is still running. We will email you the result, and it will also appear on this page when it is ready.', [
+			el('a', { 'class': 'btn btn--solid', href: r.result_url, text: 'Open your result page' })
 		]);
 	}
 
-	/* ---- 3. Headline ---- */
+	/* ---- 3. Short result ---- */
 	function result(d, r, v) {
 		var none = d.mentioned === 0;
 		var title = none ? d.brand + ' was not named' : d.brand + ' was named in ' + d.mentioned + ' of ' + d.checked + ' answers';
 		var h = el('h2', { 'class': 'avc-scorecard__brand', tabindex: '-1', text: title });
 		var engines = (d.engines || []).join(' and ');
+		var others = d.others || [];
 		show(el('div', { 'class': 'avc-dash' }, [
 			el('div', { 'class': 'avc-scorecard' }, [
 				d.score === null ? null : ring(d.score),
 				el('div', { 'class': 'avc-scorecard__body' }, [
 					el('p', { 'class': 'avc-eyebrow', text: 'Measured just now' }),
 					h,
-					el('p', { 'class': 'avc-scorecard__blurb', text: 'We put three questions to ' + engines + ' and read ' + d.checked + (d.checked === 1 ? ' answer. ' : ' answers. ') + (none ? 'They named other brands or none at all.' : 'The score also counts how early you were named and whether they linked to your site.') }),
+					el('p', { 'class': 'avc-scorecard__blurb', text: 'We put three questions to ' + engines + ' and read ' + d.checked + (d.checked === 1 ? ' answer. ' : ' answers. ') + (none ? '' : 'The score also counts how early you were named and whether they linked to your site.') }),
+					others.length ? el('p', { 'class': 'avc-scorecard__blurb' }, [el('strong', { text: none ? 'Named instead: ' : 'Also named: ' }), others.join(', ') + '.']) : null,
 					el('p', { 'class': 'avc-card__explain', text: 'This is a small sample from one day. Answers change, so track them over time before you act on them.' })
 				])
 			]),
 			el('div', { 'class': 'avc-cta theme-dark' }, [
 				el('div', { 'class': 'avc-cta__grid', 'aria-hidden': 'true' }),
 				el('div', { 'class': 'avc-cta__body' }, [
-					el('h3', { 'class': 'avc-cta__title', text: none ? 'See what they said, and who they named instead' : 'See what they said, and who else they named' }),
-					el('p', { 'class': 'avc-cta__text', text: 'Create a free account to read every answer, the brands it named and the pages it used. You do not need a card.' }),
+					el('h3', { 'class': 'avc-cta__title', text: 'See how this changes every day' }),
+					el('p', { 'class': 'avc-cta__text', text: S.trial }),
 					el('div', { 'class': 'avc-cta__actions' }, [
-						el('a', { 'class': 'btn btn--volt btn--lg', href: r.signup_url }, ['See the full result ', el('span', { 'aria-hidden': 'true', text: '→' })]),
-						el('button', { type: 'button', 'class': 'btn btn--ghost', onclick: function () { form({ country: v.country }); }, text: 'Check another brand' })
-					])
+						el('a', { 'class': 'btn btn--volt btn--lg', href: r.signup_url }, ['Start 7-day free trial ', el('span', { 'aria-hidden': 'true', text: '→' })]),
+						el('a', { 'class': 'btn btn--ghost', href: r.result_url, text: 'Read every answer' })
+					]),
+					el('p', { 'class': 'avc-cta__small' }, ['We have emailed the full result to ' + v.email + '. ', el('button', { type: 'button', 'class': 'avc-link', onclick: function () { form({ country: v.country, email: v.email }); }, text: 'Check another brand' })])
 				])
 			])
 		]));

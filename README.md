@@ -37,8 +37,8 @@ The product is a separate app. This theme only holds its public pages:
 
 | Address | Template | Notes |
 | --- | --- | --- |
-| `/ai-visibility/` | `page-templates/ai-visibility.php` | Plans, FAQs and app links come from `inc/ai-visibility-app.php`. **Prices must match `config/plans.json` in the app.** Consultancy prices stay on `/pricing/` |
-| `/tools/ai-visibility-checker/` | `page-templates/ai-visibility-checker.php` | The free check. Runs in the app through `inc/ai-visibility-checker.php` |
+| `/ai-visibility/` | `page-templates/ai-visibility.php` | Plans, FAQs and app links come from `inc/ai-visibility-app.php`. **Prices must match `config/plans.json` in the app.** Features the app is not ready to offer are listed as "Coming soon" in the FAQ and under the plans. Update both when one is ready. Consultancy prices stay on `/pricing/` |
+| `/tools/ai-visibility-checker/` | `page-templates/ai-visibility-checker.php` | The free check. Runs in the app through `inc/ai-visibility-checker.php`. An email address is required. It goes to the app (Platform admin, Leads), with any marketing consent, and is never stored here |
 | `/bot/` | `page-templates/bot.php` | Our crawler links here. Do not move it |
 
 **On a live site**, go to **Appearance → Theme Setup** and press **Add the missing pages**. Do not press "Re-run setup": it re-imports the guides and articles.

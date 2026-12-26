@@ -36,12 +36,12 @@ $tf_can   = array(
 		tf_eyebrow( __( 'AI Visibility software', 'thinkfurther' ), 'reveal' );
 		?>
 		<h1 class="page-hero__title reveal"><?php echo wp_kses( tf_headline( __( 'Know what AI says about you. *Then change it.*', 'thinkfurther' ) ), array( 'em' => array() ) ); ?></h1>
-		<p class="page-hero__subline reveal"><?php esc_html_e( 'Your customers ask ChatGPT, Gemini and Google\'s AI what to buy. See whether they name you, who they name instead, and what to do about it. From £8 a month.', 'thinkfurther' ); ?></p>
+		<p class="page-hero__subline reveal"><?php esc_html_e( 'Your customers ask ChatGPT, Gemini and Google\'s AI what to buy. See whether they name you, who they name instead, and what to do about it. From $10 a month.', 'thinkfurther' ); ?></p>
 		<div class="app-actions reveal">
-			<a class="btn btn--volt btn--lg" data-app-link href="<?php echo esc_url( $tf_trial ); ?>"><?php esc_html_e( 'Start free trial', 'thinkfurther' ); ?> <span aria-hidden="true">&rarr;</span></a>
+			<a class="btn btn--volt btn--lg" data-app-link href="<?php echo esc_url( $tf_trial ); ?>"><?php esc_html_e( 'Start 7-day free trial', 'thinkfurther' ); ?> <span aria-hidden="true">&rarr;</span></a>
 			<a class="arrow-link arrow-link--light" href="<?php echo esc_url( home_url( '/tools/ai-visibility-checker/' ) ); ?>"><span class="arrow-link__label"><?php esc_html_e( 'Or check your brand free', 'thinkfurther' ); ?></span><span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a>
 		</div>
-		<p class="app-note reveal"><?php esc_html_e( '7 days free. Card needed. Cancel online at any time.', 'thinkfurther' ); ?></p>
+		<p class="app-note reveal"><?php esc_html_e( '7 days free, then $10 a month. Card needed. We email you 2 days before the first payment, and you can cancel in one click.', 'thinkfurther' ); ?></p>
 	</div>
 </section>
 
@@ -67,7 +67,7 @@ $tf_can   = array(
 	<div class="container">
 		<div class="section-head">
 			<?php tf_eyebrow( __( 'What you get', 'thinkfurther' ), 'reveal' ); ?>
-			<h2 class="section-head__title reveal"><?php esc_html_e( 'Everything in one place, on every plan', 'thinkfurther' ); ?></h2>
+			<h2 class="section-head__title reveal"><?php esc_html_e( 'Everything in one place, on every plan and in the trial', 'thinkfurther' ); ?></h2>
 		</div>
 		<div class="app-grid app-grid--three">
 			<?php foreach ( $tf_can as $tf_item ) : ?>
@@ -87,8 +87,8 @@ $tf_can   = array(
 			<h2 class="section-head__title reveal"><?php esc_html_e( 'Simple monthly prices', 'thinkfurther' ); ?></h2>
 			<p class="app-lead"><?php esc_html_e( 'Every plan checks ChatGPT, Gemini, Google AI Overviews and Google AI Mode daily, and Perplexity weekly. Invite as many people as you like. No charges beyond your plan.', 'thinkfurther' ); ?></p>
 			<div class="pricing-toggle pricing-toggle--light" role="group" aria-label="<?php esc_attr_e( 'Currency', 'thinkfurther' ); ?>">
-				<button type="button" class="pricing-toggle__btn is-active" data-currency="gbp" aria-pressed="true">GBP &pound;</button>
-				<button type="button" class="pricing-toggle__btn" data-currency="usd" aria-pressed="false">USD $</button>
+				<button type="button" class="pricing-toggle__btn is-active" data-currency="usd" aria-pressed="true">USD $</button>
+				<button type="button" class="pricing-toggle__btn" data-currency="gbp" aria-pressed="false">GBP &pound;</button>
 			</div>
 		</div>
 		<div class="pricing-grid">
@@ -96,8 +96,8 @@ $tf_can   = array(
 				<article class="pricing-card">
 					<h3 class="pricing-card__name"><?php echo esc_html( $tf_plan['name'] ); ?></h3>
 					<p class="pricing-card__price">
-						<span data-price-gbp>&pound;<?php echo esc_html( $tf_plan['gbp'] ); ?></span>
-						<span data-price-usd hidden>$<?php echo esc_html( $tf_plan['usd'] ); ?></span>
+						<span data-price-gbp hidden>&pound;<?php echo esc_html( $tf_plan['gbp'] ); ?></span>
+						<span data-price-usd>$<?php echo esc_html( $tf_plan['usd'] ); ?></span>
 					</p>
 					<p class="pricing-card__duration app-terms"><?php esc_html_e( 'a month, plus tax where it applies', 'thinkfurther' ); ?></p>
 					<ul class="pricing-card__list">
@@ -107,11 +107,13 @@ $tf_can   = array(
 					</ul>
 					<p class="pricing-card__best"><strong><?php esc_html_e( 'Best for:', 'thinkfurther' ); ?></strong> <?php echo esc_html( $tf_plan['best'] ); ?></p>
 					<div class="pricing-card__actions">
-						<a class="btn btn--solid" data-app-link data-app-currency href="<?php echo esc_url( tf_app_url( '/signup?plan=' . $tf_id . '&currency=gbp' ) ); ?>"><?php esc_html_e( 'Start free trial', 'thinkfurther' ); ?><span class="screen-reader-text"> <?php echo esc_html( sprintf( /* translators: %s: plan. */ __( 'of %s', 'thinkfurther' ), $tf_plan['name'] ) ); ?></span></a>
+						<a class="btn btn--solid" data-app-link data-app-currency href="<?php echo esc_url( tf_app_url( '/signup?plan=' . $tf_id . '&currency=usd' ) ); ?>"><?php echo esc_html( 'starter' === $tf_id ? __( 'Start 7-day free trial', 'thinkfurther' ) : sprintf( /* translators: %s: plan. */ __( 'Choose %s', 'thinkfurther' ), $tf_plan['name'] ) ); ?></a>
+						<p class="pricing-card__duration app-terms"><?php echo esc_html( 'starter' === $tf_id ? __( 'The free trial becomes this plan unless you cancel.', 'thinkfurther' ) : __( 'Paid from the first day. Or start with the free trial and move up.', 'thinkfurther' ) ); ?></p>
 					</div>
 				</article>
 			<?php endforeach; ?>
 		</div>
+		<p class="app-note"><?php esc_html_e( 'The trial checks 10 questions a day. Coming soon to every plan: Google Analytics, Search Console, Adobe Analytics, publishing to your website, Google Ads and single sign-on.', 'thinkfurther' ); ?></p>
 		<p class="app-note"><?php esc_html_e( 'Want us to do the work with you?', 'thinkfurther' ); ?> <a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'See consultancy prices', 'thinkfurther' ); ?></a>.</p>
 	</div>
 </section>
@@ -150,7 +152,7 @@ tf_faq_section( __( 'FAQs', 'thinkfurther' ), __( 'Questions, *answered plainly.
 			<div class="cta-band__glow" aria-hidden="true"></div>
 			<h2 class="cta-band__title"><?php echo wp_kses( tf_headline( __( 'See where you *stand today.*', 'thinkfurther' ) ), array( 'em' => array() ) ); ?></h2>
 			<div class="cta-band__actions">
-				<a class="btn btn--volt btn--lg" data-app-link href="<?php echo esc_url( $tf_trial ); ?>"><?php esc_html_e( 'Start free trial', 'thinkfurther' ); ?> <span aria-hidden="true">&rarr;</span></a>
+				<a class="btn btn--volt btn--lg" data-app-link href="<?php echo esc_url( $tf_trial ); ?>"><?php esc_html_e( 'Start 7-day free trial', 'thinkfurther' ); ?> <span aria-hidden="true">&rarr;</span></a>
 				<a class="arrow-link arrow-link--light" href="<?php echo esc_url( home_url( '/tools/ai-visibility-checker/' ) ); ?>"><span class="arrow-link__label"><?php esc_html_e( 'Check your brand free', 'thinkfurther' ); ?></span><span class="arrow-link__arrow" aria-hidden="true">&rarr;</span></a>
 			</div>
 		</div>

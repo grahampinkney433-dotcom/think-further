@@ -4,8 +4,10 @@
  *
  * The check runs in the Alugence app. This file passes the visitor's request
  * to the app from the server, so the key never reaches a browser, and reads
- * back the headline result. The full result waits in the app for whoever
- * signs up with the link.
+ * back the short result. An email address is required. The app sends the full
+ * result there, keeps the address in Platform admin, Leads, and records whether
+ * the visitor ticked the separate box for tips and offers. This site stores
+ * the brand and website only, never the email address.
  *
  * SETTINGS (environment variable, or a constant in wp-config.php)
  *  - SNAPSHOT_API_KEY       Same value as in the app. Without it the checker
@@ -49,6 +51,11 @@ function tf_avc_countries() {
 		'PT' => 'Portugal', 'BR' => 'Brazil', 'MX' => 'Mexico', 'IN' => 'India', 'JP' => 'Japan',
 		'SG' => 'Singapore', 'ZA' => 'South Africa', 'AE' => 'United Arab Emirates',
 	);
+}
+
+/** The words beside the box for tips and offers. The app stores them with each yes, so change them only here. */
+function tf_avc_consent_wording() {
+	return __( 'Email me tips, news and offers from Alugence. I can stop them at any time.', 'thinkfurther' );
 }
 
 /** True when the checker can be offered. */
@@ -123,16 +130,22 @@ function tf_avc_start( WP_REST_Request $request ) {
 	}
 
 	$body = array(
-		'brand'           => tf_avc_field( $request, 'brand', 120 ),
-		'domain'          => tf_avc_field( $request, 'domain', 253 ),
-		'sells'           => tf_avc_field( $request, 'sells', 80 ),
-		'country'         => tf_avc_field( $request, 'country', 2 ),
-		'turnstile_token' => tf_avc_field( $request, 'turnstile_token', 4000 ),
-		'visitor_ip'      => tf_avc_client_ip(),
-		'utm'             => (object) $utm,
+		'email'             => sanitize_email( tf_avc_field( $request, 'email', 254 ) ),
+		'marketing_consent' => true === $request->get_param( 'marketing_consent' ),
+		'consent_wording'   => tf_avc_consent_wording(),
+		'brand'             => tf_avc_field( $request, 'brand', 120 ),
+		'domain'            => tf_avc_field( $request, 'domain', 253 ),
+		'sells'             => tf_avc_field( $request, 'sells', 80 ),
+		'country'           => tf_avc_field( $request, 'country', 2 ),
+		'turnstile_token'   => tf_avc_field( $request, 'turnstile_token', 4000 ),
+		'visitor_ip'        => tf_avc_client_ip(),
+		'utm'               => (object) $utm,
 	);
 	if ( '' === $body['brand'] || '' === $body['domain'] || '' === $body['sells'] ) {
 		return new WP_Error( 'tf_avc_fields', __( 'Please fill in your brand, website and what you sell.', 'thinkfurther' ), array( 'status' => 422 ) );
+	}
+	if ( ! is_email( $body['email'] ) ) {
+		return new WP_Error( 'tf_avc_email', __( 'Please enter a valid email address. We send the result there.', 'thinkfurther' ), array( 'status' => 422 ) );
 	}
 	if ( ! isset( tf_avc_countries()[ $body['country'] ] ) ) {
 		$body['country'] = 'GB';
@@ -154,20 +167,21 @@ function tf_avc_start( WP_REST_Request $request ) {
 	if ( is_wp_error( $out ) ) {
 		return $out;
 	}
-	if ( empty( $out['token'] ) || empty( $out['signup_url'] ) ) {
+	if ( empty( $out['token'] ) || empty( $out['signup_url'] ) || empty( $out['result_url'] ) ) {
 		return tf_avc_unavailable();
 	}
 	tf_avc_log_check( $body['brand'], $body['domain'] );
 	return tf_avc_reply(
 		array(
 			'token'      => $out['token'],
+			'result_url' => esc_url_raw( $out['result_url'] ),
 			'signup_url' => esc_url_raw( add_query_arg( array_map( 'rawurlencode', $utm ), $out['signup_url'] ) ),
 		)
 	);
 }
 
 /**
- * The headline result, or how far the check has got.
+ * The short result, or how far the check has got.
  *
  * @param WP_REST_Request $request Request.
  * @return WP_REST_Response|WP_Error
@@ -191,6 +205,7 @@ function tf_avc_status( WP_REST_Request $request ) {
 			'mentioned' => isset( $out['mentioned'] ) ? (int) $out['mentioned'] : 0,
 			'checked'   => isset( $out['checked'] ) ? (int) $out['checked'] : 0,
 			'engines'   => isset( $out['engines'] ) && is_array( $out['engines'] ) ? array_map( 'sanitize_text_field', $out['engines'] ) : array(),
+			'others'    => isset( $out['others'] ) && is_array( $out['others'] ) ? array_map( 'sanitize_text_field', array_slice( $out['others'], 0, 5 ) ) : array(),
 		);
 		$over = in_array( $out['status'], array( 'done', 'failed' ), true );
 		set_transient( $key, $out, $over ? HOUR_IN_SECONDS : 2 );
@@ -337,7 +352,7 @@ function tf_avc_render_log_page() {
 	if ( ! tf_avc_ready() ) {
 		echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The checker is off for visitors: set SNAPSHOT_API_KEY in wp-config.php, with the same value as in the app.', 'thinkfurther' ) . '</p></div>';
 	}
-	echo '<p>' . esc_html__( 'The last 200 checks. Results, limits and costs are in the app, under Platform admin.', 'thinkfurther' ) . '</p>';
+	echo '<p>' . esc_html__( 'The last 200 checks. Email addresses, consent and trial status are in the app, under Platform admin, Leads.', 'thinkfurther' ) . '</p>';
 	echo '<table class="widefat striped"><thead><tr>';
 	foreach ( array( __( 'When (UTC)', 'thinkfurther' ), __( 'Brand', 'thinkfurther' ), __( 'Website or summary', 'thinkfurther' ), __( 'Email (older checks)', 'thinkfurther' ) ) as $h ) {
 		echo '<th scope="col">' . esc_html( $h ) . '</th>';

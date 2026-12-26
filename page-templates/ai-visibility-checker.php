@@ -20,7 +20,7 @@ get_template_part(
 	array(
 		'eyebrow' => __( 'Free tool', 'thinkfurther' ),
 		'title'   => __( 'Does AI *recommend you?*', 'thinkfurther' ),
-		'subline' => __( 'We ask ChatGPT and Google AI Mode three questions a customer might ask, and tell you how often they name your brand. It is free and takes about a minute.', 'thinkfurther' ),
+		'subline' => __( 'We ask ChatGPT and Google AI Mode three questions a customer might ask, and tell you how often they name your brand. It is free, needs no card and takes about a minute. Enter your email and we send you the full result.', 'thinkfurther' ),
 	)
 );
 ?>

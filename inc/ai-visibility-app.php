@@ -81,6 +81,11 @@ function tf_app_plans() {
 	);
 }
 
+/** The free trial in three sentences, for anywhere that offers it. */
+function tf_app_trial_summary() {
+	return __( 'The 7-day free trial checks 10 questions a day and includes every working feature. It needs a card, and you pay nothing today. After 7 days it becomes Starter at $10 (£8) a month plus tax where it applies, unless you cancel in one click.', 'thinkfurther' );
+}
+
 /**
  * Questions and answers for the product page.
  *
@@ -98,7 +103,19 @@ function tf_app_faqs() {
 		),
 		array(
 			__( 'How does the free trial work?', 'thinkfurther' ),
-			__( 'It lasts 7 days and needs a card. You see the date and amount of the first payment before you agree, and we email you 2 days before the trial ends. You can cancel online at any time. The trial covers 10 questions.', 'thinkfurther' ),
+			__( 'It lasts 7 days and includes every working feature. We check 10 questions every day on ChatGPT, Gemini, Google AI Overviews and Google AI Mode, and once on Perplexity. You start with your email, then add a card. You see the date and amount of the first payment before you enter it, and pay nothing that day. Each website and each card can have one trial.', 'thinkfurther' ),
+		),
+		array(
+			__( 'What happens after 7 days?', 'thinkfurther' ),
+			__( 'The trial becomes the Starter plan at $10 (£8) a month, plus tax where it applies, unless you cancel. We email you 2 days before. Cancelling takes one click in the app. You keep access until the trial ends. After that you can still open your free snapshot, billing and settings, download your data and delete your account.', 'thinkfurther' ),
+		),
+		array(
+			__( 'What is free?', 'thinkfurther' ),
+			__( 'Two things. The free checker is a one-off snapshot of your brand: no card, just your email, so that we can send you the result. The 7-day free trial is the full software, and needs a card. After the trial, plans are paid.', 'thinkfurther' ),
+		),
+		array(
+			__( 'What does it connect to?', 'thinkfurther' ),
+			__( 'Shopify, WooCommerce, HubSpot, Salesforce and Klaviyo, or upload a CSV file. Coming soon: Google Analytics, Google Search Console and Adobe Analytics; sending drafts to WordPress, Shopify, Webflow and Google Docs; Google Ads results beside AI results; and single sign-on.', 'thinkfurther' ),
 		),
 		array(
 			__( 'What are action credits?', 'thinkfurther' ),
@@ -110,7 +127,7 @@ function tf_app_faqs() {
 		),
 		array(
 			__( 'How is this different from your consultancy?', 'thinkfurther' ),
-			__( 'AI Visibility is software you use yourself, from £8 a month. Our consultancy is a team that does the work with you, and is priced separately. You can use either one without the other.', 'thinkfurther' ),
+			__( 'AI Visibility is software you use yourself, from $10 (£8) a month. Our consultancy is a team that does the work with you, and is priced separately. You can use either one without the other.', 'thinkfurther' ),
 		),
 		array(
 			__( 'Can you guarantee that AI will recommend us?', 'thinkfurther' ),
@@ -128,7 +145,7 @@ function tf_app_schema() {
 	}
 	$offers = array();
 	foreach ( tf_app_plans() as $id => $plan ) {
-		foreach ( array( 'gbp', 'usd' ) as $currency ) {
+		foreach ( array( 'usd', 'gbp' ) as $currency ) {
 			$offers[] = array(
 				'@type'              => 'Offer',
 				'name'               => $plan['name'],

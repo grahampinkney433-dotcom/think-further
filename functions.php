@@ -106,6 +106,8 @@ function tf_enqueue_assets() {
 				'countries'  => tf_avc_countries(),
 				'ctaUrl'     => tf_cta_url(),
 				'privacyUrl' => tf_app_url( '/legal/privacy' ),
+				'consent'    => tf_avc_consent_wording(),
+				'trial'      => tf_app_trial_summary(),
 			)
 		);
 	}

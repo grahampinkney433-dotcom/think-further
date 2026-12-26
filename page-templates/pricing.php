@@ -68,7 +68,7 @@ $tf_pricing = tf_spec_pricing();
 		<div class="app-callout">
 			<div>
 				<h2 class="app-callout__title"><?php esc_html_e( 'Prefer to do it yourself?', 'thinkfurther' ); ?></h2>
-				<p><?php esc_html_e( 'The prices on this page are for our consultants. Our AI Visibility software tracks what AI says about your brand every day, from £8 ($10) a month.', 'thinkfurther' ); ?></p>
+				<p><?php esc_html_e( 'The prices on this page are for our consultants. Our AI Visibility software tracks what AI says about your brand every day, from $10 (£8) a month, with a 7-day free trial.', 'thinkfurther' ); ?></p>
 			</div>
 			<a class="btn btn--solid" href="<?php echo esc_url( home_url( '/ai-visibility/#plans' ) ); ?>"><?php esc_html_e( 'See software plans', 'thinkfurther' ); ?></a>
 		</div>
@@ -80,8 +80,8 @@ $tf_pricing = tf_spec_pricing();
 		<div class="section-head">
 			<h2 class="section-head__title"><?php esc_html_e( 'How we scope and what is included', 'thinkfurther' ); ?></h2>
 		</div>
-		<?php $tf_scope = tf_c_section( 'how we scope' ); if ( $tf_scope ) { echo wp_kses( $tf_scope, tf_content_kses() ); } else { tf_placeholder( 'Scoping explanation', 'How scoping works, what affects price, no-hidden-fees commitment, GDPR line, and links to case studies showing outcomes for the price (Tab 17 trust rules).', 130 ); } ?>
-		<div class="table-scroll">
+		<?php $tf_scope = tf_c_section( 'how we scope' ); if ( $tf_scope ) { echo str_replace( array( '<table', '</table>' ), array( '<div class="table-scroll" role="region" tabindex="0" aria-label="' . esc_attr__( 'What affects the price', 'thinkfurther' ) . '"><table', '</table></div>' ), wp_kses( $tf_scope, tf_content_kses() ) ); /* phpcs:ignore WordPress.Security.EscapeOutput -- escaped by wp_kses, then wrapped so a wide table scrolls on a phone. */ } else { tf_placeholder( 'Scoping explanation', 'How scoping works, what affects price, no-hidden-fees commitment, GDPR line, and links to case studies showing outcomes for the price (Tab 17 trust rules).', 130 ); } ?>
+		<div class="table-scroll" role="region" tabindex="0" aria-label="<?php esc_attr_e( 'Engagement tiers compared', 'thinkfurther' ); ?>">
 			<table class="pricing-table">
 				<caption class="screen-reader-text"><?php esc_html_e( 'Engagement tiers compared', 'thinkfurther' ); ?></caption>
 				<thead>

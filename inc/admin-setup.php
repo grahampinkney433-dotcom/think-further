@@ -47,6 +47,10 @@ function tf_setup_template_file( $key, $path ) {
 			return 'page-templates/roi-calculator.php';
 		case 'ai-visibility-checker':
 			return 'page-templates/ai-visibility-checker.php';
+		case 'ai-visibility':
+			return 'page-templates/ai-visibility.php';
+		case 'bot':
+			return 'page-templates/bot.php';
 		case 'careers':
 			return 'page-templates/careers.php';
 		default:
@@ -135,6 +139,8 @@ function tf_setup_render_page() {
 			<?php wp_nonce_field( 'tf_run_setup', 'tf_setup_nonce' ); ?>
 			<?php submit_button( $all_done ? __( 'Re-run setup', 'thinkfurther' ) : __( 'Run setup', 'thinkfurther' ), 'primary', 'submit', false ); ?>
 		</form>
+
+		<?php tf_app_pages_form(); ?>
 
 		<p style="margin-top:1.5em;max-width:44em">
 			<?php

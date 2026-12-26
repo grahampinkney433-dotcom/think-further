@@ -31,6 +31,29 @@ An interactive readiness questionnaire (15 questions, 6 sections) that produces 
 
 Progress is auto-saved to `sessionStorage`, so visitors can go back or reload without losing answers. The page is created automatically by Theme Setup.
 
+## AI Visibility (the software at app.alugence.ai)
+
+The product is a separate app. This theme only holds its public pages:
+
+| Address | Template | Notes |
+| --- | --- | --- |
+| `/ai-visibility/` | `page-templates/ai-visibility.php` | Plans, FAQs and app links come from `inc/ai-visibility-app.php`. **Prices must match `config/plans.json` in the app.** Features the app is not ready to offer are listed as "Coming soon" in the FAQ and under the plans. Update both when one is ready. Consultancy prices stay on `/pricing/` |
+| `/tools/ai-visibility-checker/` | `page-templates/ai-visibility-checker.php` | The free check. Runs in the app through `inc/ai-visibility-checker.php`. An email address is required. It goes to the app (Platform admin, Leads), with any marketing consent, and is never stored here |
+| `/bot/` | `page-templates/bot.php` | Our crawler links here. Do not move it |
+
+**On a live site**, go to **Appearance → Theme Setup** and press **Add the missing pages**. Do not press "Re-run setup": it re-imports the guides and articles.
+
+**Settings**, in `wp-config.php` or the host's environment. Never in this repository, which is public:
+
+```php
+define( 'SNAPSHOT_API_KEY', '…' );        // the same value as in the app
+define( 'TF_TURNSTILE_SITE_KEY', '…' );   // Cloudflare Turnstile, the same widget as the app
+// Only if the site is behind Cloudflare or another proxy that sets the visitor's address:
+define( 'TF_AVC_IP_HEADER', 'HTTP_CF_CONNECTING_IP' );
+```
+
+Without `SNAPSHOT_API_KEY` the checker says it is temporarily unavailable. It never shows sample data. The older checker's keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `PERPLEXITY_API_KEY`, `GOOGLE_API_KEY`, `SERPAPI_API_KEY`) are no longer read and can be removed.
+
 ## SEO & GEO architecture (workbook build)
 
 The site implements the "Alugence — SEO & GEO Requirements" workbook as a structural scaffold. The single source of truth is **`inc/seo-spec.php`**: every URL, H1, title tag (≤60), meta description (≤155), nav placement, schema type, sector use-case list and pricing tier lives there — edit that file, not templates. Body copy is clearly-labelled placeholder blocks (dashed indigo boxes) awaiting the content stage; copy pasted into a page's WP editor renders in each template's editor-content slot.

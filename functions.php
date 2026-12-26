@@ -29,6 +29,7 @@ require TF_THEME_DIR . '/inc/seo-content.php';
 require TF_THEME_DIR . '/inc/seo-longform.php';
 require TF_THEME_DIR . '/inc/seo.php';
 require TF_THEME_DIR . '/inc/rest-meta.php';
+require TF_THEME_DIR . '/inc/ai-visibility-app.php';
 require TF_THEME_DIR . '/inc/ai-visibility-checker.php';
 
 if ( is_admin() ) {
@@ -99,11 +100,14 @@ function tf_enqueue_assets() {
 			'tf-avc',
 			'tfAvcSettings',
 			array(
-				'restUrl'        => esc_url_raw( rest_url( 'alugence/v1/visibility-check' ) ),
-				'nonce'          => wp_create_nonce( 'wp_rest' ),
-				'ctaUrl'         => tf_cta_url(),
-				'dailyLimit'     => (int) ( defined( 'TF_AVC_DAILY_LIMIT' ) ? TF_AVC_DAILY_LIMIT : 3 ),
-				'maxCompetitors' => (int) ( defined( 'TF_AVC_MAX_COMPETITORS' ) ? TF_AVC_MAX_COMPETITORS : 5 ),
+				'restUrl'    => esc_url_raw( rest_url( 'alugence/v1/visibility-check' ) ),
+				'ready'      => tf_avc_ready(),
+				'turnstile'  => tf_avc_setting( 'TF_TURNSTILE_SITE_KEY' ),
+				'countries'  => tf_avc_countries(),
+				'ctaUrl'     => tf_cta_url(),
+				'privacyUrl' => tf_app_url( '/legal/privacy' ),
+				'consent'    => tf_avc_consent_wording(),
+				'trial'      => tf_app_trial_summary(),
 			)
 		);
 	}

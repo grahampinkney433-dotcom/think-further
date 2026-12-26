@@ -3,27 +3,24 @@
  * Template Name: AI Visibility Checker
  * Template Post Type: page
  *
- * /tools/ai-visibility-checker/ — Brand AI Visibility Checker.
+ * /tools/ai-visibility-checker/: the free snapshot.
  *
- * Front-end UI lives in assets/js/ai-visibility-checker.js; it calls the
- * REST endpoint in inc/ai-visibility-checker.php, which runs the real
- * LLM/search API calls (or clearly-labelled sample data) and returns the
- * dashboard payload. WebApplication schema is emitted from inc/seo.php.
+ * The form lives in assets/js/ai-visibility-checker.js. It calls the REST
+ * endpoint in inc/ai-visibility-checker.php, which runs the check in the
+ * Alugence app. WebApplication schema is emitted from inc/seo.php.
  *
  * @package ThinkFurther
  */
 
 get_header();
 
-$tf_spec = tf_spec_for_path();
-
 get_template_part(
 	'template-parts/page-hero',
 	null,
 	array(
 		'eyebrow' => __( 'Free tool', 'thinkfurther' ),
-		'title'   => __( 'Brand *AI Visibility Checker.*', 'thinkfurther' ),
-		'subline' => __( 'See how visible your brand is across ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews — citations, mentions, share of voice, sentiment, the sources AI pulls from and the revenue AI search could add, with an overall AI Visibility Score out of 100.', 'thinkfurther' ),
+		'title'   => __( 'Does AI *recommend you?*', 'thinkfurther' ),
+		'subline' => __( 'We ask ChatGPT and Google AI Mode three questions a customer might ask, and tell you how often they name your brand. It is free, needs no card and takes about a minute. Enter your email and we send you the full result.', 'thinkfurther' ),
 	)
 );
 ?>
@@ -33,7 +30,7 @@ get_template_part(
 		<div id="tf-avc" class="avc" data-avc>
 			<noscript>
 				<div class="form-notice form-notice--error">
-					<p><?php esc_html_e( 'The checker needs JavaScript to run. Please enable it, or book a call and we\'ll run the analysis with you.', 'thinkfurther' ); ?></p>
+					<p><?php esc_html_e( 'The checker needs JavaScript. Please turn it on, or talk to us and we will run the check with you.', 'thinkfurther' ); ?></p>
 				</div>
 			</noscript>
 		</div>
@@ -45,11 +42,12 @@ get_template_part(
 		<div class="split">
 			<div class="split__lead">
 				<?php tf_eyebrow( __( 'How it works', 'thinkfurther' ), 'reveal' ); ?>
-				<h2 class="section-head__title reveal"><?php echo wp_kses( tf_headline( __( 'Where AI decides *who gets named.*', 'thinkfurther' ) ), array( 'em' => array() ) ); ?></h2>
+				<h2 class="section-head__title reveal"><?php echo wp_kses( tf_headline( __( 'Real questions, *real answers.*', 'thinkfurther' ) ), array( 'em' => array() ) ); ?></h2>
 			</div>
 			<div class="split__body">
-				<p class="reveal"><?php esc_html_e( 'We ask several AI assistants and AI search engines to describe your brand, exactly as a customer would. Then we measure what came back: whether you were mentioned, whether you were cited with a link, how your share of voice compares to competitors you name, how AI characterises you, and which sources it leaned on.', 'thinkfurther' ); ?></p>
-				<p class="reveal"><?php esc_html_e( 'It\'s a snapshot, not a full audit — a starting point for understanding your position in AI search. The full audit goes deeper across dozens of prompts and engines, and comes with a plan to improve.', 'thinkfurther' ); ?></p>
+				<p class="reveal"><?php esc_html_e( 'We write three questions from what you sell, such as “best coffee subscriptions in the United Kingdom”, and never mention your name. If the answer names you, it is because the AI chose to.', 'thinkfurther' ); ?></p>
+				<p class="reveal"><?php esc_html_e( 'This is a snapshot of a few answers on one day. To see trends, compare competitors and find out what to fix, track your questions daily.', 'thinkfurther' ); ?></p>
+				<p class="reveal"><?php tf_arrow_link( home_url( '/ai-visibility/' ), __( 'See how daily tracking works', 'thinkfurther' ) ); ?></p>
 			</div>
 		</div>
 	</div>

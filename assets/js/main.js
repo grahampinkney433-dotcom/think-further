@@ -197,9 +197,26 @@
 				});
 				document.querySelectorAll('[data-price-gbp]').forEach(function (el) { el.hidden = currency !== 'gbp'; });
 				document.querySelectorAll('[data-price-usd]').forEach(function (el) { el.hidden = currency !== 'usd'; });
+				document.querySelectorAll('[data-app-currency]').forEach(function (a) {
+					var to = new URL(a.href);
+					to.searchParams.set('currency', currency);
+					a.href = to.href;
+				});
 			});
 		});
 	}
+
+	/* ------------------------------------------------------------
+	 * Links to the app carry the campaign that brought the visitor
+	 * ---------------------------------------------------------- */
+	var campaign = new URLSearchParams(window.location.search);
+	document.querySelectorAll('a[data-app-link]').forEach(function (a) {
+		var to = new URL(a.href);
+		['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+			if (campaign.get(k)) { to.searchParams.set(k, campaign.get(k).slice(0, 100)); }
+		});
+		a.href = to.href;
+	});
 
 	/* ------------------------------------------------------------
 	 * Reading progress bar (single posts)

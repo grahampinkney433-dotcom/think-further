@@ -316,7 +316,7 @@ export default async function Visibility({ params, searchParams }: { params: Pro
                 own: true,
                 low: e.own.mentionRate.low ?? undefined,
                 high: e.own.mentionRate.high ?? undefined,
-                detail: `n=${e.own.mentionRate.n}`,
+                detail: `of ${number(e.own.mentionRate.n)} answers`,
               }))}
             />
           </Card>

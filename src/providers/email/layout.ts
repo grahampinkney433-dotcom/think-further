@@ -21,15 +21,17 @@ export function layout(i: EmailInput): string {
       : `<span style="font:600 22px/1 ${display};color:${accent}">${esc(i.custom.name)}</span>`
     : `<img src="${appUrl("/brand/mark.png")}" alt="" width="32" height="32" style="vertical-align:middle;border-radius:8px"> <span style="font:600 22px/32px ${display};letter-spacing:-0.02em;color:${brand.ink};vertical-align:middle">Alugence</span>`;
   const powered = i.custom ? (i.custom.poweredBy ? "Powered by Alugence" : "") : `Alugence AI Visibility · <a href="${marketingUrl()}" style="color:${brand.muted}">alugence.ai</a>`;
+  // Links in our own copy take the brand colour, not the mail app's default blue.
+  const linked = (html: string) => html.replace(/<a href="([^"]*)">/g, `<a href="$1" style="color:${accent}">`);
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(i.heading)}</title></head>
 <body style="margin:0;background:${brand.paper};padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${brand.white};border:1px solid ${brand.mist};${i.custom ? `border-top:6px solid ${accent};` : ""}border-radius:16px"><tr><td style="padding:32px">
 <div style="margin-bottom:28px">${head}</div>
 <h1 style="margin:0 0 16px;font:600 26px/1.2 ${display};letter-spacing:-0.02em;color:${brand.ink}">${esc(i.heading)}</h1>
-${i.intro ? p(i.intro) : ""}${i.body ?? ""}
+${linked(`${i.intro ? p(i.intro) : ""}${i.body ?? ""}`)}
 ${i.button ? `<p style="margin:24px 0"><a href="${esc(i.button.url)}" style="display:inline-block;background:${accent};color:${brand.white};font:600 16px/1 ${font};padding:14px 22px;border-radius:6px;text-decoration:none">${esc(i.button.label)}</a></p>` : ""}
 </td></tr></table>
-<p style="max-width:600px;margin:16px auto 0;font:400 13px/1.5 ${font};color:${brand.muted}">${[i.footer, powered].filter(Boolean).join("<br>")}</p>
+<p style="max-width:600px;margin:16px auto 0;font:400 13px/1.5 ${font};color:${brand.muted}">${[i.footer?.replace(/<a href="([^"]*)">/g, `<a href="$1" style="color:${brand.muted}">`), powered].filter(Boolean).join("<br>")}</p>
 </td></tr></table></body></html>`;
 }
 export const toText = (html: string): string =>

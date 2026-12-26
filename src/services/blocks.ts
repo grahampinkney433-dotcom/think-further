@@ -32,7 +32,7 @@ type Def = { name: string; help: string; money?: boolean; metric?: boolean; load
 
 const move = (now: Rate, was?: Rate | null): { detail: string; tone: Tone } => {
   const t = was ? trend(now, was) : null;
-  if (!t?.certain) return { detail: was?.value == null ? `${now.k} of ${now.n} answers` : "No clear change", tone: "neutral" };
+  if (!t?.certain) return { detail: was?.value == null ? `${number(now.k)} of ${number(now.n)} answers` : "No clear change", tone: "neutral" };
   return { detail: `${t.direction === "up" ? "Up" : "Down"} ${Math.abs(Math.round(t.change * 100))} points`, tone: t.direction === "up" ? "good" : "bad" };
 };
 const none = (key: string, title: string, text: string): Block => ({ key, title, body: { type: "empty", text } });

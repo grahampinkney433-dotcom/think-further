@@ -67,7 +67,7 @@ export function BlockView({ block: b, id }: { block: Block; id?: string }) {
 export const Blocks = ({ blocks }: { blocks: Block[] }) => (
   <div className="grid gap-6 lg:grid-cols-2">
     {blocks.map((b, i) => (
-      <div key={`${b.key}${i}`} className={cx("min-w-0", (b.wide || b.body.type === "stats") && "lg:col-span-2")}>
+      <div key={`${b.key}${i}`} className={cx("min-w-0", (b.wide || b.body.type === "stats" || (b.body.type === "table" && b.body.head.length > 3)) && "lg:col-span-2")}>
         <BlockView block={b} />
       </div>
     ))}

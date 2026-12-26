@@ -6,7 +6,7 @@ import { Badge, Card, EmptyState, Grid, PageHeader, Stack, Table, Tabs, Td, Term
 import { SavedViews } from "@/components/views";
 import { engineName } from "@/lib/config";
 import { SOURCE_NAMES, SOURCE_TYPES } from "@/lib/extract";
-import { percent } from "@/lib/format";
+import { number, percent } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { brands, facets, filterFrom } from "@/services/measure";
 import { citationGap, mentionGap, sourceTable, sourceTypes } from "@/services/sources";
@@ -154,9 +154,9 @@ export default async function Sources({ params, searchParams }: { params: Promis
         <Stack className="space-y-6">
           <Grid>
             <Card title="What kind of website">
-              <BarList title="Links by type of website" rows={types.map((x) => ({ label: SOURCE_NAMES[x.type], value: x.share, own: x.type === "owned", detail: `${x.n} links` }))} />
+              <BarList title="Links by type of website" rows={types.map((x) => ({ label: SOURCE_NAMES[x.type], value: x.share, own: x.type === "owned", detail: `${number(x.n)} links` }))} />
             </Card>
-            <Card title="Your share of links" note={`${t.total} links in ${t.answers} answers.`}>
+            <Card title="Your share of links" note={`${number(t.total)} links in ${number(t.answers)} answers.`}>
               <p className="font-display text-5xl font-semibold text-beam">{percent(types.find((x) => x.type === "owned")?.share ?? 0)}</p>
               <p className="mt-2 text-muted">of all links go to your websites. Competitors' own sites get {percent(types.find((x) => x.type === "competitor")?.share ?? 0)}.</p>
             </Card>
@@ -193,7 +193,7 @@ export default async function Sources({ params, searchParams }: { params: Promis
                     <Badge tone={r.type === "owned" ? "beam" : "neutral"}>{r.type === "competitor" && r.brand ? r.brand : SOURCE_NAMES[r.type]}</Badge>
                   </Td>
                   <Td>{percent(r.share, 1)}</Td>
-                  <Td>{r.citations}</Td>
+                  <Td>{number(r.citations)}</Td>
                   <Td>{r.prompts}</Td>
                   <Td>{percent(r.withOwn)}</Td>
                   <Td className="text-sm">{r.engines.map(engineName).join(", ")}</Td>

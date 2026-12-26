@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { engine, engineName, location } from "@/lib/config";
-import { percent, shortDate } from "@/lib/format";
+import { number, percent, shortDate } from "@/lib/format";
 import type { TermKey } from "@/lib/glossary";
 import { type Metrics, type Rate, trend } from "@/lib/metrics";
 import type { Filter } from "@/services/measure";
@@ -98,7 +98,7 @@ export function Filters({
   );
 }
 
-export const range = (r: Rate): string => (r.value === null ? "Not enough answers yet" : `${r.k} of ${r.n} answers. Likely between ${percent(r.low)} and ${percent(r.high)}.`);
+export const range = (r: Rate): string => (r.value === null ? "Not enough answers yet" : `${number(r.k)} of ${number(r.n)} answers. Likely between ${percent(r.low)} and ${percent(r.high)}.`);
 /** A rate with its sample size, interval and an arrow only when the change is clear. */
 export function RateStat({
   term,
@@ -171,7 +171,7 @@ export const Sentiment = ({ value }: { value: number | null | undefined }) => {
 export const EngineLabel = ({ id }: { id: string }) => <span title={`Collected through the ${engine(id).surface ?? "public"} surface`}>{engineName(id)}</span>;
 export const FailureNote = ({ m }: { m: Metrics }) => (
   <p className="text-sm text-muted">
-    <EvidenceTag kind="Observed" /> Based on {m.validAnswers} answers{m.noAnswer > 0 && `, plus ${m.noAnswer} searches where no AI answer appeared`}.{" "}
+    <EvidenceTag kind="Observed" /> Based on {number(m.validAnswers)} answers{m.noAnswer > 0 && `, plus ${number(m.noAnswer)} searches where no AI answer appeared`}.{" "}
     {m.failureRate.k ? `${percent(m.failureRate.value, 1)} of checks failed and are left out.` : "No checks failed."}
   </p>
 );

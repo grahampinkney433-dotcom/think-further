@@ -24,7 +24,15 @@ export default async function Signup({ searchParams }: { searchParams: SearchPar
     return (
       <>
         <p className="mb-1 text-sm text-muted">Step 1 of 4</p>
-        <h1 className="mb-2 text-3xl">{bigger ? `Get started with ${plan(bigger).name}` : `Start your ${plans.trialDays}-day free trial`}</h1>
+        <h1 className="mb-2 text-3xl">
+          {bigger ? (
+            `Get started with ${plan(bigger).name}`
+          ) : (
+            <>
+              Start your <span className="whitespace-nowrap">{plans.trialDays}-day</span> free trial
+            </>
+          )}
+        </h1>
         <p className="mb-6 text-muted">
           Start with your email. Then you set a password, add your brand and{" "}
           {bigger
@@ -66,7 +74,9 @@ export default async function Signup({ searchParams }: { searchParams: SearchPar
         <Field label="Password" name="password" hint="At least 10 characters.">
           <Input name="password" type="password" autoComplete="new-password" required minLength={10} aria-describedby="password-hint" />
         </Field>
-        <Submit pending="Creating your account…">Create account</Submit>
+        <Submit className="w-full" pending="Creating your account…">
+          Create account
+        </Submit>
         <p className="text-sm text-muted">
           By creating an account you agree to our <TextLink href="/legal/terms">terms</TextLink> and <TextLink href="/legal/privacy">privacy notice</TextLink>.
         </p>

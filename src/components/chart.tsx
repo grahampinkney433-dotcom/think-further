@@ -150,14 +150,20 @@ export function LineChart({
           )}
           {(wide ? notes : notes.map((n) => ({ ...n, text: "" })))
             .filter((n) => days.includes(n.day))
-            .map((n, i) => (
-              <g key={i}>
-                <line x1={x(days.indexOf(n.day))} x2={x(days.indexOf(n.day))} y1={T} y2={H - B} className="stroke-control" strokeWidth="1" strokeDasharray="3 3" />
-                <text x={x(days.indexOf(n.day)) + 3} y={T + 10 + (i % 3) * 12} className="fill-muted text-[11px]">
-                  {n.text.slice(0, 34)}
-                </text>
-              </g>
-            ))}
+            .map((n, i) => {
+              // Write towards the side with more room, and say so when the note does not fit.
+              const at = x(days.indexOf(n.day));
+              const left = at - L > W - R - at;
+              const fits = Math.floor((left ? at - L : W - R - at) / 5.8);
+              return (
+                <g key={i}>
+                  <line x1={x(days.indexOf(n.day))} x2={x(days.indexOf(n.day))} y1={T} y2={H - B} className="stroke-control" strokeWidth="1" strokeDasharray="3 3" />
+                  <text x={left ? at - 4 : at + 4} textAnchor={left ? "end" : "start"} y={T + 10 + (i % 3) * 12} className="fill-muted text-[11px]">
+                    {n.text.length > fits ? `${n.text.slice(0, Math.max(0, fits - 1)).trimEnd()}…` : n.text}
+                  </text>
+                </g>
+              );
+            })}
           {[...lines].reverse().map((l) => (
             <g key={l.s.name}>
               <path d={l.d} className={l.stroke} fill="none" strokeWidth={l.s.own ? 3.5 : 2} strokeDasharray={l.dash} strokeLinejoin="round" strokeLinecap="round" />

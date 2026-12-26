@@ -52,7 +52,7 @@ export default async function Snapshot({ params, searchParams }: { params: Promi
           </Card>
         </div>
         {r.others.length > 0 && (
-          <Card title="Who AI named instead">
+          <Card title={r.mentioned ? "Who else AI named" : "Who AI named instead"}>
             <ul className="space-y-1">
               {r.others.map((o) => (
                 <li key={o.name} className="flex justify-between gap-4">

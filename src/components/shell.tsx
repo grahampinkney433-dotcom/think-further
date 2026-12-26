@@ -170,7 +170,7 @@ export async function Shell({ user, ctx, workspaces, projectId, children }: { us
           </p>
           {children}
         </main>
-        {projectId && (
+        {projectId && ctx.access.level !== "locked" && (
           <aside aria-label="Assistant">
             <Link
               href={`/p/${projectId}/assistant`}

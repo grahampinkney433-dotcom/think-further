@@ -24,7 +24,7 @@ const Found = z.object({
 export type Discovery = z.infer<typeof Found> & { source: "model" | "page" | "none"; note: string | null };
 const SYSTEM = systemPrompt(`You help set up tracking for a business from its home page.
 - brand: the name customers use, without "Ltd" or "Inc".
-- aliases: other spellings customers really use. An empty list is fine.
+- aliases: other names and spellings customers really use. An empty list is fine.
 - industry: two to four words.
 - summary: one plain sentence on what it sells and to whom.
 - competitors: up to 6 real, well-known companies that sell the same thing in the same country, with their main website domain. Leave out any you are not sure exist.
@@ -33,6 +33,10 @@ const SYSTEM = systemPrompt(`You help set up tracking for a business from its ho
 const organisation = (p: Page): string | null => {
   const s = p.schema.find((x) => ([] as string[]).concat(x["@type"] ?? []).some((t) => /Organization|LocalBusiness|Store|Corporation|Brand/.test(t)) && typeof x.name === "string");
   return s ? String(s.name) : null;
+};
+const alsoKnownAs = (name: string, others: string[]): string[] => {
+  const seen = new Set([name.trim().toLowerCase()]);
+  return others.map((o) => o.trim()).filter((o) => o && !seen.has(o.toLowerCase()) && seen.add(o.toLowerCase()));
 };
 /** Reads the home page and works out the brand, its rivals and starter prompts. Every field can be edited before it is used. */
 export async function discover(ctx: Ctx): Promise<Discovery> {
@@ -48,7 +52,7 @@ export async function discover(ctx: Ctx): Promise<Discovery> {
   }
   const fallback: Discovery = {
     ...empty,
-    brand: organisation(page) ?? ctx.project.name,
+    aliases: alsoKnownAs(ctx.project.name, [organisation(page) ?? ""]),
     summary: page.description,
     source: "page",
     note: "Suggestions are not switched on yet, so please add competitors and prompts yourself.",
@@ -63,11 +67,13 @@ export async function discover(ctx: Ctx): Promise<Discovery> {
         system: SYSTEM,
         schema: Found,
         cacheDays: 7,
-        input: `Website: ${ctx.project.domain}\nCountry: ${location(ctx.project.country).name}\nWrite the prompts in ${LANGUAGE_NAMES[ctx.project.language] ?? "English"}.\n\n${untrusted("home page", `${page.title}\n${page.description}\n${page.headings.map((h) => h.text).join("\n")}\n${page.text.slice(0, 5000)}`)}`,
+        input: `Website: ${ctx.project.domain}\nBrand, as the customer typed it: ${ctx.project.name.replace(/\s+/g, " ")}\nCountry: ${location(ctx.project.country).name}\nWrite the prompts in ${LANGUAGE_NAMES[ctx.project.language] ?? "English"}.\n\n${untrusted("home page", `${page.title}\n${page.description}\n${page.headings.map((h) => h.text).join("\n")}\n${page.text.slice(0, 5000)}`)}`,
       },
     );
     return {
       ...found,
+      brand: ctx.project.name, // what the customer typed is right by definition
+      aliases: alsoKnownAs(ctx.project.name, [found.brand, ...found.aliases]),
       competitors: found.competitors.flatMap((c) => {
         const d = domainOf(c.domain);
         return c.name && d !== ctx.project.domain ? [{ name: c.name, domain: d ?? "" }] : [];

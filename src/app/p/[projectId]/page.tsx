@@ -102,7 +102,7 @@ export default async function Home({ params, searchParams }: { params: Promise<{
         </h2>
         {h || m.leads.total.n > 0 || m.site || m.google ? (
           <Stack>
-            <Grid cols={4}>
+            <Grid cols={[h, m.orders.total.n, m.leads.total.n, m.site, m.google].filter(Boolean).length === 4 ? 4 : 3}>
               {h && <Stat hero label="AI revenue" value={money(h.observed, h.currency)} evidence="Observed" detail={`${percent(h.share, 1)} of all revenue`} />}
               {m.orders.total.n > 0 && (
                 <Stat

@@ -61,13 +61,15 @@ export default async function Billing({ params, searchParams }: { params: Promis
                 ? `Cancelled. ${sub.status === "trialing" ? "We will not take any payment. " : ""}You have access until ${date(sub.current_period_end)}.`
                 : sub.status === "trialing"
                   ? `On ${date(sub.trial_ends_at)} this becomes the ${plan(sub.plan).name} plan and we take the first payment${price ? ` of ${price} plus any VAT or sales tax` : ""}, then the same every month. We email you ${plans.trialReminderDaysBefore} days before.`
-                  : `Renews on ${date(sub.current_period_end)}${price ? ` for ${price} plus any VAT or sales tax` : ""}.`}
+                  : ["past_due", "unpaid"].includes(sub.status)
+                    ? `Your last payment${price ? ` of ${price} plus any VAT or sales tax` : ""} did not go through. We will try again. Update your card within ${plans.graceTrackingDays} days and nothing stops. After ${plans.graceDays} days the account becomes read-only until a payment goes through.`
+                    : `Renews on ${date(sub.current_period_end)}${price ? ` for ${price} plus any VAT or sales tax` : ""}.`}
             </p>
             {sub.cancel_at_period_end && <p className="mt-2 text-muted">{AFTER_CANCEL}</p>}
             {canBuy && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <ActionForm action={portal.bind(null, orgId, null)}>
-                  <Submit variant="secondary">Card, invoices and details</Submit>
+                  {["past_due", "unpaid"].includes(sub.status) ? <Submit>Update your card</Submit> : <Submit variant="secondary">Card, invoices and details</Submit>}
                 </ActionForm>
                 <ActionForm action={portal.bind(null, orgId, "update")}>
                   <Submit variant="secondary">Change plan</Submit>

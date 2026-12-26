@@ -59,7 +59,7 @@ export default async function Dashboard({ params, searchParams }: { params: Prom
         <Blocks blocks={blocks} />
       ) : (
         <EmptyState title="This dashboard is empty" action={edit && <ButtonLink href={`${here}?edit=1`}>Add blocks</ButtonLink>}>
-          Blocks about money stay hidden until a shop, CRM or analytics tool is connected.
+          Blocks about money stay hidden until you connect a shop or CRM, or upload a file.
         </EmptyState>
       )}
       {edit && (

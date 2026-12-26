@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { comingSoon } from "@/lib/features";
 import { type Ctx, read, write } from "./context";
 
 export type Step = { key: string; title: string; why: string; path: string; done: boolean };
@@ -22,7 +23,13 @@ export async function checklist(ctx: Ctx): Promise<{ steps: Step[]; hidden: bool
   const steps: Step[] = [
     { key: "prompts", title: "Choose the questions to track", why: "These are what we ask AI assistants for you.", path: `${p}/prompts`, done: r.prompts },
     { key: "rivals", title: "Name your competitors", why: "So you can see who is named instead of you.", path: `${p}/settings/brands`, done: r.rivals },
-    { key: "money", title: "Connect your shop, CRM or analytics", why: "This turns mentions into orders and leads.", path: `${p}/settings/integrations`, done: r.money },
+    {
+      key: "money",
+      title: comingSoon("ga4") ? "Connect your shop or CRM" : "Connect your shop, CRM or analytics",
+      why: "This turns mentions into orders and leads.",
+      path: `${p}/settings/integrations`,
+      done: r.money,
+    },
     { key: "facts", title: "Write down the facts", why: "We compare what AI says about you with these.", path: `${p}/settings/facts`, done: r.facts },
     { key: "site", title: "Check your website", why: "Finds anything that stops AI reading it.", path: `${p}/site`, done: r.site },
     { key: "report", title: "Get the Monday brief", why: "One short email a week.", path: `${p}/reports?view=reports`, done: r.report },

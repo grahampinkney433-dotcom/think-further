@@ -80,8 +80,8 @@ export function SetupForm({ projectId, domain, limit }: { projectId: string; dom
           <Card title="Your competitors" note="Add as many as you like. They cost nothing extra.">
             <ul className="space-y-2">
               {rivals.map((r) => (
-                <li key={r.id} className="flex flex-wrap gap-2">
-                  <input name="competitor" defaultValue={r.name} aria-label="Competitor name" placeholder="Name" className="field min-w-0 flex-1" />
+                <li key={r.id} className="flex flex-wrap gap-2 max-sm:border-b max-sm:border-line max-sm:pb-3">
+                  <input name="competitor" defaultValue={r.name} aria-label="Competitor name" placeholder="Name" className="field min-w-0 basis-full sm:flex-1 sm:basis-0" />
                   <input name="competitor_site" defaultValue={r.domain} aria-label="Competitor website" placeholder="website.com" className="field min-w-0 flex-1" />
                   <Remove label={r.name || "competitor"} onClick={() => setRivals(rivals.filter((x) => x.id !== r.id))} />
                 </li>

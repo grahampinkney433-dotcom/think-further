@@ -164,7 +164,8 @@ describe("setting up", () => {
   it("fills in the form from the home page, then starts tracking", async () => {
     const t = await makeTenant("Setup", { brand: "Unnamed", domain: WORLD.brand.domain });
     const d = await discover(t.ctx);
-    expect(d).toMatchObject({ source: "model", brand: WORLD.brand.name });
+    expect(d).toMatchObject({ source: "model", brand: "Setup" }); // never replaces what the customer typed
+    expect(d.aliases).toContain(WORLD.brand.name);
     await finishSetup(t.ctx, { brand: d.brand, aliases: d.aliases, industry: d.industry, competitors: d.competitors, prompts: d.prompts.map((p) => p.text) });
     expect((await db()`select count(*)::int as n from runs`)[0].n).toBeGreaterThan(10);
   });

@@ -39,6 +39,7 @@ export default async function Connections({ params, searchParams }: { params: Pr
   const { projectId } = await params;
   const { ctx } = await requireProject(projectId);
   const [q, rows, [{ public_key: key }]] = await Promise.all([searchParams, listIntegrations(ctx), db()`select public_key from projects where id = ${projectId}`]);
+  const demo = ctx.organisation.is_demo;
   const admin = ctx.role === "owner" || ctx.role === "admin";
   const canWrite = admin || ctx.role === "editor";
   const mine = (c: Connector) => rows.find((r) => r.provider === c.id);
@@ -86,7 +87,7 @@ export default async function Connections({ params, searchParams }: { params: Pr
                       title={c.name}
                       note={c.reads}
                       action={
-                        !row && comingSoon(c.id) ? (
+                        (!row || demo) && comingSoon(c.id) ? (
                           <Badge>Coming soon</Badge>
                         ) : !row ? undefined : !row.account_id ? (
                           <Badge tone="warn">Choose an account</Badge>
@@ -102,6 +103,7 @@ export default async function Connections({ params, searchParams }: { params: Pr
                           {row.last_error && <Notice tone="bad">{row.last_error}</Notice>}
                           {row.account_id && (
                             <p className="text-muted">
+                              {demo && comingSoon(c.id) ? "Shown here with made-up data. " : ""}
                               {row.account_name}
                               {c.sync ? ". " : " is ready to use."}
                               {c.sync ? (row.last_sync_at ? `Last imported ${ago(row.last_sync_at)}.` : "First import running.") : ""}

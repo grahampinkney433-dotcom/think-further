@@ -108,3 +108,4 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 102 | An address never goes in a link. Sign-up links carry a signed reference | Links end up in logs and browser history | Yes |
 | 103 | Bright Data is built as a backup and switched off | See `PROVIDER_TERMS.md` | Yes |
 | 104 | The four blocked features say "Coming soon" inside the app too | The trial promises every working feature, so the app must not offer one nobody has proven | Yes, `EARLY_FEATURES` |
+| 105 | The brand name the customer typed is never replaced by what we read on their website. What we read becomes another name to look for | They know their own name, and a wrong swap would skew every number | Yes |

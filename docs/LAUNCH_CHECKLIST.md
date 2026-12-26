@@ -35,7 +35,8 @@ Use a private window and an email address that is not a platform admin.
 
 - [ ] No legal page says "Draft".
 - [ ] The sub-processors page lists only the suppliers you use, with the right regions.
-- [ ] DataForSEO's written agreement covers what you sell. If it has not arrived, launch without advertising the API, MCP server or Looker Studio.
+- [ ] DataForSEO's written agreement covers what you sell. If it has not arrived, launch without advertising the API, MCP server or Looker Studio, and take "Reports without our name" off the Growth and Agency plans on the website and in `src/app/o/[orgId]/billing/page.tsx`.
+- [ ] Shopify, WooCommerce, HubSpot, Salesforce and Klaviyo have each been connected once to a real account. They have only been tested with stand-ins. Take any that has not off the website's "What does it connect to?" answer.
 
 ## Website
 

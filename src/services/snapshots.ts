@@ -64,7 +64,7 @@ export async function startSnapshot(i: SnapshotInput): Promise<{ token: string; 
   if (!locations.some((l) => l.country === country)) throw new UserError("We do not cover that country yet.");
   const given = (i.prompts ?? []).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length >= 3 && p.length <= 200);
   if (!given.length && sells.length < 3) throw new UserError("Tell us what you sell, like “coffee subscriptions”.");
-  const place = location(country).name;
+  const place = location(country).name.replace(/^(United |Netherlands)/, "the $1");
   const prompts = (given.length ? given : [`best ${sells} in ${place}`, `which ${sells} would you recommend`, `where should I buy ${sells} in ${place}`]).slice(0, 3);
   for (const p of [brand, ...prompts]) if (findPersonalData(p)) throw new UserError("Please leave out personal details, such as emails and phone numbers.");
   if (!SNAPSHOT_ENGINES.every(engineReady)) throw notConnected("The free check");
@@ -209,8 +209,14 @@ async function emailSnapshot(s: Row, r: SnapshotResult): Promise<void> {
       intro: `We asked ${SNAPSHOT_ENGINES.map(engineName).join(" and ")} three questions a customer might ask and read ${r.checked} answers.${r.score === null ? "" : ` Your score is <strong>${r.score} out of 100</strong>.`}`,
       body: [
         h2("What we asked"),
-        ul(r.answers.map((a) => `${esc(a.prompt)}: ${esc(engineName(a.engine))} ${a.mentioned ? "named you" : "did not name you"}`)),
-        r.others.length ? h2("Who AI named instead") + ul(r.others.slice(0, 5).map((o) => `${esc(o.name)}, in ${o.answers} of ${r.checked} answers`)) : "",
+        ul(
+          [...new Set(r.answers.map((a) => a.prompt))].map((q) => {
+            const of = (named: boolean) => r.answers.filter((a) => a.prompt === q && a.mentioned === named).map((a) => engineName(a.engine));
+            const [yes, no] = [of(true), of(false)].map((l) => esc(l.join(" and ")));
+            return `${esc(q)}<br>${yes ? `<strong>${yes} named you</strong>` : ""}${yes && no ? ". " : ""}${no ? `${no} did not` : ""}${no && !yes ? " name you" : ""}`;
+          }),
+        ),
+        r.others.length ? h2(r.mentioned ? "Who else AI named" : "Who AI named instead") + ul(r.others.slice(0, 5).map((o) => `${esc(o.name)}, in ${o.answers} of ${r.checked} answers`)) : "",
         p(`<a href="${esc(appUrl(`/snapshot/${token}`))}">Read every answer in full</a>. The link works for 90 days.`),
         h2("See how it changes every day"),
         p(`This is a small sample from one day. The 7-day free trial asks 10 questions a day. ${terms}`),

@@ -85,7 +85,7 @@ export const subscriptionsOf = (customer: string): Obj[] => [...state.subs.value
 export const allSubscriptions = (): Obj[] => [...state.subs.values()];
 
 const page = (title: string, body: string) =>
-  `<!doctype html><html lang="en"><title>${title}</title><body><h1>${title}</h1><p>This stands in for Stripe on a developer's machine. No money moves.</p>${body}`;
+  `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:16px/1.6 sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem"><h1>${title}</h1><p><strong>This stands in for Stripe's own card page on a developer's machine.</strong> No money moves.</p>${body}`;
 
 export async function handleStripe(req: IncomingMessage, res: ServerResponse, url: URL, body: string, self: string): Promise<boolean> {
   const send = (status: number, o: unknown) => {

@@ -10,7 +10,7 @@ export class ProviderError extends Error {
   }
 }
 type Options = { method?: string; headers?: Record<string, string>; body?: unknown; raw?: string; form?: Record<string, string>; timeoutMs?: number; retries?: number };
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** JSON over HTTP for provider APIs: a timeout, and retries only for errors that waiting can fix. */
 export async function requestJson<T = any>(provider: string, url: string, o: Options = {}): Promise<T> {

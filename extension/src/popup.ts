@@ -35,7 +35,7 @@ async function check() {
   draw(url, judge({ url: url.replace(/#.*/, ""), page, robots: robots?.status === 200 ? robots.body : null, seen: shown?.result ?? "" }));
 }
 function draw(url: string, v: Verdict) {
-  const link = el("a", "button", "Check your whole site free") as HTMLAnchorElement;
+  const link = el("a", "button", "See what AI says about you") as HTMLAnchorElement;
   link.href = `https://alugence.ai/ai-visibility/?utm_source=extension&utm_medium=popup`;
   link.target = "_blank";
   link.rel = "noopener";

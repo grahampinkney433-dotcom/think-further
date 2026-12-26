@@ -14,7 +14,7 @@ vi.mock("@/jobs/client", () => ({ inngest: { send } }));
 let mocks: Awaited<ReturnType<typeof startMocks>>;
 const today = new Date().toISOString().slice(0, 10);
 beforeAll(async () => {
-  mocks = await startMocks(4714, 4729);
+  mocks = await startMocks(4703, 4763);
   mockEnv(mocks.url);
   process.env.PLATFORM_ADMIN_EMAILS = "owner@example.com";
 });

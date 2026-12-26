@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { checkout, portal } from "@/app/actions/org";
+import { checkout, leave, portal } from "@/app/actions/org";
 import { ActionForm, Refresh, Submit } from "@/components/form";
 import { Badge, Card, cx, Grid, Meter, Notice, PageHeader, Stack, Term, TextLink } from "@/components/ui";
 import { PAID_PLAN_IDS, plan, plans } from "@/lib/config";
 import { date, money, number } from "@/lib/format";
 import { one, type SearchParams } from "@/lib/next";
 import { requireOrg } from "@/services/auth";
-import { planPrice, trialAvailable } from "@/services/billing";
+import { AFTER_CANCEL, currentPrice, planPrice, TRIAL_PLAN, trialAvailable, trialTerms } from "@/services/billing";
 import { usage } from "@/services/quota";
+import { snapshotLinkOf } from "@/services/snapshots";
 
 export const metadata: Metadata = { title: "Plan and billing" };
 export default async function Billing({ params, searchParams }: { params: Promise<{ orgId: string }>; searchParams: SearchParams }) {
@@ -17,10 +18,13 @@ export default async function Billing({ params, searchParams }: { params: Promis
   const [used, trial] = await Promise.all([usage(ctx), trialAvailable(ctx)]);
   const sub = ctx.organisation.subscription;
   const live = ["trialing", "active", "past_due", "unpaid"].includes(sub?.status);
+  const price = live ? await currentPrice(sub.stripe_subscription_id) : null;
   const canBuy = ctx.role === "owner" || ctx.role === "admin";
-  const currency = one(q.currency) === "gbp" || (!q.currency && ctx.organisation.currency === "GBP" && plans.gbpOptionEnabled) ? "gbp" : "usd";
+  const currency = one(q.currency) === "gbp" && plans.gbpOptionEnabled ? "gbp" : "usd";
   const wanted = one(q.plan);
-  const firstCharge = date(new Date(Date.now() + plans.trialDays * 86_400_000));
+  const t = plan("trial");
+  const snapshot = await snapshotLinkOf(ctx.organisationId);
+  const at = (c: string) => `?${new URLSearchParams({ ...(wanted ? { plan: wanted } : {}), currency: c })}`;
   const meters: [string, number, number, string?][] = [
     ["Prompts tracked", used.promptsUsed, used.promptsLimit],
     ["Projects", used.projectsUsed, used.projectsLimit],
@@ -29,7 +33,7 @@ export default async function Billing({ params, searchParams }: { params: Promis
   ];
   return (
     <>
-      <PageHeader title="Plan and billing" intro="Every feature is on every plan. Plans differ only by how much you track." />
+      <PageHeader title="Plan and billing" intro="Every working feature is on every plan and in the trial. Plans differ only by how much you track." />
       <Stack>
         {one(q.started) && !live && (
           <Notice title="Setting up your plan">
@@ -54,11 +58,12 @@ export default async function Billing({ params, searchParams }: { params: Promis
           >
             <p>
               {sub.cancel_at_period_end
-                ? `Cancelled. You have access until ${date(sub.current_period_end)}.`
+                ? `Cancelled. ${sub.status === "trialing" ? "We will not take any payment. " : ""}You have access until ${date(sub.current_period_end)}.`
                 : sub.status === "trialing"
-                  ? `Your ${plan(sub.plan).name} plan starts on ${date(sub.trial_ends_at)}, which is when we first take payment.`
-                  : `Renews on ${date(sub.current_period_end)}.`}
+                  ? `On ${date(sub.trial_ends_at)} this becomes the ${plan(sub.plan).name} plan and we take the first payment${price ? ` of ${price} plus any VAT or sales tax` : ""}, then the same every month. We email you ${plans.trialReminderDaysBefore} days before.`
+                  : `Renews on ${date(sub.current_period_end)}${price ? ` for ${price} plus any VAT or sales tax` : ""}.`}
             </p>
+            {sub.cancel_at_period_end && <p className="mt-2 text-muted">{AFTER_CANCEL}</p>}
             {canBuy && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <ActionForm action={portal.bind(null, orgId, null)}>
@@ -67,11 +72,13 @@ export default async function Billing({ params, searchParams }: { params: Promis
                 <ActionForm action={portal.bind(null, orgId, "update")}>
                   <Submit variant="secondary">Change plan</Submit>
                 </ActionForm>
-                {!sub.cancel_at_period_end && (
-                  <ActionForm action={portal.bind(null, orgId, "cancel")}>
-                    <Submit variant="danger">Cancel</Submit>
-                  </ActionForm>
-                )}
+                <ActionForm action={leave.bind(null, orgId, !sub.cancel_at_period_end)}>
+                  {sub.cancel_at_period_end ? (
+                    <Submit>{sub.status === "trialing" ? "Keep my trial" : "Keep my plan"}</Submit>
+                  ) : (
+                    <Submit variant="danger">{sub.status === "trialing" ? "Cancel trial" : "Cancel plan"}</Submit>
+                  )}
+                </ActionForm>
               </div>
             )}
           </Card>
@@ -96,35 +103,58 @@ export default async function Billing({ params, searchParams }: { params: Promis
           </Card>
         )}
         {!live && (
-          <section aria-labelledby="plans">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <section aria-labelledby="plans" className="space-y-6">
+            {trial.ok && (
+              <div className="rounded-card border-2 border-beam bg-card p-6 shadow-card">
+                <h2 id="trial" className="text-2xl">
+                  Start your {plans.trialDays}-day free trial
+                </h2>
+                <p className="mt-2 max-w-3xl">
+                  Every working feature, with {t.prompts} questions checked daily on ChatGPT, Gemini, Google AI Overviews and Google AI Mode, and once on Perplexity. One trial for each website and
+                  card.
+                </p>
+                <p className="mt-3 max-w-3xl font-medium">{trialTerms(currency)}</p>
+                <p className="mt-1 text-muted">We email you {plans.trialReminderDaysBefore} days before the first payment. Cancelling takes one click, on this page.</p>
+                {canBuy ? (
+                  <ActionForm action={checkout.bind(null, orgId)} className="mt-5">
+                    <input type="hidden" name="plan" value={TRIAL_PLAN} />
+                    <input type="hidden" name="currency" value={currency} />
+                    <Submit variant="volt" pending="Opening Stripe…">
+                      Start free trial
+                    </Submit>
+                  </ActionForm>
+                ) : (
+                  <p className="mt-4 text-muted">Ask an owner or admin to start it.</p>
+                )}
+              </div>
+            )}
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 id="plans" className="text-2xl">
-                  {trial.ok ? "Start your 7-day free trial" : "Choose a plan"}
+                  {trial.ok ? "Need more from day one?" : "Choose a plan"}
                 </h2>
                 <p className="mt-1 text-muted">
-                  {trial.ok
-                    ? `You need a card, but pay nothing today. If you keep the plan, the first payment is on ${firstCharge}. We email you two days before.`
-                    : `${trial.reason} You pay today, and can cancel any time.`}
+                  {trial.ok ? "Choose a bigger plan and pay today, or start the trial and move up at any time." : `${trial.reason} You pay today, and can cancel at any time.`}
                 </p>
               </div>
               {plans.gbpOptionEnabled && (
                 <p className="text-sm">
                   Show prices in{" "}
-                  <TextLink href="?currency=gbp" aria-current={currency === "gbp" || undefined}>
-                    pounds
+                  <TextLink href={at("usd")} aria-current={currency === "usd" || undefined}>
+                    dollars
                   </TextLink>{" "}
                   or{" "}
-                  <TextLink href="?currency=usd" aria-current={currency === "usd" || undefined}>
-                    dollars
+                  <TextLink href={at("gbp")} aria-current={currency === "gbp" || undefined}>
+                    pounds
                   </TextLink>
                 </p>
               )}
             </div>
             <Grid cols={3}>
               {PAID_PLAN_IDS.map((id) => {
+                const inTrial = trial.ok && id === TRIAL_PLAN;
                 const p = plan(id);
-                const main = wanted ? wanted === id : id === "starter";
+                const main = wanted ? wanted === id : id === TRIAL_PLAN;
                 return (
                   <div key={id} className={cx("flex flex-col rounded-card border bg-card p-6 shadow-card", main ? "border-2 border-beam" : "border-line")}>
                     <h3 className="text-xl">{p.name}</h3>
@@ -145,12 +175,14 @@ export default async function Billing({ params, searchParams }: { params: Promis
                       <li>Unlimited competitors and people</li>
                       <li>{p.removeBranding ? "White-label reports, our name removed" : "Your branding on reports"}</li>
                     </ul>
-                    {canBuy ? (
+                    {inTrial ? (
+                      <p className="text-sm text-muted">This is what your free trial becomes.</p>
+                    ) : canBuy ? (
                       <ActionForm action={checkout.bind(null, orgId)}>
                         <input type="hidden" name="plan" value={id} />
                         <input type="hidden" name="currency" value={currency} />
-                        <Submit variant={main ? "volt" : "secondary"} className="w-full" pending="Opening Stripe…">
-                          {trial.ok ? `Start free trial` : `Choose ${p.name}`}
+                        <Submit variant={main && !trial.ok ? "volt" : "secondary"} className="w-full" pending="Opening Stripe…">
+                          {`Choose ${p.name}`}
                         </Submit>
                       </ActionForm>
                     ) : (
@@ -165,6 +197,12 @@ export default async function Billing({ params, searchParams }: { params: Promis
         <p className="text-sm text-muted">
           If you cancel, we keep your data for {plans.retentionDaysAfterCancel} days so you can come back, then delete it. You can{" "}
           <TextLink href={`/o/${orgId}/settings`}>export or delete it</TextLink> at any time.
+          {snapshot && (
+            <>
+              {" "}
+              You can also <TextLink href={snapshot}>open your free snapshot</TextLink>.
+            </>
+          )}
         </p>
       </Stack>
     </>

@@ -9,7 +9,13 @@ export const isoDay = (v: When = Date.now()): string => toDate(v).toISOString().
 export const addDays = (day: string, n: number): string => isoDay(toDate(day).getTime() + n * 86_400_000);
 export const money = (v: number, currency: string): string => {
   const whole = Number.isInteger(v) || Math.abs(v) >= 1000;
-  return v.toLocaleString("en-GB", { style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+  return v.toLocaleString("en-GB", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+    currencyDisplay: /^usd$/i.test(currency) ? "narrowSymbol" : "symbol",
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  });
 };
 export const number = (v: number): string => v.toLocaleString("en-GB", { maximumFractionDigits: 1 });
 export const percent = (v: number | null | undefined, digits = 0): string => (v === null || v === undefined ? "No data" : `${(v * 100).toFixed(digits)}%`);

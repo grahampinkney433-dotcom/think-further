@@ -5,6 +5,7 @@ import { setTheme, signOut } from "@/app/actions/auth";
 import { helpFor } from "@/lib/help";
 import type { CurrentUser, Workspace } from "@/services/auth";
 import type { OrgCtx } from "@/services/context";
+import { snapshotLinkOf } from "@/services/snapshots";
 import { Lockup } from "./brand";
 import { Button, ButtonLink, cx, Notice } from "./ui";
 
@@ -190,18 +191,24 @@ const Banner = ({ tone, children }: { tone: "warn" | "beam"; children: ReactNode
 );
 
 /** Shown instead of a feature when there is no live trial or plan. */
-export function Locked({ ctx }: { ctx: OrgCtx }) {
+export async function Locked({ ctx }: { ctx: OrgCtx }) {
+  const [snapshot, before] = [await snapshotLinkOf(ctx.organisationId), Boolean(ctx.organisation.subscription?.stripe_subscription_id)];
   return (
     <div className="mx-auto max-w-lg py-16 text-center">
-      <h1 className="text-3xl">Start your trial to see this</h1>
+      <h1 className="text-3xl">{before ? "Choose a plan to see this" : "Start your trial to see this"}</h1>
       <p className="mt-3 text-muted">{ctx.access.reason}</p>
-      <div className="mt-6 flex justify-center gap-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
         <ButtonLink variant="volt" href={`/o/${ctx.organisationId}/billing`}>
-          See plans
+          {before ? "See plans" : "See the free trial"}
         </ButtonLink>
         <ButtonLink variant="secondary" href={`/o/${ctx.organisationId}/settings`}>
           Export or delete data
         </ButtonLink>
+        {snapshot && (
+          <ButtonLink variant="secondary" href={snapshot}>
+            Open your free snapshot
+          </ButtonLink>
+        )}
       </div>
     </div>
   );

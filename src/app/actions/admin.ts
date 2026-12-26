@@ -5,6 +5,7 @@ import { act, num, str } from "@/lib/action";
 import { UserError } from "@/lib/errors";
 import { setFlag } from "@/services/admin";
 import { requirePlatformAdmin } from "@/services/auth";
+import { deleteLead } from "@/services/leads";
 
 export async function setKillSwitch(_: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
@@ -31,5 +32,12 @@ export async function setStatusNote(_: FormState, f: FormData): Promise<FormStat
     await setFlag(user.id, "status_note", note);
     revalidatePath("/admin");
     return { ok: note ? "The note is on the status page." : "The note has gone." };
+  });
+}
+export async function removeLead(id: string, _: FormState, __: FormData): Promise<FormState> {
+  return act(async () => {
+    await requirePlatformAdmin();
+    await deleteLead(id);
+    revalidatePath("/admin/leads");
   });
 }

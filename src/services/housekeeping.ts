@@ -4,6 +4,7 @@ import { asService, db } from "@/lib/db";
 import { optional } from "@/lib/env";
 import { sendEmail } from "@/providers/email";
 import { esc, p } from "@/providers/email/layout";
+import { forgetOldLeads } from "./leads";
 
 /** Deletes what each workspace has chosen, or paid, not to keep. */
 export async function applyRetention(): Promise<Record<string, number>> {
@@ -55,6 +56,7 @@ export async function applyRetention(): Promise<Record<string, number>> {
     );
   });
   bump("snapshots", (await db()`delete from snapshots where created_at < now() - interval '90 days'`).count);
+  bump("prospects", await forgetOldLeads());
   bump("research_cache", (await db()`delete from research_cache where expires_at < now()`).count);
   bump("lookups", (await db()`delete from lookups where created_at < now() - interval '60 days'`).count);
   bump("job_runs", (await db()`delete from job_runs where started_at < now() - interval '30 days'`).count);

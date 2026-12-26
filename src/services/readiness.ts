@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { PAID_PLAN_IDS } from "@/lib/config";
+import { PAID_PLAN_IDS, providers } from "@/lib/config";
 import { db } from "@/lib/db";
 import { endpoint } from "@/lib/endpoints";
 import { has, optional } from "@/lib/env";
@@ -100,6 +100,7 @@ export async function readiness(): Promise<Check[]> {
   set("Salesforce connection", ["SALESFORCE_CLIENT_ID", "SALESFORCE_CLIENT_SECRET"], true);
   set("Klaviyo connection", ["KLAVIYO_CLIENT_ID", "KLAVIYO_CLIENT_SECRET"], true);
   set("Webflow connection", ["WEBFLOW_CLIENT_ID", "WEBFLOW_CLIENT_SECRET"], true);
+  set("Backup answers (Bright Data)", ["BRIGHTDATA_API_KEY", "BRIGHTDATA_SERP_ZONE"], !providers.brightdata.enabled);
   set("Claude answers", ["ANSWERS_CLAUDE_API_KEY", "ANSWERS_CLAUDE_MODEL"], true);
   set("Grok answers", ["XAI_API_KEY", "XAI_MODEL"], true);
   set("Customers' own report addresses", ["VERCEL_TOKEN", "VERCEL_PROJECT_ID"], true);

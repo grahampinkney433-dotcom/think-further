@@ -21,6 +21,12 @@ export const unique = (name: string) => `${name}${Date.now().toString(36)}`;
 
 export async function signUp(page: Page, email: string, path = "/signup") {
   await page.goto(path);
+  // Step 1 of a trial keeps the email. An invited person goes straight to the form.
+  if (await page.getByRole("button", { name: "Continue", exact: true }).isVisible()) {
+    await page.getByLabel("Work email").fill(email);
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page.getByLabel("Work email")).toHaveValue(email);
+  }
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Work email").fill(email);
   await page.getByLabel("Password").fill(PASSWORD);

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setDailyCap, setKillSwitch, setStatusNote } from "@/app/actions/admin";
 import { ActionForm, Submit } from "@/components/form";
 import { Simple } from "@/components/shell";
-import { Badge, Card, Field, Grid, Input, Notice, PageHeader, Stack, Stat, Table, Td, Textarea, TextLink } from "@/components/ui";
+import { Badge, ButtonLink, Card, Field, Grid, Input, Notice, PageHeader, Stack, Stat, Table, Td, Textarea, TextLink } from "@/components/ui";
 import { ago, dateTime, money, number, percent } from "@/lib/format";
 import { costByEngine, failures, funnel, platformState, tenants } from "@/services/admin";
 import { requirePlatformAdmin } from "@/services/auth";
@@ -73,6 +73,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             </ActionForm>
           </Card>
         </Grid>
+        <Card title="Leads" note={`${f.leads} people gave an email address in the last 30 days, and ${f.leads_no_trial} of all leads have not started a trial.`}>
+          <ButtonLink variant="secondary" href="/admin/leads">
+            See every lead
+          </ButtonLink>
+        </Card>
         {launch ? <Readiness /> : <TextLink href="/admin?launch=1">Check that every setting is ready to launch</TextLink>}
         <Card title="Status page note" note="Shown to everyone at /status. Leave it empty when all is well.">
           <ActionForm action={setStatusNote} className="space-y-3">

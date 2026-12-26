@@ -9,10 +9,11 @@ test("a new customer signs up, starts a trial, pays, fails a payment and cancels
 
   // Before a trial: billing yes, features no.
   await expect(page.getByRole("heading", { name: "Start your 7-day free trial" })).toBeVisible();
-  await expect(page.getByText(/the first payment is on \d+ \w+ \d{4}/)).toBeVisible();
+  await expect(page.getByText(/pay nothing today\. On \d+ \w+ \d{4} it becomes the Starter plan and we take \$10 plus any VAT/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Choose (Growth|Agency)/ })).toHaveCount(2);
   const orgId = page.url().match(/\/o\/([0-9a-f-]+)/)?.[1] as string;
   await page.getByRole("button", { name: "Start free trial" }).first().click();
-  await expect(page.locator("#terms")).toContainText(/We take £8 plus any VAT or sales tax on/);
+  await expect(page.locator("#terms")).toContainText(/we take \$10 plus any VAT or sales tax/);
   await page.goto("/start");
   await expect(page.getByRole("heading", { name: "Start your trial to see this" })).toBeVisible();
 
@@ -32,12 +33,94 @@ test("a new customer signs up, starts a trial, pays, fails a payment and cancels
   await expect(page.getByText(/Your last payment failed/).first()).toBeVisible();
   await move("active");
   await page.reload();
-  await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await page.getByRole("button", { name: "Cancel plan" }).click();
   await expect(page.getByText(/Cancelled\. You have access until/)).toBeVisible();
+  await page.getByRole("button", { name: "Keep my plan" }).click();
+  await expect(page.getByText(/Renews on/)).toBeVisible();
+  await page.getByRole("button", { name: "Cancel plan" }).click();
   await move("canceled");
   await page.goto("/start");
-  await expect(page.getByRole("heading", { name: "Start your trial to see this" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Choose a plan to see this" })).toBeVisible();
+});
+
+test("an email is kept before the card, consent starts empty, and only staff can see the list", async ({ page, browser }) => {
+  const id = unique("lead");
+  const email = `${id}@example.com`;
+  await page.goto("/signup?utm_campaign=spring");
+  await expect(page.getByLabel(/Email me tips/)).not.toBeChecked();
+  await page.getByLabel("Work email").fill(email);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByLabel("Your name")).toBeVisible();
+  await expect(page.getByLabel("Work email")).toHaveValue(email);
+  expect(page.url()).not.toContain(id); // an address never goes in a link
+  await page.goto("/signup"); // someone who left and came back
+  await expect(page.getByLabel("Work email")).toHaveValue(email);
+
+  const staff = await (await browser.newContext()).newPage();
+  await staff.goto("/login");
+  await staff.getByLabel("Email", { exact: true }).fill("admin@example.com");
+  await staff.getByLabel("Password").fill(PASSWORD);
+  await staff.getByRole("button", { name: "Log in" }).click();
+  if (
+    await staff
+      .getByText("do not match")
+      .waitFor({ timeout: 3000 })
+      .then(() => true)
+      .catch(() => false)
+  )
+    await signUp(staff, "admin@example.com");
+  else await staff.waitForURL((u) => !u.pathname.startsWith("/login"));
+  await staff.goto("/admin/leads");
+  const row = staff.getByRole("row", { name: new RegExp(email) });
+  await expect(row).toContainText("Trial sign-up");
+  await expect(row).toContainText("spring");
+  await expect(row).toContainText("No account yet");
+  const csv = await (await staff.request.get("/admin/leads/export")).text();
+  expect(csv).toMatch(/^email,brand,website,source,campaign,trial_status,marketing_consent,consent_wording,consent_date/);
+  expect(csv).toContain(email);
+  await signUp(page, `${id}-other@example.com`, "/signup?step=1");
+  expect((await page.goto("/admin/leads"))?.status()).toBe(404);
+  expect((await page.request.get("/admin/leads/export")).status()).toBe(404);
+});
+
+test("cancelling a trial takes one click and leaves the free snapshot in reach", async ({ page }) => {
+  test.setTimeout(120_000);
+  const id = unique("leaver");
+  const email = `${id}@example.com`;
+  await page.goto("/check");
+  await page.getByLabel("Brand name").fill("Leaver Coffee");
+  await page.getByLabel("Website").fill(`${id}.example`);
+  await page.getByLabel("What do you sell?").fill("coffee beans");
+  await page.getByRole("button", { name: "Check my brand" }).click();
+  await expect(page).toHaveURL(/\/check/); // no email, no result
+  await page.getByLabel("Work email").fill(email);
+  await page.getByRole("button", { name: "Check my brand" }).click();
+  await expect(page.getByRole("heading", { name: "Every answer" })).toBeVisible({ timeout: 40_000 });
+  const link = linkIn(await mailTo(email, /Your free AI visibility check/), "/signup");
+  await signUp(page, email, new URL(link).pathname + new URL(link).search);
+  await createBrand(page, "Leaver Coffee", `${id}.example`);
+  await page
+    .getByRole("link", { name: /free trial/ })
+    .first()
+    .click();
+  await startTrial(page);
+  const billing = page.url().replace(/\?.*/, "");
+  await page.getByRole("button", { name: "Cancel trial" }).click();
+  await expect(page.getByText(/We will not take any payment\. You have access until/)).toBeVisible();
+  await mailTo(email, /Your free trial is cancelled/);
+  await page.goto("/start");
+  await expect(page.getByRole("heading", { name: "Choose a plan to see this" })).toHaveCount(0); // still open until the end
+  const subs = (await (await fetch(`${MOCK}/_stripe/subs`)).json()) as { id: string; metadata: { organisation_id: string } }[];
+  const orgId = billing.match(/\/o\/([0-9a-f-]+)/)?.[1];
+  await fetch(`${MOCK}/_stripe/move`, { method: "POST", body: JSON.stringify({ id: subs.find((s) => s.metadata.organisation_id === orgId)?.id, to: "canceled" }) });
+  await page.goto("/start");
+  await expect(page.getByRole("heading", { name: "Choose a plan to see this" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Export or delete data" })).toBeVisible();
+  await page.getByRole("link", { name: "Open your free snapshot" }).click();
+  await expect(page.getByRole("heading", { name: "Every answer" })).toBeVisible();
+  await page.goto(billing);
+  await expect(page.getByRole("heading", { name: "Choose a plan" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start free trial" })).toHaveCount(0);
 });
 
 test("forged webhooks are refused", async () => {

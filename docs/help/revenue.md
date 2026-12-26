@@ -14,9 +14,10 @@ We never add the three together. An order that is both observed and declared is 
 | --- | --- |
 | An online shop | Shopify, WooCommerce or Adobe Commerce |
 | A sales team | HubSpot or Salesforce |
-| Google Analytics | Google Analytics 4, for visits and sales |
-| Google or Bing search data | Search Console or Bing Webmaster Tools |
+| Bing search data | Bing Webmaster Tools |
 | None of these | Upload a CSV, or use [our script](/docs/website-script) |
+
+Coming soon: Google Analytics, Google Search Console and Adobe Analytics.
 
 We ask for read-only access wherever the tool offers it. We do not store customer names, emails or addresses. Email addresses are turned into a code that cannot be turned back, so we can match a lead to an order.
 

@@ -5,6 +5,7 @@ import type { FormState } from "@/components/form";
 import { enqueue } from "@/jobs/queue";
 import { act, num, str, strs } from "@/lib/action";
 import { UserError } from "@/lib/errors";
+import { comingSoon } from "@/lib/features";
 import { plural } from "@/lib/format";
 import { connector } from "@/providers/integrations";
 import { requireProject } from "@/services/auth";
@@ -20,6 +21,7 @@ const refresh = (projectId: string) => revalidatePath(`/p/${projectId}`, "layout
 
 export async function connectKeys(projectId: string, provider: string, _: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
+    if (comingSoon(provider)) throw new UserError("That connection is coming soon.");
     const ctx = await ctxOf(projectId);
     if (provider === "shopify" && !str(f, "client_id")) redirect(`/api/connect/shopify/start?${new URLSearchParams({ project: projectId, shop: str(f, "shop") })}`);
     await connectWithKeys(ctx, provider, Object.fromEntries([...f.entries()].filter(([k]) => !k.startsWith("$")).map(([k, v]) => [k, String(v).trim()])));

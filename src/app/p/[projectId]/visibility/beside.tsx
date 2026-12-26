@@ -3,6 +3,7 @@ import { BarList, LineChart } from "@/components/chart";
 import { ActionForm, AutoSelect, Submit } from "@/components/form";
 import { Badge, Card, EmptyState, EvidenceTag, Field, Grid, Notice, Select, Stack, Stat, Table, Td, TextLink } from "@/components/ui";
 import { engineName, location, sectorName, sectors } from "@/lib/config";
+import { comingSoon } from "@/lib/features";
 import { date, number, percent, plural } from "@/lib/format";
 import { benchmark, MIN_WORKSPACES } from "@/services/benchmarks";
 import type { Ctx } from "@/services/context";
@@ -40,7 +41,7 @@ export async function BesideSearch({ ctx, f }: { ctx: Ctx; f: ReturnType<typeof 
           <LineChart title="Google impressions each week" format="number" series={[line("Searches with your name", (w) => w.branded), line("Other searches", (w) => w.other, false)]} height={200} />
         </Card>
       ) : (
-        <EmptyState title="Add your Google searches" action={<TextLink href={`${base}/settings/integrations`}>Connect Search Console</TextLink>}>
+        <EmptyState title="Add your Google searches" action={comingSoon("gsc") ? <Badge>Coming soon</Badge> : <TextLink href={`${base}/settings/integrations`}>Connect Search Console</TextLink>}>
           Then you can see searches for your name beside your AI results.
         </EmptyState>
       )}

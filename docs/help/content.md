@@ -7,6 +7,6 @@ Plan, write and check pages that answer the questions your customers ask AI.
 3. **Improve.** The score changes as you type and shows what is missing. You can rewrite one section at a time.
 4. **Check.** Every claim is compared with your fact sheet. Words you banned are flagged.
 5. **Approve.** Someone on your team approves it. Any change after that needs approving again.
-6. **Send.** To WordPress, Shopify, Webflow, a webhook, or a download. It arrives as a draft, never live.
+6. **Send.** Download it, or send it to your own webhook. Sending drafts straight to WordPress, Shopify, Webflow and Google Docs is coming soon.
 
 Nothing is published without you.

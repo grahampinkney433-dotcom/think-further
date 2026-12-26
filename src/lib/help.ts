@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { plans } from "./config";
+import { plan, plans } from "./config";
 import { number } from "./format";
 import { GLOSSARY } from "./glossary";
 
@@ -71,6 +71,9 @@ const FILL: Record<string, () => string> = {
       .join("\n")}\n`,
   "api-minute": () => number(plans.apiCallsPerMinute),
   "trial-days": () => String(plans.trialDays),
+  "trial-prompts": () => String(plan("trial").prompts),
+  "starter-price": () => `$${plan("starter").priceUsd}`,
+  "reminder-days": () => String(plans.trialReminderDaysBefore),
   "grace-days": () => String(plans.graceDays),
   "pause-days": () => String(plans.graceTrackingDays),
   "delete-days": () => String(plans.retentionDaysAfterCancel),

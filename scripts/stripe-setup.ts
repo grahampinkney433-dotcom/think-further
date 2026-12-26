@@ -37,7 +37,13 @@ const settings = {
     invoice_history: { enabled: true },
     payment_method_update: { enabled: true },
     subscription_cancel: { enabled: true, mode: "at_period_end" as const },
-    subscription_update: { enabled: true, default_allowed_updates: ["price"] as const, products: portal, proration_behavior: "create_prorations" as const },
+    subscription_update: {
+      enabled: true,
+      default_allowed_updates: ["price"] as const,
+      products: portal,
+      proration_behavior: "create_prorations" as const,
+      trial_update_behavior: "end_trial" as const,
+    },
   },
 };
 const existing = (await s.billingPortal.configurations.list({ is_default: true })).data[0];

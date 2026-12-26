@@ -6,7 +6,7 @@ Everything here needs an account, a payment, a signature or a decision that only
 
 ## 1. Start today: these have a wait
 
-1. **DataForSEO.** Open an account and add $50. Ask them in writing for permission to show their data to your customers, and to offer it through an API, an MCP server, Looker Studio and white-label reports. Their terms do not allow the last four without it.
+1. **DataForSEO.** Open an account and add $50. Ask them in writing for permission to show their data to your customers and in the free check, and to offer it through white-label reports, share links, an API, an MCP server and Looker Studio. Do not advertise these until they agree.
 2. **A company and Stripe.** Stripe needs a registered company, a bank account and your VAT position.
 3. **ICO registration**, for handling personal data in the UK.
 4. **A lawyer.** Send them `docs/legal/` and `docs/PROVIDER_TERMS.md`. They need to settle refunds, the limit on liability and data transfers.
@@ -36,7 +36,7 @@ Make these three yourself, with the commands beside them in `.env.example`: `ENC
 ## 4. Put the app online, in Stripe test mode
 
 1. In Vercel (Pro plan), import this repository. **Set the production branch to `ai-visibility-app`** and the region to London. Never point it at a theme branch.
-2. Add every setting from `.env.example`. Leave `STRIPE_LIVE_ALLOWED=false`. Set `PLATFORM_ADMIN_EMAILS` to your address.
+2. Add every setting from `.env.example`. Leave `BRIGHTDATA_*` and `EARLY_FEATURES` empty. Leave `STRIPE_LIVE_ALLOWED=false`. Set `PLATFORM_ADMIN_EMAILS` to your address.
 3. From a computer with the repository, run `npm run db:migrate` with the production `DATABASE_URL`.
 4. In Vercel, add the domain `app.alugence.ai`. It shows **one CNAME record for `app`**. Add exactly that at your DNS host, and change no other record. Vercel gives each project its own value, so I cannot tell you it in advance.
 5. Run `npx tsx scripts/stripe-setup.ts` with the Stripe **test** key. It creates the plans and prices.
@@ -54,6 +54,8 @@ Make these three yourself, with the commands beside them in `.env.example`: `ENC
 5. Raise the daily spending cap as customers join. It starts at $50, which covers about 300 full Starter customers. `docs/RUNBOOKS.md` explains how.
 
 ## 6. After launch: what unblocks the rest
+
+Until then these say "Coming soon" in the app and on the website. To try one, add its name to `EARLY_FEATURES` in the host. When it works, take it out of `comingSoon` in `config/integrations.json`, and update the FAQ on the website.
 
 | Blocked | What it needs |
 | --- | --- |

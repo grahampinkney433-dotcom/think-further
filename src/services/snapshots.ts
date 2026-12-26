@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { enqueue } from "@/jobs/queue";
-import { engineName, location, locations, providers } from "@/lib/config";
-import { token as newToken, sha256 } from "@/lib/crypto";
+import { engineName, leads, location, locations, providers } from "@/lib/config";
+import { token as newToken, open, seal, sha256 } from "@/lib/crypto";
 import { db, json, type Row } from "@/lib/db";
 import { domainOf } from "@/lib/domains";
+import { cleanEmail } from "@/lib/email";
 import { endpoint } from "@/lib/endpoints";
-import { isProduction, optional } from "@/lib/env";
+import { appUrl, isProduction, optional } from "@/lib/env";
 import { notConnected, UserError } from "@/lib/errors";
 import { classifySource, findMentions, type TrackedBrand } from "@/lib/extract";
 import { requestJson } from "@/lib/http";
@@ -13,8 +14,12 @@ import { log } from "@/lib/log";
 import { EMPTY, metricsFor, positionWeight, type Totals } from "@/lib/metrics";
 import { findPersonalData } from "@/lib/pii";
 import { engineReady, providerFor } from "@/providers/answers";
+import { sendEmail } from "@/providers/email";
+import { esc, h2, p, ul } from "@/providers/email/layout";
 import { askJson, llmReady, untrusted } from "@/providers/llm";
+import { trialTerms } from "./billing";
 import { NAME_BRANDS } from "./brands";
+import { campaign, mayMarketTo, saveLead, signupUrl, stopMarketingUrl } from "./leads";
 import { reserveSpend, settleSpend } from "./quota";
 import { rateLimit } from "./ratelimit";
 
@@ -32,15 +37,30 @@ export async function checkHuman(token: string, ip: string): Promise<void> {
   if (!token || !r.success) throw new UserError("Please complete the “I am human” check and try again.");
 }
 
-export type SnapshotInput = { brand: string; domain: string; sells: string; country?: string; prompts?: string[]; ip: string; source: "app" | "website"; utm?: Record<string, string> };
-/** One brand, three prompts, two engines. Returns a secret token that is the only way back to the result. */
-export async function startSnapshot(i: SnapshotInput): Promise<string> {
+export type SnapshotInput = {
+  email: string;
+  consent?: boolean;
+  wording?: string;
+  brand: string;
+  domain: string;
+  sells: string;
+  country?: string;
+  prompts?: string[];
+  ip: string;
+  source: "app" | "website";
+  utm?: Record<string, string>;
+};
+/** One brand, three prompts, two engines. Nothing runs without an email address. Returns a secret token that is the only way back to the result. */
+export async function startSnapshot(i: SnapshotInput): Promise<{ token: string; leadId: string }> {
   const domain = domainOf(i.domain);
   const brand = i.brand.replace(/\s+/g, " ").trim().slice(0, 120);
   const sells = i.sells.replace(/\s+/g, " ").trim().slice(0, 80);
   const country = (i.country || "GB").toUpperCase();
   if (!domain) throw new UserError("Enter your website address, like example.com.");
   if (brand.length < 2) throw new UserError("Enter your brand name.");
+  // The name goes into an email, so it may not carry a link.
+  if (/:\/\/|www\.|[<>]/i.test(brand)) throw new UserError("Enter your brand name on its own, without a link.");
+  const email = cleanEmail(i.email);
   if (!locations.some((l) => l.country === country)) throw new UserError("We do not cover that country yet.");
   const given = (i.prompts ?? []).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length >= 3 && p.length <= 200);
   if (!given.length && sells.length < 3) throw new UserError("Tell us what you sell, like “coffee subscriptions”.");
@@ -50,17 +70,13 @@ export async function startSnapshot(i: SnapshotInput): Promise<string> {
   if (!SNAPSHOT_ENGINES.every(engineReady)) throw notConnected("The free check");
   await rateLimit("snapshot-ip", i.ip, 3, DAY);
   await rateLimit("snapshot-domain", domain, 3, DAY);
+  await rateLimit("snapshot-email", email, leads.checksPerEmailPerDay, DAY);
+  const leadId = await saveLead({ email, source: i.source === "website" ? "website_check" : "app_check", brand, domain, utm: i.utm, consent: i.consent, wording: i.wording });
   const token = newToken("snap");
-  const [s] = await db()`insert into snapshots (token_hash, brand, domain, country, prompts, utm, source) values (${sha256(token)}, ${brand}, ${domain}, ${country}, ${json(db(), prompts)}, ${json(
-    db(),
-    Object.fromEntries(
-      Object.entries(i.utm ?? {})
-        .filter(([k]) => /^utm_\w+$/.test(k))
-        .map(([k, v]) => [k, String(v).slice(0, 100)]),
-    ),
-  )}, ${i.source}) returning id`;
+  const [s] =
+    await db()`insert into snapshots (token_hash, token_sealed, prospect_id, brand, domain, country, prompts, utm, source) values (${sha256(token)}, ${seal(token)}, ${leadId}, ${brand}, ${domain}, ${country}, ${json(db(), prompts)}, ${json(db(), campaign(i.utm))}, ${i.source}) returning id`;
   await enqueue("snapshot", { id: s.id });
-  return token;
+  return { token, leadId };
 }
 
 const Named = z.object({ brands: z.array(z.string()).max(40) });
@@ -160,6 +176,49 @@ export async function runSnapshot(id: string): Promise<void> {
   };
   await db()`update snapshots set status = ${answers.length ? "done" : "failed"}, result = ${json(db(), result)}, finished_at = now() where id = ${id}`;
   log("info", "snapshot.done", { id, answers: answers.length });
+  await emailSnapshot(s, result);
+}
+
+/** Sends the result to the address that asked for it. They asked for it, so it goes whether or not they ticked the marketing box. */
+async function emailSnapshot(s: Row, r: SnapshotResult): Promise<void> {
+  const [lead] = s.prospect_id ? await db()`select id, email from prospects where id = ${s.prospect_id}` : [];
+  if (!lead || !s.token_sealed) return;
+  const token = open(s.token_sealed);
+  const terms = trialTerms("usd");
+  const footer = `You get this one email because someone entered your address for a free check at Alugence.${(await mayMarketTo(lead.email)) ? ` You also asked for tips and offers. <a href="${esc(stopMarketingUrl(lead.email))}">Stop those</a>` : ""}`;
+  if (!r.checked)
+    return void (await sendEmail({
+      to: lead.email,
+      template: "snapshot_failed",
+      dedupeKey: `snapshot:${s.id}`,
+      subject: "We could not finish your AI visibility check",
+      content: {
+        heading: "We could not finish your check",
+        intro: "The AI services did not answer in time. Nothing is wrong with your website. Please try again.",
+        button: { label: "Try again", url: appUrl("/check") },
+        footer,
+      },
+    }));
+  await sendEmail({
+    to: lead.email,
+    template: "snapshot",
+    dedupeKey: `snapshot:${s.id}`,
+    subject: "Your free AI visibility check",
+    content: {
+      heading: r.mentioned ? `AI named ${s.brand} in ${r.mentioned} of ${r.checked} answers` : `AI did not name ${s.brand}`,
+      intro: `We asked ${SNAPSHOT_ENGINES.map(engineName).join(" and ")} three questions a customer might ask and read ${r.checked} answers.${r.score === null ? "" : ` Your score is <strong>${r.score} out of 100</strong>.`}`,
+      body: [
+        h2("What we asked"),
+        ul(r.answers.map((a) => `${esc(a.prompt)}: ${esc(engineName(a.engine))} ${a.mentioned ? "named you" : "did not name you"}`)),
+        r.others.length ? h2("Who AI named instead") + ul(r.others.slice(0, 5).map((o) => `${esc(o.name)}, in ${o.answers} of ${r.checked} answers`)) : "",
+        p(`<a href="${esc(appUrl(`/snapshot/${token}`))}">Read every answer in full</a>. The link works for 90 days.`),
+        h2("See how it changes every day"),
+        p(`This is a small sample from one day. The 7-day free trial asks 10 questions a day. ${terms}`),
+      ].join(""),
+      button: { label: "Start your 7-day free trial", url: signupUrl(lead.id, token) },
+      footer,
+    },
+  });
 }
 
 export async function snapshotByToken(token: string): Promise<Row | null> {
@@ -171,11 +230,29 @@ export async function snapshotSummary(token: string): Promise<{ brand: string; d
   const s = await snapshotByToken(token);
   return s ? { brand: s.brand, domain: s.domain, country: s.country } : null;
 }
-/** What anyone holding the link may see: the headline only. The rest needs an account. */
-export async function publicSnapshot(token: string): Promise<{ status: string; brand: string; score: number | null; mentioned: number; checked: number; engines: string[] } | null> {
+/** The free check a workspace came from, so it stays in reach after a trial ends. */
+export async function snapshotLinkOf(organisationId: string): Promise<string | null> {
+  const [s] = await db()`select token_sealed from snapshots where organisation_id = ${organisationId} and token_sealed is not null and status = 'done' order by created_at desc limit 1`;
+  return s ? `/snapshot/${open(s.token_sealed)}` : null;
+}
+/** The short version for the website's own checker page. */
+export async function publicSnapshot(
+  token: string,
+): Promise<{ status: string; brand: string; score: number | null; mentioned: number; checked: number; engines: string[]; others: string[]; result_url: string } | null> {
   const s = await snapshotByToken(token);
   const r = s?.result as SnapshotResult | null | undefined;
-  return s ? { status: s.status, brand: s.brand, score: r?.score ?? null, mentioned: r?.mentioned ?? 0, checked: r?.checked ?? 0, engines: SNAPSHOT_ENGINES.map(engineName) } : null;
+  return s
+    ? {
+        status: s.status,
+        brand: s.brand,
+        score: r?.score ?? null,
+        mentioned: r?.mentioned ?? 0,
+        checked: r?.checked ?? 0,
+        engines: SNAPSHOT_ENGINES.map(engineName),
+        others: (r?.others ?? []).slice(0, 5).map((o) => o.name),
+        result_url: appUrl(`/snapshot/${token}`),
+      }
+    : null;
 }
 export async function claimSnapshot(token: string, organisationId: string): Promise<boolean> {
   const rows =

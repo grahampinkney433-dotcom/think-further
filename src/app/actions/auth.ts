@@ -3,19 +3,18 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/form";
 import { act, clientIp, str } from "@/lib/action";
+import { leads } from "@/lib/config";
+import { cleanEmail } from "@/lib/email";
 import { appUrl, isProduction, optional } from "@/lib/env";
 import { UserError } from "@/lib/errors";
 import { safeNext } from "@/lib/next";
 import { authClient } from "@/lib/supabase";
 import { requireUser, updateProfile } from "@/services/auth";
+import { leadToken, saveLead } from "@/services/leads";
 import { acceptInvite } from "@/services/organisations";
 import { rateLimit } from "@/services/ratelimit";
 
-const email = (f: FormData) => {
-  const v = str(f, "email").toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new UserError("Enter a valid email address.");
-  return v;
-};
+const email = (f: FormData) => cleanEmail(str(f, "email"));
 const password = (f: FormData) => {
   const v = String(f.get("password") ?? "");
   if (v.length < 10) throw new UserError("Use a password with at least 10 characters.");
@@ -33,12 +32,25 @@ export async function signIn(_: FormState, f: FormData): Promise<FormState> {
     redirect(safeNext(str(f, "next")));
   });
 }
+/** Step 1 of a trial. The address is kept before anything else is asked, so nobody who stops here is lost. */
+export async function startTrialSignup(_: FormState, f: FormData): Promise<FormState> {
+  return act(async () => {
+    const address = email(f);
+    await rateLimit("lead-ip", await clientIp(), 20, 3600);
+    const next = safeNext(str(f, "next"));
+    const utm = Object.fromEntries([...new URLSearchParams(next.split("?")[1] ?? "")].filter(([k]) => k.startsWith("utm_")));
+    const id = await saveLead({ email: address, source: "trial", utm, consent: str(f, "consent") === "1", wording: leads.consentWording });
+    (await cookies()).set("lead", leadToken(id), { path: "/", maxAge: 2_592_000, httpOnly: true, sameSite: "lax", secure: isProduction() });
+    redirect(`/signup?step=2&next=${encodeURIComponent(next)}`);
+  });
+}
 export async function signUp(_: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
     const address = email(f);
     const secret = password(f);
     await rateLimit("signup-ip", await clientIp(), 10, 3600);
     const { error } = await (await authClient()).auth.signUp({ email: address, password: secret, options: { data: { full_name: str(f, "name").slice(0, 120) } } });
+    if (!str(f, "next").startsWith("/invite/")) await saveLead({ email: address, source: "trial" });
     if (error?.code === "weak_password") throw new UserError("That password is too easy to guess. Try a longer one.");
     if (error && error.code !== "user_already_exists") throw new UserError("We could not create your account. Please try again.");
     // Remember where they were going, because the confirmation link cannot carry it.

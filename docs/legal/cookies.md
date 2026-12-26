@@ -7,6 +7,7 @@ The app uses only the cookies it needs to work. There are no advertising or anal
 | `sb-…-auth-token` | Keeps you signed in | Until you log out, or it expires |
 | `theme` | Remembers light or dark, if you choose one | One year |
 | `after_signup` | Takes you back to the right page after you confirm your email | Seven days at most |
+| `lead` | Fills in your email if you come back to start a trial. It holds a signed reference, not the address | 30 days |
 | `share_pass` | Remembers that you typed the password for a shared report | One day |
 | `connect_…` | Keeps the step where you connect another tool safe | A few minutes |
 

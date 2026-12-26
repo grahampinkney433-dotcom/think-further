@@ -6,6 +6,7 @@ import { LineChart } from "@/components/chart";
 import { link, RateStat, ScoreParts } from "@/components/data";
 import { ActionForm, Refresh, Submit } from "@/components/form";
 import { Badge, ButtonLink, Card, Grid, Meter, More, Notice, PageHeader, Stack, Stat, Term, TextLink, Updated } from "@/components/ui";
+import { comingSoon } from "@/lib/features";
 import { ago, date, isoDay, money, number, percent, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { checklist } from "@/services/checklist";
@@ -125,7 +126,8 @@ export default async function Home({ params, searchParams }: { params: Promise<{
           <Notice title="Not part of this login">Orders and leads are not shared with client logins. Ask your agency if you would like to see them.</Notice>
         ) : (
           <Notice title="Not connected yet">
-            Link your shop, your CRM or Google Analytics to see orders and leads from AI. <TextLink href={`${base}/settings/integrations`}>Connect a tool</TextLink>
+            Link your shop{comingSoon("ga4") ? " or your CRM" : ", your CRM or Google Analytics"} to see orders and leads from AI.{" "}
+            <TextLink href={`${base}/settings/integrations`}>Connect a tool</TextLink>
           </Notice>
         )}
       </section>

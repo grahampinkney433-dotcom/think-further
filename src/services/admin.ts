@@ -52,6 +52,8 @@ export async function failures() {
 export async function funnel() {
   const [r] = await db()`select
     (select count(*) from snapshots where created_at >= now() - interval '30 days') as snapshots,
+    (select count(*) from prospects where created_at >= now() - interval '30 days') as leads,
+    (select count(*) from prospects p where not exists (select 1 from profiles a join members m on m.user_id = a.id and m.role = 'owner' join subscriptions s on s.organisation_id = m.organisation_id and s.stripe_subscription_id is not null where a.email = p.email)) as leads_no_trial,
     (select count(*) from profiles where created_at >= now() - interval '30 days') as signups,
     (select count(*) from subscriptions where status = 'trialing') as trials,
     (select count(*) from subscriptions where status in ('active','past_due')) as paying,

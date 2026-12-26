@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 const OPEN_ACTIONS: Record<string, string> = {
   signIn: "limited by address and network",
   signUp: "limited by network",
+  startTrialSignup: "limited by network, same reply either way",
   signInWithGoogle: "hands over to Google",
   signInWithSso: "limited by network",
   forgot: "limited by address, same reply either way",
@@ -27,7 +28,7 @@ const OPEN_ROUTES: Record<string, string> = {
   "api/v1/[...path]": "API key",
   "api/v1/openapi.json": "a description of the API",
   "api/v1/snapshots": "website's key",
-  "api/v1/snapshots/[token]": "secret in the address, headline only",
+  "api/v1/snapshots/[token]": "secret in the address, short result only",
   "api/webhooks/shopify": "signature",
   "api/webhooks/stripe": "signature",
   "auth/callback": "one-time code",

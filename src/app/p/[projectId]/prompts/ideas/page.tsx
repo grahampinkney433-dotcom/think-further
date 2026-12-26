@@ -3,6 +3,7 @@ import { decideIdeas, findPrompts } from "@/app/actions/project";
 import { ActionForm, Submit } from "@/components/form";
 import { Badge, Card, EmptyState, Field, PageHeader, Select, Stack, Table, Td, Textarea, TextLink } from "@/components/ui";
 import { creditCost } from "@/lib/config";
+import { comingSoon } from "@/lib/features";
 import { number, plural } from "@/lib/format";
 import { requireProject } from "@/services/auth";
 import { suggestions } from "@/services/prompts";
@@ -25,7 +26,7 @@ export default async function Ideas({ params }: { params: Promise<{ projectId: s
                 options={[
                   { value: "website", label: "A page on your website" },
                   { value: "keywords", label: "Keywords I paste below" },
-                  { value: "search_console", label: "Your Search Console queries" },
+                  ...(comingSoon("gsc") ? [] : [{ value: "search_console", label: "Your Search Console queries" }]),
                   { value: "competitors", label: "Your competitors" },
                 ]}
               />

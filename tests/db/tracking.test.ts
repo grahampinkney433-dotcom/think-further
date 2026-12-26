@@ -29,7 +29,7 @@ const drain = async () => {
 const wipe = () => db()`truncate research_cache, runs, answers, mentions, citations, raw_answers, daily_metrics, cost_ledger, prompts, credit_ledger, organisations cascade`;
 
 beforeAll(async () => {
-  mocks = await startMocks(4711, 4726);
+  mocks = await startMocks(4709, 4769);
   mockEnv(mocks.url);
 });
 afterAll(async () => {

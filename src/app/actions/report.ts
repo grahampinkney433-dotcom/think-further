@@ -12,6 +12,7 @@ import { saveBranding, setReportDomain, verifyReportDomain } from "@/services/br
 import { hideChecklist } from "@/services/checklist";
 import { assertCanWrite } from "@/services/context";
 import { createDashboard, removeDashboard, saveDashboard, saveView } from "@/services/dashboards";
+import { stopMarketing } from "@/services/leads";
 import { pitchTo } from "@/services/organisations";
 import { buildRun, lastPeriod, removeReport, report, saveBrief, saveReport, sendNow, stopReport } from "@/services/reports";
 import { createShare, revokeShare, unlockShare } from "@/services/shares";
@@ -137,6 +138,7 @@ export async function keepBrief(projectId: string, _: FormState, f: FormData): P
 }
 export async function stopEmails(t: string, _: FormState, __: FormData): Promise<FormState> {
   return act(async () => {
+    if (await stopMarketing(t)) return { ok: "Done. We will not send you tips or offers again." };
     const name = await stopReport(t);
     if (!name) throw new UserError("That link has expired. Reply to the email and we will take you off the list.");
     return { ok: `Done. You will not get “${name}” again.` };

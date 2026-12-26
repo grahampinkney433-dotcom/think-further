@@ -8,6 +8,7 @@ import { UserError } from "@/lib/errors";
 import { date, money } from "@/lib/format";
 import { log } from "@/lib/log";
 import { sendEmail } from "@/providers/email";
+import { p } from "@/providers/email/layout";
 import { type Currency, type Interval, planFromLookup, priceId, stripe } from "@/providers/stripe";
 import { assertAdmin, audit, type OrgCtx } from "./context";
 
@@ -17,6 +18,13 @@ export const planPrice = (id: PlanId, currency: Currency, interval: Interval = "
   const p = plan(id);
   return (currency === "gbp" ? p.priceGbp : p.priceUsd) * (interval === "year" ? plans.annualMonthsCharged : 1);
 };
+
+export const TRIAL_PLAN: PlanId = "starter";
+/** The one description of what a trial costs and when. Used beside the button, on Stripe's card page and in emails. */
+export function trialTerms(currency: Currency, from = Date.now()): string {
+  const price = money(planPrice(TRIAL_PLAN, currency), currency);
+  return `You need a card, but pay nothing today. On ${date(new Date(from + plans.trialDays * DAY))} it becomes the ${plan(TRIAL_PLAN).name} plan and we take ${price} plus any VAT or sales tax, then the same every month, unless you cancel first.`;
+}
 
 /** One trial per website and per card. The website is checked here; the card is only known once Stripe has it. */
 export async function trialAvailable(ctx: OrgCtx): Promise<{ ok: boolean; reason: string | null }> {
@@ -28,6 +36,16 @@ export async function trialAvailable(ctx: OrgCtx): Promise<{ ok: boolean; reason
   const domains = projects.map((p) => domainOf(p.domain)).filter((d): d is string => d !== null);
   const [claim] = await db()`select 1 from trial_claims where kind = 'domain' and value = any(${domains}) and organisation_id is distinct from ${ctx.organisationId}`;
   return claim ? { ok: false, reason: "This website has already had a free trial." } : { ok: true, reason: null };
+}
+
+/** What Stripe will charge next, read from the subscription itself because the customer may pay in either currency. */
+export async function currentPrice(subscriptionId: string): Promise<string | null> {
+  try {
+    const p = (await stripe().subscriptions.retrieve(subscriptionId)).items.data[0].price;
+    return money((p.unit_amount ?? 0) / 100, p.currency);
+  } catch {
+    return null;
+  }
 }
 
 export async function startCheckout(ctx: OrgCtx, input: { plan: string; currency: Currency; interval: Interval }): Promise<string> {
@@ -47,13 +65,11 @@ export async function startCheckout(ctx: OrgCtx, input: { plan: string; currency
     customer = c.id;
     await db()`insert into subscriptions (organisation_id, stripe_customer_id) values (${ctx.organisationId}, ${customer}) on conflict (organisation_id) do update set stripe_customer_id = excluded.stripe_customer_id`;
   }
-  const trial = await trialAvailable(ctx);
+  // A trial always turns into Starter. The bigger plans start, and are paid for, straight away.
+  const trial = input.plan === TRIAL_PLAN && input.interval === "month" ? await trialAvailable(ctx) : { ok: false };
   const price = money(planPrice(input.plan as PlanId, input.currency, input.interval), input.currency);
   const per = input.interval === "year" ? "year" : "month";
-  const first = date(new Date(Date.now() + plans.trialDays * DAY));
-  const message = trial.ok
-    ? `You pay nothing today. We take ${price} plus any VAT or sales tax on ${first}, then every ${per}, unless you cancel first.`
-    : `You pay ${price} plus any VAT or sales tax today, then every ${per}. Cancel any time.`;
+  const message = trial.ok ? trialTerms(input.currency) : `You pay ${price} plus any VAT or sales tax today, then every ${per}. Cancel any time.`;
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     customer,
@@ -77,8 +93,38 @@ export async function startCheckout(ctx: OrgCtx, input: { plan: string; currency
   return session.url;
 }
 
-/** `cancel` goes straight to Stripe's cancel page, so leaving takes one click. */
-export async function openPortal(ctx: OrgCtx, flow?: "cancel" | "update"): Promise<string> {
+/** One click to leave, and one to change your mind. Access carries on to the end of the trial or the month already paid for. */
+export async function setLeaving(ctx: OrgCtx, leaving: boolean): Promise<void> {
+  assertAdmin(ctx);
+  const [sub] = await db()`select stripe_subscription_id, status from subscriptions where organisation_id = ${ctx.organisationId}`;
+  if (!sub?.stripe_subscription_id || sub.status === "canceled") throw new UserError("There is no plan to cancel.");
+  await stripe().subscriptions.update(sub.stripe_subscription_id, { cancel_at_period_end: leaving });
+  await syncSubscription(sub.stripe_subscription_id);
+  await audit(ctx, leaving ? "billing.cancelled" : "billing.kept");
+  const [now] = await db()`select status, plan, trial_ends_at, current_period_end from subscriptions where organisation_id = ${ctx.organisationId}`;
+  const to = ctx.organisation.billing_email;
+  if (!leaving || !to) return;
+  const until = date(now.current_period_end);
+  await sendEmail({
+    to,
+    template: "cancelled",
+    organisationId: ctx.organisationId,
+    dedupeKey: `cancelled:${sub.stripe_subscription_id}:${new Date().toISOString().slice(0, 10)}`,
+    subject: now.status === "trialing" ? "Your free trial is cancelled" : "Your plan is cancelled",
+    content: {
+      heading: now.status === "trialing" ? "Your free trial is cancelled" : "Your plan is cancelled",
+      intro:
+        now.status === "trialing"
+          ? `We will not take any payment. You can keep using everything until <strong>${until}</strong>.`
+          : `We will not take any more payments. You can keep using everything until <strong>${until}</strong>.`,
+      body: p(AFTER_CANCEL),
+      button: { label: "Go to billing", url: appUrl(`/o/${ctx.organisationId}/billing`) },
+    },
+  });
+}
+export const AFTER_CANCEL = `After that you can still open your free snapshot, billing and settings, download your data and delete your account. We keep your data for ${plans.retentionDaysAfterCancel} days in case you come back, then delete it.`;
+
+export async function openPortal(ctx: OrgCtx, flow?: "update"): Promise<string> {
   assertAdmin(ctx);
   const [sub] = await db()`select stripe_customer_id, stripe_subscription_id from subscriptions where organisation_id = ${ctx.organisationId}`;
   if (!sub?.stripe_customer_id) throw new UserError("There is no billing account yet. Start a trial first.");
@@ -87,7 +133,6 @@ export async function openPortal(ctx: OrgCtx, flow?: "cancel" | "update"): Promi
   const session = await stripe().billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
     return_url: back,
-    ...(id && flow === "cancel" ? { flow_data: { type: "subscription_cancel" as const, subscription_cancel: { subscription: id } } } : {}),
     ...(id && flow === "update" ? { flow_data: { type: "subscription_update" as const, subscription_update: { subscription: id } } } : {}),
   });
   return session.url;
@@ -120,17 +165,17 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"duplicate
 }
 
 export async function syncSubscription(subscriptionId: string, eventAt = new Date()): Promise<"ignored" | "updated"> {
-  return asService(async (tx) => {
+  const { outcome, failed } = await asService(async (tx): Promise<{ outcome: "ignored" | "updated"; failed?: string }> => {
     await lock(tx, `subscription:${subscriptionId}`);
     const s = await stripe().subscriptions.retrieve(subscriptionId, { expand: ["default_payment_method"] });
     const customer = idOf(s.customer);
     const [row] = await tx`select * from subscriptions where stripe_customer_id = ${customer} or organisation_id::text = ${s.metadata?.organisation_id ?? ""} for update`;
     if (!row) {
       log("error", "stripe.unknown_customer", { subscription: subscriptionId });
-      return "ignored";
+      return { outcome: "ignored" };
     }
     // An older, finished subscription must not overwrite the one that replaced it.
-    if (row.stripe_subscription_id && row.stripe_subscription_id !== s.id && ["canceled", "incomplete_expired"].includes(s.status)) return "ignored";
+    if (row.stripe_subscription_id && row.stripe_subscription_id !== s.id && ["canceled", "incomplete_expired"].includes(s.status)) return { outcome: "ignored" };
     const item = s.items.data[0];
     const planId = planFromLookup(item?.price.lookup_key);
     if (!planId || !PAID_PLAN_IDS.includes(planId as PlanId)) throw new Error(`Subscription ${s.id} has a price this app does not know`);
@@ -142,7 +187,7 @@ export async function syncSubscription(subscriptionId: string, eventAt = new Dat
         await tx`update organisations set onboarding = onboarding || ${tx.json({ trial_block: refusal })} where id = ${orgId}`;
         await stripe().subscriptions.cancel(s.id);
         await tx`update subscriptions set stripe_customer_id = ${customer}, status = 'none', updated_at = now() where organisation_id = ${orgId}`;
-        return "updated";
+        return { outcome: "updated" };
       }
     }
     const status = s.status === "incomplete_expired" ? "canceled" : s.status;
@@ -155,7 +200,26 @@ export async function syncSubscription(subscriptionId: string, eventAt = new Dat
       where organisation_id = ${orgId}`;
     if (row.status !== status || row.plan !== planId)
       await tx`insert into audit_log (organisation_id, actor, action, target, detail) values (${orgId}, 'stripe', 'billing.status', ${status}, ${tx.json({ plan: planId, from: row.status })})`;
-    return "updated";
+    return { outcome: "updated", failed: ["past_due", "unpaid"].includes(status) && !["past_due", "unpaid"].includes(row.status) ? orgId : undefined };
+  });
+  if (failed) await emailFailedPayment(failed, eventAt);
+  return outcome;
+}
+async function emailFailedPayment(organisationId: string, at: Date): Promise<void> {
+  const [o] = await db()`select o.billing_email, s.stripe_subscription_id, s.plan from organisations o join subscriptions s on s.organisation_id = o.id where o.id = ${organisationId}`;
+  if (!o?.billing_email) return;
+  await sendEmail({
+    to: o.billing_email,
+    template: "payment_failed",
+    organisationId,
+    dedupeKey: `payment-failed:${o.stripe_subscription_id}:${at.toISOString().slice(0, 10)}`,
+    subject: "Your payment did not go through",
+    content: {
+      heading: "Your payment did not go through",
+      intro: `Your bank refused the payment for the ${plan(o.plan).name} plan. We will try again. If you update your card within ${plans.graceTrackingDays} days, nothing stops.`,
+      body: p(`After ${plans.graceTrackingDays} days we pause daily tracking. After ${plans.graceDays} days your account becomes read-only until a payment goes through.`),
+      button: { label: "Update your card", url: appUrl(`/o/${organisationId}/billing`) },
+    },
   });
 }
 
@@ -195,7 +259,7 @@ export async function sendTrialReminders(): Promise<number> {
       subject: `Your free trial ends on ${when}`,
       content: {
         heading: `Your free trial ends on ${when}`,
-        intro: `If you stay, we take <strong>${price}</strong> plus any VAT or sales tax on ${when} for the ${plan(s.plan).name} plan, then every month. If you would rather not, cancel before then and you pay nothing.`,
+        intro: `If you stay, we take <strong>${price}</strong> plus any VAT or sales tax on ${when} for the ${plan(s.plan).name} plan, then every month. If you would rather not, cancel before then and you pay nothing. It takes one click.`,
         button: { label: "Manage or cancel", url: appUrl(`/o/${s.organisation_id}/billing`) },
       },
     });

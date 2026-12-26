@@ -3,6 +3,7 @@ import { isProduction, optional } from "./env";
 
 const DEFAULTS = {
   dataforseo: providers.dataforseo.baseUrl,
+  brightdata: providers.brightdata.baseUrl,
   perplexity: providers.perplexity.baseUrl,
   claude: providers.claude.baseUrl,
   grok: providers.grok.baseUrl,

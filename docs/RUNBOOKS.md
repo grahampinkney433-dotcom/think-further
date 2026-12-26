@@ -30,6 +30,19 @@ Write a line in Admin, "Status page note", as soon as customers could notice. Cl
 3. If the vendor is down, wait. Failed checks are left out of every rate and shown as a failure rate.
 4. If the answer format changed, the adapter needs a fix in `src/providers/answers/`. Do not guess at missing values.
 
+## Switch to the backup data provider
+
+Use this only if DataForSEO stops working for days or refuses permission. For a short fault, wait: failed checks are tried again.
+
+1. Have Bright Data's **written permission** to show its data to your customers. Its standard licence does not give it.
+2. Create the account. Make a SERP API zone, and set `BRIGHTDATA_API_KEY` and `BRIGHTDATA_SERP_ZONE` in the host.
+3. Collect one real answer from each engine and compare it with the website. The adapter was written from documentation and has never seen a real reply.
+4. In `config/plans.json`, raise the monthly cost cap: Growth from $21 to $23, and Agency from $55 to $62. Without this, the busiest customers on those plans would pause before the month ends.
+5. In `config/providers.json`, set `brightdata.enabled` to `true`, then deploy. Answers already asked for are still collected from DataForSEO.
+6. Watch Admin for a day. Prompts set to one city will fail, because the backup cannot ask from a city.
+
+To go back, set `enabled` to `false` and deploy.
+
 ## Spending is too high
 
 1. Admin, **Stop all spending**. It takes effect at once for everyone.

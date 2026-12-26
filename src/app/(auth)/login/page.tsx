@@ -3,6 +3,7 @@ import { signIn, signInWithGoogle, signInWithSso } from "@/app/actions/auth";
 import { ActionForm, Submit } from "@/components/form";
 import { Button, Field, Input, More, Notice, TextLink } from "@/components/ui";
 import { optional } from "@/lib/env";
+import { comingSoon } from "@/lib/features";
 import { one, type SearchParams, safeNext } from "@/lib/next";
 
 export const metadata: Metadata = { title: "Log in" };
@@ -43,14 +44,16 @@ export default async function Login({ searchParams }: { searchParams: SearchPara
           </Button>
         </form>
       )}
-      <More summary="Use single sign-on">
-        <ActionForm action={signInWithSso} className="space-y-3">
-          <Field label="Work email" name="sso-email">
-            <Input name="email" id="sso-email" type="email" autoComplete="email" required />
-          </Field>
-          <Submit variant="secondary">Continue</Submit>
-        </ActionForm>
-      </More>
+      {!comingSoon("sso") && (
+        <More summary="Use single sign-on">
+          <ActionForm action={signInWithSso} className="space-y-3">
+            <Field label="Work email" name="sso-email">
+              <Input name="email" id="sso-email" type="email" autoComplete="email" required />
+            </Field>
+            <Submit variant="secondary">Continue</Submit>
+          </ActionForm>
+        </More>
+      )}
       <p className="mt-8 text-muted">
         New here? <TextLink href={`/signup?next=${encodeURIComponent(next)}`}>Create an account</TextLink>
       </p>

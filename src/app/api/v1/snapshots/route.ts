@@ -3,9 +3,14 @@ import { safeEqual } from "@/lib/crypto";
 import { appUrl, optional } from "@/lib/env";
 import { messageOf, UserError } from "@/lib/errors";
 import { log } from "@/lib/log";
+import { signupUrl } from "@/services/leads";
 import { checkHuman, startSnapshot } from "@/services/snapshots";
 
 const Body = z.object({
+  email: z.string().max(254).default(""),
+  marketing_consent: z.boolean().default(false),
+  /** The exact words beside the box the visitor saw. */
+  consent_wording: z.string().max(500).default(""),
   brand: z.string().max(200),
   domain: z.string().max(253),
   sells: z.string().max(200).default(""),
@@ -22,11 +27,12 @@ export async function POST(req: Request) {
   if (!key || !safeEqual(given, key)) return Response.json({ error: { code: "unauthorised", message: "Send a valid snapshot key." } }, { status: 401 });
   try {
     const parsed = Body.safeParse(await req.json().catch(() => null));
-    if (!parsed.success) throw new UserError("Send brand, domain and what you sell.");
+    if (!parsed.success) throw new UserError("Send brand, domain, email and what you sell.");
     const b = parsed.data;
     await checkHuman(b.turnstile_token, b.visitor_ip);
-    const token = await startSnapshot({ ...b, ip: b.visitor_ip, source: "website" });
-    return Response.json({ token, status_url: appUrl(`/api/v1/snapshots/${token}`), signup_url: appUrl(`/signup?plan=starter&snapshot=${token}`) }, { status: 202 });
+    if (b.marketing_consent && !b.consent_wording) throw new UserError("Send the consent wording the visitor saw.");
+    const { token, leadId } = await startSnapshot({ ...b, consent: b.marketing_consent, wording: b.consent_wording, ip: b.visitor_ip, source: "website" });
+    return Response.json({ token, status_url: appUrl(`/api/v1/snapshots/${token}`), result_url: appUrl(`/snapshot/${token}`), signup_url: signupUrl(leadId, token) }, { status: 202 });
   } catch (e) {
     if (!(e instanceof UserError)) log("error", "snapshot.api", { reason: String(e) });
     return Response.json({ error: { code: e instanceof UserError ? e.code : "error", message: messageOf(e) } }, { status: e instanceof UserError ? e.status : 500 });

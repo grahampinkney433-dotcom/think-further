@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Refresh } from "@/components/form";
 import { Simple } from "@/components/shell";
-import { Badge, ButtonLink, Card, EvidenceTag, More, Notice, Stack, Stat, TextLink } from "@/components/ui";
-import { engineName } from "@/lib/config";
+import { Badge, ButtonLink, Card, EvidenceTag, More, Stack, Stat } from "@/components/ui";
+import { engineName, plan, plans } from "@/lib/config";
 import { date, plural } from "@/lib/format";
-import { currentUser, workspacesOf } from "@/services/auth";
+import { currentUser } from "@/services/auth";
+import { trialTerms } from "@/services/billing";
+import { orgContext } from "@/services/context";
 import { SNAPSHOT_ENGINES, type SnapshotResult, snapshotByToken } from "@/services/snapshots";
 
 export const metadata: Metadata = { title: "Your snapshot", robots: { index: false } };
@@ -14,10 +16,9 @@ export default async function Snapshot({ params, searchParams }: { params: Promi
   const q = await searchParams;
   const s = await snapshotByToken(token);
   if (!s) notFound();
+  // The link is the key: it was given, and emailed, only to whoever asked for the check.
   const user = await currentUser();
-  // The full result needs an account. Once a workspace has claimed it, only that workspace sees it.
-  const member = user && s.organisation_id ? (await workspacesOf(user.id)).some((w) => w.id === s.organisation_id) : false;
-  const full = s.organisation_id ? member : Boolean(user);
+  const mine = user && s.organisation_id ? await orgContext(user.id, s.organisation_id).catch(() => null) : null;
   const r = s.result as SnapshotResult | null;
   if (s.status === "queued" || s.status === "running")
     return (
@@ -37,7 +38,6 @@ export default async function Snapshot({ params, searchParams }: { params: Promi
         <ButtonLink href="/check">Try again</ButtonLink>
       </Simple>
     );
-  const org = q.org ?? s.organisation_id;
   return (
     <Simple wide>
       <p className="mb-2 text-sm text-muted">
@@ -51,73 +51,61 @@ export default async function Snapshot({ params, searchParams }: { params: Promi
             <p>This is a small sample: {plural(r.checked, "answer")}. AI answers change from one time to the next, so treat it as a first look. Daily tracking gives you a number you can rely on.</p>
           </Card>
         </div>
-        {full ? (
-          <>
-            {r.others.length > 0 && (
-              <Card title="Who AI named instead">
-                <ul className="space-y-1">
-                  {r.others.map((o) => (
-                    <li key={o.name} className="flex justify-between gap-4">
-                      <span>{o.name}</span>
-                      <span className="text-muted">
-                        {o.answers} of {r.checked} answers
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            )}
-            <Card title="Every answer" action={<EvidenceTag kind="Observed" />}>
-              <div className="divide-y divide-line">
-                {r.answers.map((a, i) => (
-                  <div key={i} className="py-4 first:pt-0">
-                    <p className="flex flex-wrap items-center gap-2">
-                      <strong>{a.prompt}</strong>
-                      <span className="text-muted">{engineName(a.engine)}</span>
-                      {a.mentioned ? <Badge tone="good">Named{a.position ? `, position ${a.position}` : ""}</Badge> : <Badge tone="warn">Not named</Badge>}
-                      {a.cited && <Badge tone="good">Links to you</Badge>}
-                    </p>
-                    {a.quote && <blockquote className="mt-2 border-l-2 border-beam pl-3">{a.quote}</blockquote>}
-                    <More summary="Read the answer">
-                      <p className="whitespace-pre-wrap">{a.text}</p>
-                      {a.sources.length > 0 && (
-                        <ul className="mt-3 text-sm">
-                          {a.sources.map((x) => (
-                            <li key={x.url}>
-                              <a href={x.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link underline">
-                                {x.title || x.url}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </More>
-                  </div>
-                ))}
+        {r.others.length > 0 && (
+          <Card title="Who AI named instead">
+            <ul className="space-y-1">
+              {r.others.map((o) => (
+                <li key={o.name} className="flex justify-between gap-4">
+                  <span>{o.name}</span>
+                  <span className="text-muted">
+                    {o.answers} of {r.checked} answers
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+        <Card title="Every answer" action={<EvidenceTag kind="Observed" />}>
+          <div className="divide-y divide-line">
+            {r.answers.map((a, i) => (
+              <div key={i} className="py-4 first:pt-0">
+                <p className="flex flex-wrap items-center gap-2">
+                  <strong>{a.prompt}</strong>
+                  <span className="text-muted">{engineName(a.engine)}</span>
+                  {a.mentioned ? <Badge tone="good">Named{a.position ? `, position ${a.position}` : ""}</Badge> : <Badge tone="warn">Not named</Badge>}
+                  {a.cited && <Badge tone="good">Links to you</Badge>}
+                </p>
+                {a.quote && <blockquote className="mt-2 border-l-2 border-beam pl-3">{a.quote}</blockquote>}
+                <More summary="Read the answer">
+                  <p className="whitespace-pre-wrap">{a.text}</p>
+                  {a.sources.length > 0 && (
+                    <ul className="mt-3 text-sm">
+                      {a.sources.map((x) => (
+                        <li key={x.url}>
+                          <a href={x.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link underline">
+                            {x.title || x.url}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </More>
               </div>
-            </Card>
-            <Notice tone="beam" title="See how this changes every day">
-              Your free trial tracks 10 questions a day across ChatGPT, Gemini, Google AI Overviews and Google AI Mode.
-            </Notice>
-            <ButtonLink variant="volt" href={org ? `/o/${org}/billing?plan=${q.plan ?? "starter"}` : `/start?snapshot=${token}`}>
-              Start free trial
-            </ButtonLink>
-          </>
-        ) : s.organisation_id ? (
-          <Notice title="This snapshot belongs to an account">
-            <TextLink href="/login">Log in</TextLink> to see the full result.
-          </Notice>
+            ))}
+          </div>
+        </Card>
+        {mine && mine.access.level !== "locked" ? (
+          <ButtonLink href="/start">Go to your home page</ButtonLink>
         ) : (
-          <Card title="See the full result">
-            <p className="mb-4">Create an account to see who AI named instead, every answer in full and the websites it relied on. It is free, and you do not need a card for this part.</p>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink variant="volt" href={`/signup?plan=starter&snapshot=${token}`}>
-                Create account
-              </ButtonLink>
-              <ButtonLink variant="secondary" href={`/login?next=${encodeURIComponent(`/snapshot/${token}`)}`}>
-                Log in
-              </ButtonLink>
-            </div>
+          <Card title="See how this changes every day">
+            <p>
+              The {plans.trialDays}-day free trial checks {plan("trial").prompts} questions a day on ChatGPT, Gemini, Google AI Overviews and Google AI Mode, and once on Perplexity. Every working
+              feature is included.
+            </p>
+            <p className="mb-4 mt-3">{trialTerms(q.currency === "gbp" ? "gbp" : "usd")}</p>
+            <ButtonLink variant="volt" href={mine ? `/o/${mine.organisationId}/billing?plan=${q.plan ?? "starter"}` : `/signup?plan=starter&snapshot=${token}`}>
+              Start {plans.trialDays}-day free trial
+            </ButtonLink>
           </Card>
         )}
       </Stack>

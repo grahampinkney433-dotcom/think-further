@@ -2,6 +2,13 @@
 
 Alugence AI Visibility asks AI assistants the questions your customers ask, every day, and shows you how often they name you, link to you and recommend you. Then it shows what that brings in.
 
+## What is free
+
+- **The free check.** A one-off snapshot of one brand: three questions, no card. We ask for your email first and send you the result.
+- **The {{trial-days}}-day free trial.** Every working feature, with {{trial-prompts}} questions checked daily on ChatGPT, Gemini, Google AI Overviews and Google AI Mode, and once on Perplexity. It needs a card, and becomes the Starter plan at {{starter-price}} a month, plus any VAT or sales tax, unless you cancel first.
+
+[More about the trial, plans and cancelling](/docs/billing).
+
 ## The first ten minutes
 
 1. **Enter your website.** We read it and suggest your competitors and the questions to track.
@@ -12,7 +19,7 @@ The home page has a short list of what is left to set up. Each step ticks itself
 
 ## The first week
 
-- **Day 1 to 3.** Connect your shop, CRM or analytics under Settings, Connections. This is what turns mentions into orders and leads.
+- **Day 1 to 3.** Connect your shop or CRM under Settings, Connections, or upload a CSV. This is what turns mentions into orders and leads.
 - **Day 3 to 7.** Write down the facts about your business under Settings, Facts and voice. We compare what AI says with these.
 - **Day 7.** Look at Actions. By now there are enough answers to say what to fix first.
 

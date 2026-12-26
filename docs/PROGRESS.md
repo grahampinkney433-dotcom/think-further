@@ -137,3 +137,16 @@ What works, what does not, and the test results at each phase gate. Cost figures
 - The security review was my own. Have someone independent do one.
 
 **Found and fixed:** daily jobs would have run out of time at a few hundred customers; totals were rebuilt far too often; error reports could have held an email address; several screens had unlabelled parts for screen readers.
+
+## After launch build: email first, a clear trial and a backup provider
+
+**Works**
+- The free check asks for brand, website and email, shows the result, and emails it with a trial link that fills in the address.
+- A trial keeps the email first, then asks for a password, a brand and a card. The date and amount of the first payment show before the card.
+- A separate, empty consent box. Its wording and date are stored. Marketing cannot be sent to anyone who did not tick it.
+- Admin has a Leads page with source, brand, consent and trial status, and a CSV file.
+- One-click cancel and undo, a cancellation email and a failed-payment email.
+- Bright Data as a backup for the four daily engines, switched off. Margins are in `PROVIDER_TERMS.md`.
+- The four blocked features say "Coming soon" in the app, help pages and website.
+
+**Not proven yet:** Bright Data against a real account, and everything listed under Phase 7.

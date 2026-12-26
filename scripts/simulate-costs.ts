@@ -1,4 +1,4 @@
-import { plans } from "../src/lib/config";
+import { plans, providers } from "../src/lib/config";
 import { allEconomics, planEconomics } from "../src/lib/economics";
 
 const usd = (n: number) => `$${n.toFixed(2)}`;
@@ -22,6 +22,26 @@ for (const queue of ["standard", "live"] as const) {
   ]);
   console.table(Object.fromEntries(rows));
 }
+const backup = providers.brightdata;
+console.log("\nIf Bright Data had to replace DataForSEO for the four daily engines");
+console.table(
+  Object.fromEntries(
+    (["starter", "growth", "agency"] as const).map((id) => {
+      const pct = (perAnswer?: number) => `${((planEconomics(id, "standard", perAnswer).margin ?? 0) * 100).toFixed(1)}%`;
+      const worst = planEconomics(id, "standard", backup.pricePerAnswer);
+      return [
+        id,
+        {
+          "DataForSEO now": pct(),
+          [`pay as you go, $${(backup.pricePerAnswer * 1000).toFixed(2)} per 1,000`]: pct(backup.pricePerAnswer),
+          [`$${backup.committed.monthlyUsd} plan, $${(backup.committed.extraPerAnswer * 1000).toFixed(2)} per 1,000`]: pct(backup.committed.extraPerAnswer),
+          "worst case ex fees": usd(worst.worstCaseExclFees),
+          cap: usd(worst.capUsd),
+        },
+      ];
+    }),
+  ),
+);
 if (process.argv.includes("--check")) {
   const starter = planEconomics("starter");
   const errors: string[] = [];

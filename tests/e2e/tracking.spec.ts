@@ -7,19 +7,19 @@ test("a visitor's free check waits in their new account, and tracking shows firs
   await page.goto("/check?utm_source=test");
   await page.getByLabel("Brand name").fill("Fernbrook Coffee");
   await page.getByLabel("Website").fill(`${id}.example`);
+  await page.getByLabel("Work email").fill(`${id}@example.com`);
   await page.getByLabel("What do you sell?").fill("coffee subscriptions");
   await page.getByRole("button", { name: "Check my brand" }).click();
   await expect(page.getByText("Headline score")).toBeVisible({ timeout: 40_000 });
-  await expect(page.getByRole("heading", { name: "Every answer" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Who AI named instead" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Create account" }).click();
+  await expect(page.getByRole("heading", { name: "Every answer" })).toBeVisible();
+  await page.getByRole("link", { name: "Start 7-day free trial" }).click();
 
   await page.waitForURL(/\/signup/);
   const started = Date.now();
   await signUp(page, `${id}@example.com`, page.url().replace(/^https?:\/\/[^/]+/, ""));
   await createBrand(page, "Fernbrook Coffee", `${id}.example`);
   await expect(page.getByRole("heading", { name: "Every answer" })).toBeVisible();
-  await page.getByRole("link", { name: "Start free trial" }).click();
+  await page.getByRole("link", { name: "Start 7-day free trial" }).click();
   await startTrial(page);
   await page.goto("/start");
 

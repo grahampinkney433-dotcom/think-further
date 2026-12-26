@@ -37,7 +37,7 @@ const today = isoDay(),
 const f = { from: addDays(today, -28), to: yesterday };
 beforeAll(async () => {
   limits.firstSyncDays = 100;
-  mocks = await startMocks(4713, 4728);
+  mocks = await startMocks(4707, 4767);
   mockEnv(mocks.url);
 });
 afterAll(async () => {

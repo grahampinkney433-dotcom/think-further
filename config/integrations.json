@@ -1,6 +1,7 @@
 {
   "checkedOn": "2026-12-25",
   "note": "API versions we call. Read the provider's change log before raising one.",
+  "comingSoon": ["ga4", "gsc", "adobe", "google_ads", "wordpress", "shopify_blog", "webflow", "google_docs", "sso"],
   "googleAdsVersion": "v26",
   "shopifyVersion": "2026-10",
   "salesforceVersion": "v65.0",

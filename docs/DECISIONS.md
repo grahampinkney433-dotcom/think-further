@@ -96,3 +96,15 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 90 | The database tests also pass as a user with Supabase's limited rights | A full administrator hides permission faults | n/a |
 | 91 | The website's checker asks two assistants, drops the revenue estimate and asks for no email | The old figures could not be backed up, and people leave an email to see the full result | Yes |
 | 92 | The WordPress branch starts from `claude/think-further-website-at6y5o` | It is the default branch. The `main` branch in the README does not exist. Confirm in WP Pusher | Yes |
+| 93 | The free check asks for an email before any result. This replaces 91 | The owner's latest instruction. It overrides an earlier note to show the headline first | Yes |
+| 94 | Whoever holds a free check's secret link sees all of it | There is no free account to unlock it with, and the link is only given to the person who asked | Yes |
+| 95 | Every trial is a trial of Starter. Growth and Agency are paid from the first day | "It becomes Starter at $10" must be true for everyone | Yes |
+| 96 | Moving up a plan during a trial ends the trial and takes payment | One plain rule, and no trial of a bigger plan by the back door | Yes, in Stripe setup |
+| 97 | Cancelling is one click in the app, with a button to undo it | Faster than Stripe's page, and it cannot be hidden | Yes |
+| 98 | Dollars show first, pounds are one click away | Prices were set in dollars | Yes |
+| 99 | An empty marketing box later does not undo an earlier yes. Only the "stop" link does | Leaving a box empty is not an answer | Yes |
+| 100 | Emails from people who never became customers are deleted after 12 months, or 24 with consent | Keep personal data no longer than it is useful. For the lawyer to confirm | Yes, in `config/leads.json` |
+| 101 | The app sends no marketing itself. Any that is added must pass a consent check | Consent is enforced in code, not by memory | Yes |
+| 102 | An address never goes in a link. Sign-up links carry a signed reference | Links end up in logs and browser history | Yes |
+| 103 | Bright Data is built as a backup and switched off | See `PROVIDER_TERMS.md` | Yes |
+| 104 | The four blocked features say "Coming soon" inside the app too | The trial promises every working feature, so the app must not offer one nobody has proven | Yes, `EARLY_FEATURES` |

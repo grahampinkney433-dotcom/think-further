@@ -27,7 +27,7 @@ Rules inside the database decide who can read each row. They apply to the app, t
 ## Your controls
 
 - Roles for owners, admins, editors, viewers and clients.
-- Single sign-on for your company's email address.
+- Coming soon: single sign-on for your company's email address.
 - A record of who changed what.
 - Download or delete everything from Settings.
 

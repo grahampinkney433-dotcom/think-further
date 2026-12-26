@@ -12,13 +12,16 @@ The steps to get here are in [NEEDS_GRAHAM.md](NEEDS_GRAHAM.md). Do these on the
 
 Use a private window and an email address that is not a platform admin.
 
+- [ ] Run a free check. It refuses to start without an email, and the result arrives by email.
+- [ ] Follow the trial link in that email. Your address is already filled in, and the marketing box is empty.
+- [ ] Admin, Leads shows you, with the right source and consent.
 - [ ] Sign up. The confirmation email arrives in under a minute, not in spam.
 - [ ] Start the Starter trial with a card. The page shows the date and amount of the first payment first.
 - [ ] Go from sign-up to a first real answer in under 5 minutes.
 - [ ] Read five answers. Does the app find your brand where you can see it, and only there?
 - [ ] Next morning, daily tracking has run and Home shows it.
 - [ ] The Monday brief arrives.
-- [ ] Cancel online. The app shows the end date.
+- [ ] Cancel with one click. The app shows the end date and that nothing will be taken, and an email arrives.
 - [ ] Download everything, then delete the workspace.
 
 ## Money
@@ -37,7 +40,7 @@ Use a private window and an email address that is not a platform admin.
 ## Website
 
 - [ ] Only now, merge the WordPress pull request and follow the steps in it.
-- [ ] Run a free check on `alugence.ai`, sign up from the result, and find the full result waiting.
+- [ ] Run a free check on `alugence.ai`, open the full result, and start a trial from it.
 - [ ] Every "Start free trial" and "Log in" link opens the app.
 - [ ] Prices on `/ai-visibility/` match Stripe.
 

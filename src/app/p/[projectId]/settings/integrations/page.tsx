@@ -5,6 +5,7 @@ import { Badge, Card, Check, Field, Grid, Input, More, Notice, PageHeader, Selec
 import { db } from "@/lib/db";
 import { appUrl } from "@/lib/env";
 import { messageOf } from "@/lib/errors";
+import { comingSoon } from "@/lib/features";
 import { ago } from "@/lib/format";
 import { CONNECTORS, oauthReady } from "@/providers/integrations";
 import type { Account, Connector } from "@/providers/integrations/types";
@@ -85,7 +86,9 @@ export default async function Connections({ params, searchParams }: { params: Pr
                       title={c.name}
                       note={c.reads}
                       action={
-                        !row ? undefined : !row.account_id ? (
+                        !row && comingSoon(c.id) ? (
+                          <Badge>Coming soon</Badge>
+                        ) : !row ? undefined : !row.account_id ? (
                           <Badge tone="warn">Choose an account</Badge>
                         ) : row.status === "error" ? (
                           <Badge tone="bad">Needs attention</Badge>
@@ -157,6 +160,10 @@ export default async function Connections({ params, searchParams }: { params: Pr
                             </div>
                           )}
                         </Stack>
+                      ) : comingSoon(c.id) ? (
+                        <p className="text-muted">
+                          We are testing this connection before we offer it.{["ga4", "gsc", "adobe", "google_ads"].includes(c.id) ? " You can upload a file below instead." : ""}
+                        </p>
                       ) : !admin ? (
                         <p className="text-muted">Not connected.</p>
                       ) : c.fields ? (

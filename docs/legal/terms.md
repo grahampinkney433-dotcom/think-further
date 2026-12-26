@@ -16,8 +16,9 @@ AI answers change from one moment to the next. Our figures are samples, and we s
 
 ## 3. Trial, price and payment
 
-- The trial lasts {{trial-days}} days and needs a card. We show the date and amount of the first charge before you start, and email you before it is taken.
-- You can cancel at any time under Billing. Your plan then runs to the end of the period you have paid for.
+- The trial lasts {{trial-days}} days and needs a card. Each website and each card can have one. We show the date and amount of the first charge before you enter the card, and email you {{reminder-days}} days before it is taken.
+- When the trial ends it becomes the Starter plan, at {{starter-price}} a month, unless you cancel first.
+- You can cancel at any time under Plan and billing. A trial then runs to its end, and a paid plan to the end of the period you have paid for. After that you can still open your free snapshot, billing and settings, export your data and delete your account.
 - Prices leave out VAT and sales tax, which we add where the law requires.
 - Each plan has limits, shown on the billing page. Unused credits do not carry over.
 - If a payment fails, tracking pauses after {{pause-days}} days and the workspace becomes read-only after {{grace-days}}.

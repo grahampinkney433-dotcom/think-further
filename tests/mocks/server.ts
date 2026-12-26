@@ -1,6 +1,7 @@
 /** Stands in for every outside service during development and tests. Nothing here costs money or leaves the machine. */
 import { readFileSync } from "node:fs";
 import { createServer, request, type Server } from "node:http";
+import { handleBrightData } from "./brightdata";
 import { dfs, handleDataForSeo } from "./dataforseo";
 import { handleIntegrations } from "./integrations";
 import { handleLlm } from "./llm";
@@ -71,6 +72,7 @@ export async function startMocks(port = 4010, smtpPort = 2525): Promise<{ url: s
           return send(200, { object: "list", has_more: false, data: [{ url: "https://app.test/api/webhooks/stripe", status: "enabled", enabled_events: ["invoice.paid"] }] });
         if (url.pathname === "/turnstile/v0/siteverify") return send(200, { success: new URLSearchParams(body).get("response") !== "bad" && !body.includes('"bad"') });
         if (handleDataForSeo(req, res, url, body)) return;
+        if (handleBrightData(req, res, url, body)) return;
         if (handlePerplexity(req, res, url, body)) return;
         if (handleLlm(req, res, url, body)) return;
         if (handleIntegrations(req, res, url, body, self)) return;

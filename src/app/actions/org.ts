@@ -3,8 +3,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/form";
 import { act, num, str, strs } from "@/lib/action";
+import { UserError } from "@/lib/errors";
+import { comingSoon } from "@/lib/features";
 import { requireOrg } from "@/services/auth";
-import { deleteOrganisation, openPortal, startCheckout } from "@/services/billing";
+import { deleteOrganisation, openPortal, setLeaving, startCheckout } from "@/services/billing";
 import { projectContext } from "@/services/context";
 import { archiveProject, changeMember, createApiKey, createProject, invite, revokeApiKey, revokeInvite, updateOrganisation, updateSso } from "@/services/organisations";
 import { addEndpoint, removeEndpoint, testEndpoint } from "@/services/webhooks";
@@ -15,10 +17,18 @@ export async function checkout(orgId: string, _: FormState, f: FormData): Promis
     redirect(await startCheckout(ctx, { plan: str(f, "plan"), currency: str(f, "currency") === "gbp" ? "gbp" : "usd", interval: str(f, "interval") === "year" ? "year" : "month" }));
   });
 }
-export async function portal(orgId: string, flow: "cancel" | "update" | null, _: FormState, __: FormData): Promise<FormState> {
+export async function portal(orgId: string, flow: "update" | null, _: FormState, __: FormData): Promise<FormState> {
   return act(async () => {
     const { ctx } = await requireOrg(orgId);
     redirect(await openPortal(ctx, flow ?? undefined));
+  });
+}
+export async function leave(orgId: string, leaving: boolean, _: FormState, __: FormData): Promise<FormState> {
+  return act(async () => {
+    const { ctx } = await requireOrg(orgId);
+    await setLeaving(ctx, leaving);
+    revalidatePath(`/o/${orgId}/billing`);
+    return { ok: "" };
   });
 }
 export async function saveOrg(orgId: string, _: FormState, f: FormData): Promise<FormState> {
@@ -31,6 +41,7 @@ export async function saveOrg(orgId: string, _: FormState, f: FormData): Promise
 export async function saveSso(orgId: string, _: FormState, f: FormData): Promise<FormState> {
   return act(async () => {
     const { ctx } = await requireOrg(orgId);
+    if (comingSoon("sso")) throw new UserError("Single sign-on is coming soon.");
     await updateSso(ctx, { domain: str(f, "domain") || null, required: str(f, "required") === "1" });
   });
 }

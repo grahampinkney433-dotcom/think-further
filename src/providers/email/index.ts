@@ -3,7 +3,8 @@ import { endpoint } from "@/lib/endpoints";
 import { env, has, optional } from "@/lib/env";
 import { requestJson } from "@/lib/http";
 import { log } from "@/lib/log";
-import { type EmailInput, layout, toText } from "./layout";
+import { mayMarketTo, stopMarketingUrl } from "@/services/leads";
+import { type EmailInput, esc, layout, toText } from "./layout";
 
 export type Mail = {
   to: string;
@@ -15,10 +16,16 @@ export type Mail = {
   fromName?: string;
   replyTo?: string;
   attachments?: { filename: string; content: string }[];
+  /** Tips and offers. Refused unless this person ticked the box, and always carries a way to stop. */
+  marketing?: boolean;
 };
 
 /** Sends once per dedupe key. The log row is written first, so a retry after a crash cannot send twice. */
 export async function sendEmail(m: Mail): Promise<"sent" | "duplicate" | "not_sent" | "failed"> {
+  if (m.marketing) {
+    if (!(await mayMarketTo(m.to))) return "not_sent";
+    m = { ...m, content: { ...m.content, footer: `You get this because you asked for tips and offers from Alugence. <a href="${esc(stopMarketingUrl(m.to))}">Stop these emails</a>` } };
+  }
   const html = layout(m.content);
   const [row] = await db()`insert into email_log (organisation_id, dedupe_key, to_email, template, subject, html)
     values (${m.organisationId ?? null}, ${m.dedupeKey ?? null}, ${m.to}, ${m.template}, ${m.subject}, ${html})

@@ -26,7 +26,7 @@ import { addPrompt, makeTenant, makeUser, refresh, type Tenant } from "./helpers
 let mocks: Awaited<ReturnType<typeof startMocks>>;
 const today = isoDay();
 beforeAll(async () => {
-  mocks = await startMocks(4716, 4731);
+  mocks = await startMocks(4706, 4766);
   mockEnv(mocks.url);
 });
 afterAll(async () => {

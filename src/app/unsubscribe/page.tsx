@@ -9,7 +9,7 @@ export default async function Unsubscribe({ searchParams }: { searchParams: Prom
   const { t = "" } = await searchParams;
   return (
     <main id="main" className="mx-auto max-w-md px-4 py-24">
-      <Card title="Stop these emails?" note="You will be taken off this one report. Anything else you get from us stays the same.">
+      <Card title="Stop these emails?" note="This stops only the kind of email you came from. Anything else you get from us stays the same.">
         <ActionForm action={stopEmails.bind(null, String(t))}>
           <Submit>Yes, stop them</Submit>
         </ActionForm>

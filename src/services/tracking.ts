@@ -4,7 +4,7 @@ import { asService, db, json, lock, type Row } from "@/lib/db";
 import { notConnected, quotaReached, UserError } from "@/lib/errors";
 import { pool } from "@/lib/http";
 import { log } from "@/lib/log";
-import { type Answer, type AnswerRequest, engineReady, providerFor, type Queue, type Submitted } from "@/providers/answers";
+import { type Answer, type AnswerRequest, engineReady, providerById, providerFor, type Queue, type Submitted } from "@/providers/answers";
 import { analyseRuns, rollup, targetsOf } from "./analysis";
 import { assertCanTrack, type Ctx, systemContext, write } from "./context";
 import { alertOnce, refundCredits, spendCredits } from "./quota";
@@ -97,7 +97,7 @@ async function book(runs: RunRow[]): Promise<boolean> {
     organisation_id: r.organisation_id,
     project_id: r.project_id,
     feature: "tracking",
-    provider: engineInfo(r.engine).route,
+    provider: providerFor(r.engine)?.id ?? engineInfo(r.engine).route,
     engine: r.engine,
     kind: r.slot === "scheduled" ? "scheduled" : "extra",
     cost_usd: providerFor(r.engine)?.estimateCost(r.engine, r.queue) ?? 0,
@@ -141,13 +141,16 @@ export async function submitRuns(limit = 2000, only?: string[], forMs = 200_000)
   }
   const stopAt = Date.now() + forMs;
   const groups = new Map<string, RunRow[]>();
-  for (const r of claimed) groups.set(`${engineInfo(r.engine).route}|${r.queue}`, [...(groups.get(`${engineInfo(r.engine).route}|${r.queue}`) ?? []), r]);
+  for (const r of claimed) {
+    const key = `${providerFor(r.engine)?.id ?? engineInfo(r.engine).route}|${r.queue}`;
+    groups.set(key, [...(groups.get(key) ?? []), r]);
+  }
   await Promise.all(
     [...groups.values()].map(async (runs) => {
       const provider = providerFor(runs[0].engine);
       const byId = new Map(runs.map((r) => [r.id, r]));
       // Small batches, so finished answers are saved as they arrive.
-      const size = runs[0].queue === "live" || engineInfo(runs[0].engine).surface === "API" ? 12 : 500;
+      const size = runs[0].queue === "live" || engineInfo(runs[0].engine).surface === "API" ? 12 : provider?.id === "brightdata" ? 100 : 500;
       for (let i = 0; i < runs.length; i += size) {
         if (Date.now() > stopAt) return putBack(runs.slice(i));
         const batch = runs.slice(i, i + size);
@@ -190,7 +193,7 @@ export async function pollRuns(limit = 3000, forMs = 240_000): Promise<{ done: n
   await pool(runs, 25, async (run) => {
     if (Date.now() > stopAt) return void n.waiting++;
     try {
-      const p = await providerFor(run.engine)?.poll(run.engine, run.provider_task_id, requestOf(run));
+      const p = await (providerById(run.provider) ?? providerFor(run.engine))?.poll(run.engine, run.provider_task_id, requestOf(run));
       if (p?.state === "done") {
         saved.push(...(await saveAnswer(run, p.answer, false)));
         n.done++;

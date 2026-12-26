@@ -16,10 +16,11 @@ export default async function Onboarding({ searchParams }: { searchParams: Searc
   const demo = spaces.find((w) => w.is_demo)?.projects[0];
   return (
     <Simple>
-      <PageHeader eyebrow="Step 1 of 3" title="Which brand do you want to track?" intro="We find your competitors and suggest prompts next. The whole thing takes about three minutes." />
+      <PageHeader eyebrow="Step 3 of 4" title="Which brand do you want to track?" intro="Next you start your trial or plan. Then we find your competitors and suggest questions to track." />
       <Card>
         <ActionForm action={begin} className="space-y-4">
           <input type="hidden" name="plan" value={one(q.plan)} />
+          <input type="hidden" name="currency" value={one(q.currency)} />
           <input type="hidden" name="snapshot" value={one(q.snapshot)} />
           <Field label="Your website" name="domain" hint="Just the domain is fine, like example.com.">
             <Input name="domain" required defaultValue={snapshot?.domain ?? ""} autoComplete="url" />

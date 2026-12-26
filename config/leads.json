@@ -1,0 +1,6 @@
+{
+  "consentWording": "Email me tips, news and offers from Alugence. I can stop them at any time.",
+  "monthsWithoutConsent": 12,
+  "monthsWithConsent": 24,
+  "checksPerEmailPerDay": 3
+}

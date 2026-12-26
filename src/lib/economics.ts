@@ -19,13 +19,13 @@ export type PlanEconomics = {
   worstCaseExclFees: number;
 };
 
-/** Recomputes the unit-economics table from config. `queue: "live"` shows why scheduled runs must use the standard queue. */
-export function planEconomics(id: PlanId, queue: "standard" | "live" = "standard"): PlanEconomics {
+/** Recomputes the unit-economics table from config. `queue: "live"` shows why scheduled runs must use the standard queue. `backupPerAnswer` shows the same plan with Bright Data in place of DataForSEO. */
+export function planEconomics(id: PlanId, queue: "standard" | "live" = "standard", backupPerAnswer?: number): PlanEconomics {
   const p = plan(id);
   const days = p.days ?? 30;
   const coreAnswers = p.prompts * CORE_ENGINES.length * days;
   const prices = providers.dataforseo.prices as unknown as Record<string, { standard: number; live: number }>;
-  const coreCost = CORE_ENGINES.reduce((sum, e) => sum + p.prompts * days * prices[e.id][queue], 0);
+  const coreCost = CORE_ENGINES.reduce((sum, e) => sum + p.prompts * days * (backupPerAnswer ?? prices[e.id][queue]), 0);
   const perplexityAnswers = p.prompts * p.perplexityPerMonth;
   const perplexityCost = perplexityAnswers * providers.perplexity.budgetPerAnswer;
   const analysisCost = (coreAnswers + perplexityAnswers) * providers.analysis.budgetPerAnswer;

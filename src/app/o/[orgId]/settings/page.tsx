@@ -3,6 +3,7 @@ import { editEndpoint, newApiKey, newEndpoint, removeApiKey, removeOrg, saveOrg,
 import { ActionForm, Submit } from "@/components/form";
 import { Badge, ButtonLink, Card, Check, Field, Input, PageHeader, Select, Stack, Table, Td, TextLink } from "@/components/ui";
 import { canRead } from "@/lib/access";
+import { comingSoon } from "@/lib/features";
 import { ago, date } from "@/lib/format";
 import { requireOrg, workspacesOf } from "@/services/auth";
 import { apiKeys } from "@/services/organisations";
@@ -126,19 +127,25 @@ export default async function Settings({ params }: { params: Promise<{ orgId: st
             </ActionForm>
           </Card>
         )}
-        <Card title="Single sign-on" note="Let your team sign in with your company's identity provider, using SAML.">
-          <ActionForm action={saveSso.bind(null, orgId)} className="space-y-3">
-            <Field
-              label="Company email domain"
-              name="domain"
-              hint="You must have verified this domain first. After saving, email us your identity provider's metadata link and we will finish the connection."
-            >
-              <Input name="domain" defaultValue={o.sso_domain ?? ""} placeholder="yourcompany.com" />
-            </Field>
-            <Check name="required" defaultChecked={o.sso_required} label="Require it for everyone except owners" />
-            <Submit variant="secondary">Save</Submit>
-          </ActionForm>
-        </Card>
+        {comingSoon("sso") ? (
+          <Card title="Single sign-on" note="Let your team sign in with your company's identity provider." action={<Badge>Coming soon</Badge>}>
+            <p className="text-muted">We are testing this before we offer it.</p>
+          </Card>
+        ) : (
+          <Card title="Single sign-on" note="Let your team sign in with your company's identity provider, using SAML.">
+            <ActionForm action={saveSso.bind(null, orgId)} className="space-y-3">
+              <Field
+                label="Company email domain"
+                name="domain"
+                hint="You must have verified this domain first. After saving, email us your identity provider's metadata link and we will finish the connection."
+              >
+                <Input name="domain" defaultValue={o.sso_domain ?? ""} placeholder="yourcompany.com" />
+              </Field>
+              <Check name="required" defaultChecked={o.sso_required} label="Require it for everyone except owners" />
+              <Submit variant="secondary">Save</Submit>
+            </ActionForm>
+          </Card>
+        )}
         <Card title="Your data">
           <p className="mb-4 text-muted">Download everything we hold for this workspace as a set of files. It works even without a live plan.</p>
           <ButtonLink variant="secondary" href={`/api/export/workspace?org=${orgId}`} prefetch={false}>

@@ -30,6 +30,28 @@
       }
     }
   },
+  "brightdata": {
+    "enabled": false,
+    "checkedOn": "2026-12-26",
+    "baseUrl": "https://api.brightdata.com",
+    "datasets": {
+      "chatgpt": "gd_m7aof0k82r803d5bjm",
+      "gemini": "gd_mbz66arm2mf9cu856y",
+      "ai_mode": "gd_mcswdt6z2elth3zqr2"
+    },
+    "pages": {
+      "chatgpt": "https://chatgpt.com/",
+      "gemini": "https://gemini.google.com/",
+      "ai_mode": "https://google.com/aimode"
+    },
+    "atOnce": 25,
+    "pricePerAnswer": 0.0015,
+    "committed": {
+      "monthlyUsd": 499,
+      "answersIncluded": 384000,
+      "extraPerAnswer": 0.0013
+    }
+  },
   "perplexity": {
     "baseUrl": "https://api.perplexity.ai",
     "effort": "low",
@@ -58,6 +80,7 @@
   },
   "rawRedistribution": {
     "dataforseo": false,
+    "brightdata": false,
     "perplexity": false,
     "claude": false,
     "grok": false

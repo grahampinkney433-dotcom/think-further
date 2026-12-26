@@ -25,7 +25,7 @@ let mocks: Awaited<ReturnType<typeof startMocks>>;
 const today = new Date().toISOString().slice(0, 10);
 const f = lastDays(28);
 beforeAll(async () => {
-  mocks = await startMocks(4712, 4727);
+  mocks = await startMocks(4708, 4768);
   mockEnv(mocks.url);
 });
 afterAll(async () => {
@@ -180,9 +180,9 @@ describe("setting up", () => {
 });
 
 describe("free check", () => {
-  const input = { brand: WORLD.brand.name, domain: WORLD.brand.domain, sells: "coffee beans", ip: "198.51.100.7", source: "app" as const };
-  it("shows strangers the headline only, and links to one workspace", async () => {
-    const token = await startSnapshot(input);
+  const input = { email: "visitor@example.com", brand: WORLD.brand.name, domain: WORLD.brand.domain, sells: "coffee beans", ip: "198.51.100.7", source: "app" as const };
+  it("keeps the short version short, and links to one workspace", async () => {
+    const { token } = await startSnapshot(input);
     const row = await snapshotByToken(token);
     await runSnapshot(row?.id);
     const pub = await publicSnapshot(token);
@@ -193,7 +193,7 @@ describe("free check", () => {
     expect(await claimSnapshot(token, a.orgId)).toBe(true);
     expect(await claimSnapshot(token, b.orgId)).toBe(false);
     const calls = dfs.posts.length;
-    const again = await snapshotByToken(await startSnapshot(input));
+    const again = await snapshotByToken((await startSnapshot(input)).token);
     await runSnapshot(again?.id);
     expect(dfs.posts.length).toBe(calls); // the same question is not bought twice in a day
   });
@@ -206,7 +206,7 @@ describe("free check", () => {
   it("lets the website start one with its own key and nothing else", async () => {
     process.env.SNAPSHOT_API_KEY = "test-snapshot-key";
     const post = (auth: string, body: unknown) => snapshotApi(new Request("http://x/api/v1/snapshots", { method: "POST", headers: { authorization: auth }, body: JSON.stringify(body) }));
-    const body = { brand: input.brand, domain: input.domain, sells: input.sells, turnstile_token: "ok", visitor_ip: "198.51.100.20" };
+    const body = { email: "web@example.com", brand: input.brand, domain: input.domain, sells: input.sells, turnstile_token: "ok", visitor_ip: "198.51.100.20" };
     expect((await post("Bearer wrong", body)).status).toBe(401);
     expect((await post("Bearer test-snapshot-key", { brand: "x" })).status).toBe(400);
     const ok = await post("Bearer test-snapshot-key", body);

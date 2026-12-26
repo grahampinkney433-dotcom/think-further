@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { plans } from "./config";
+import { leads, plan, plans } from "./config";
 import { optional } from "./env";
 
 export const LEGAL = [
@@ -18,7 +18,12 @@ const FILL: Record<string, () => string> = {
   ico: () => optional("ICO_NUMBER") ?? "[registration number]",
   email: () => optional("SUPPORT_EMAIL") ?? "[contact email]",
   "trial-days": () => String(plans.trialDays),
+  "trial-prompts": () => String(plan("trial").prompts),
+  "starter-price": () => `$${plan("starter").priceUsd}`,
+  "reminder-days": () => String(plans.trialReminderDaysBefore),
   "pause-days": () => String(plans.graceTrackingDays),
+  "lead-months": () => String(leads.monthsWithoutConsent),
+  "lead-months-yes": () => String(leads.monthsWithConsent),
   "grace-days": () => String(plans.graceDays),
   "delete-days": () => String(plans.retentionDaysAfterCancel),
 };

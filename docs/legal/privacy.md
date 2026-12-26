@@ -13,8 +13,12 @@ Data about **your** customers is different. We handle it only on your instructio
 | Billing details: company, address, tax number, plan and payment status. Stripe holds the card, not us | To take payment and keep accounts | Contract and legal duty |
 | Emails we send you and whether they were delivered | To know that receipts and reminders arrived | Our interest in running the service |
 | Network address, for a short time | To limit abuse of the free check, sign-in and the API | Our interest in security |
-| The website and brand you enter in the free check | To give you the result | Our interest in answering your request |
+| The email, website and brand you enter in the free check | To show and email you the result, and to see which checks lead to a trial | Our interest in answering your request and running the business |
+| The email you enter when you start a trial, even if you stop before the card | To let you pick up where you left off, and to see where people stop | Steps you asked for before a contract, and our interest in improving sign-up |
+| Whether you ticked the box for tips and offers, the words beside it and the date | To send marketing only to people who asked, and to prove it | Consent, which you can withdraw at any time |
 | Error reports, without names, emails or cookies | To fix faults | Our interest in running the service |
+
+We send tips and offers only if you ticked the box. Every one has a link that stops them at once. Leaving the box empty changes nothing else.
 
 We do not sell personal data. We do not use advertising trackers in the app. We do not make decisions about you by automated means that have legal effects.
 
@@ -37,6 +41,7 @@ Some are outside the UK. Where they are, we rely on UK adequacy rules or on stan
 | Invoices and tax records | Six years, as the law requires |
 | Email records | 400 days |
 | Free checks | 90 days |
+| Email addresses from the free check or an unfinished trial | {{lead-months}} months after we last heard from you, or {{lead-months-yes}} if you asked for tips and offers |
 | Network addresses used to limit abuse | Two days |
 | Backups | Up to 30 days after deletion |
 

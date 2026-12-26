@@ -8,6 +8,7 @@ import { Badge, ButtonLink, Card, Check, EmptyState, EvidenceTag, Field, Grid, I
 import { SavedViews } from "@/components/views";
 import { CHANNELS, ENGINE_LABELS, type Span } from "@/lib/attribution";
 import { ENGINES, engineName, integrations } from "@/lib/config";
+import { comingSoon } from "@/lib/features";
 import { money, number, percent, plural, shortDate } from "@/lib/format";
 import type { Rate } from "@/lib/metrics";
 import { requireProject } from "@/services/auth";
@@ -63,7 +64,7 @@ async function Overview({ ctx, f, base, by, kind }: { ctx: Ctx; f: Filter; base:
   if (nothing)
     return (
       <EmptyState title="Connect your sales data" action={<ButtonLink href={`${base}/settings/integrations`}>Connect a tool</ButtonLink>}>
-        Link your shop, your CRM or Google Analytics and this page shows how many orders and leads came from AI assistants. No tools? Upload a CSV file.
+        Link your shop{comingSoon("ga4") ? " or your CRM" : ", your CRM or Google Analytics"} and this page shows how many orders and leads came from AI assistants. No tools? Upload a CSV file.
       </EmptyState>
     );
   const rows = now.orders.total.n || now.leads.total.n ? await cut(ctx, f, by, kind, 25) : [];
@@ -233,7 +234,8 @@ async function Overview({ ctx, f, base, by, kind }: { ctx: Ctx; f: Filter; base:
 
 async function QualityView({ ctx, f }: { ctx: Ctx; f: Filter }) {
   const [rows, s] = await Promise.all([quality(ctx, f), settings(ctx)]);
-  if (!rows.length) return <EmptyState title="No data in these dates">Connect a shop, a CRM or Google Analytics first.</EmptyState>;
+  if (!rows.length)
+    return <EmptyState title="No data in these dates">{comingSoon("ga4") ? "Connect a shop or a CRM, or upload a file, first." : "Connect a shop, a CRM or Google Analytics first."}</EmptyState>;
   const m = (v: number | null) => (v === null ? "No data" : money(v, s.currency));
   const ai = rows.find((r) => r.channel === "ai");
   return (
@@ -377,6 +379,12 @@ const PAID: Record<PaidGroup, { title: string; note: string }> = {
 };
 async function PaidView({ ctx, f, base, canWrite }: { ctx: Ctx; f: Filter; base: string; canWrite: boolean }) {
   const p = await paidAndAi(ctx, f);
+  if (!p.rows.length && comingSoon("google_ads"))
+    return (
+      <EmptyState title="Google Ads is coming soon" action={<ButtonLink href={`${base}/settings/integrations`}>Upload a file</ButtonLink>}>
+        For now, upload your search terms report from Google Ads as a CSV file. This page then shows where you pay for clicks that AI assistants already bring you.
+      </EmptyState>
+    );
   if (!p.rows.length)
     return (
       <EmptyState title="Connect Google Ads" action={<ButtonLink href={`${base}/settings/integrations#google_ads`}>Connect Google Ads</ButtonLink>}>

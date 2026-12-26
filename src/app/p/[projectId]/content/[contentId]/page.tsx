@@ -5,6 +5,7 @@ import { link } from "@/components/data";
 import { Editor } from "@/components/editor";
 import { ActionForm, Copy, Submit } from "@/components/form";
 import { Badge, Card, Field, Input, More, Notice, PageHeader, Select, Stack, TextLink } from "@/components/ui";
+import { comingSoon } from "@/lib/features";
 import { ago, dateTime } from "@/lib/format";
 import { splitTitle, toHtml } from "@/lib/markdown";
 import { requireProject } from "@/services/auth";
@@ -115,7 +116,13 @@ export default async function EditContent({ params }: { params: Promise<{ projec
                   </ActionForm>
                 ) : (
                   <p className="text-muted">
-                    <TextLink href={`/p/${projectId}/settings/integrations#wordpress`}>Connect WordPress, Shopify, Webflow or Google Docs</TextLink>, or copy the text below.
+                    {comingSoon("wordpress") ? (
+                      "Sending drafts to WordPress, Shopify, Webflow and Google Docs is coming soon. For now, copy the text below."
+                    ) : (
+                      <>
+                        <TextLink href={`/p/${projectId}/settings/integrations#wordpress`}>Connect WordPress, Shopify, Webflow or Google Docs</TextLink>, or copy the text below.
+                      </>
+                    )}
                   </p>
                 )}
                 {c.published.length > 0 && (

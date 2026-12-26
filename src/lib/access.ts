@@ -48,7 +48,11 @@ export function accessFor(sub: SubscriptionState | null, now = Date.now(), isDem
     case "unpaid":
       return make("read_only", paidPlan, "Your account is read-only because your last payment failed. Update your card to restore it.");
     case "canceled":
-      return make("locked", paidPlan, "Your subscription has ended. You can restart it, or export your data.");
+      return make(
+        "locked",
+        paidPlan,
+        "Your trial or plan has ended. Choose a plan to pick up where you left off. You can still open your free snapshot, billing and settings, download your data, or delete your account.",
+      );
     default:
       return make("locked", "trial", "Start your free trial to use the app.");
   }

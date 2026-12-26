@@ -633,7 +633,7 @@ function tf_spec_pages() {
 		'/tools/' => array(
 			'h1'       => 'Free tools: measure your AI opportunity',
 			'title'    => 'Free AI Tools | Alugence',
-			'meta'     => 'Free tools from Alugence: estimate your AI ROI and readiness, and check your brand\'s visibility across ChatGPT, Gemini and Perplexity.',
+			'meta'     => 'Free tools from Alugence: estimate your AI ROI and readiness, and check whether ChatGPT and Google AI Mode name your brand.',
 			'kw'       => 'ai roi calculator, ai readiness audit, ai visibility checker',
 			'template' => 'tools',
 			'arm'      => 'Shared',
@@ -653,16 +653,40 @@ function tf_spec_pages() {
 			'schema'   => 'WebApplication',
 		),
 		'/tools/ai-visibility-checker/' => array(
-			'h1'       => 'Brand AI Visibility Checker',
+			'h1'       => 'Free AI visibility checker',
 			'title'    => 'AI Visibility Checker | Check Your Brand in AI',
-			'meta'     => 'Free tool: check how visible your brand is across ChatGPT, Claude, Perplexity and Gemini. Citations, mentions, share of voice, sentiment and a score.',
-			'kw'       => 'ai visibility checker, brand in chatgpt, ai search visibility, share of voice ai',
+			'meta'     => 'Free AI visibility checker. See how often ChatGPT and Google AI Mode name your brand when customers ask what to buy. No account needed.',
+			'kw'       => 'ai visibility checker, brand in chatgpt, ai search visibility',
 			'template' => 'ai-visibility-checker',
 			'arm'      => 'A2',
 			'parent'   => '/tools/',
 			'nav'      => 'hub',
 			'priority' => 'P1',
 			'schema'   => 'WebApplication',
+		),
+
+		/* ---------------- AI Visibility software (app.alugence.ai) ---------------- */
+
+		'/ai-visibility/' => array(
+			'h1'       => 'AI Visibility software',
+			'title'    => 'AI Visibility Software: Track Your Brand | Alugence',
+			'meta'     => 'See whether ChatGPT, Gemini and Google AI name your brand, who they name instead, and what to fix. Checked daily, from £8 a month. 7-day free trial.',
+			'kw'       => 'ai visibility software, ai visibility tracker, track brand in chatgpt',
+			'template' => 'ai-visibility',
+			'arm'      => 'A2',
+			'nav'      => 'hub',
+			'priority' => 'P1',
+			'schema'   => 'SoftwareApplication',
+		),
+		'/bot/' => array(
+			'h1'       => 'About AlugenceBot',
+			'title'    => 'About AlugenceBot, Our Web Crawler | Alugence',
+			'meta'     => 'What the AlugenceBot crawler reads, why, how to recognise it and how to block it.',
+			'kw'       => '',
+			'template' => 'bot',
+			'arm'      => 'Shared',
+			'nav'      => 'none',
+			'priority' => 'P3',
 		),
 
 		/* ---------------- Legal (Tab 2) ---------------- */

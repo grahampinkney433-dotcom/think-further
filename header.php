@@ -36,6 +36,7 @@
 			);
 			?>
 			<div class="site-nav__cta">
+				<a class="site-nav__login" href="<?php echo esc_url( tf_app_url( '/login' ) ); ?>"><?php esc_html_e( 'Log in', 'thinkfurther' ); ?></a>
 				<a class="btn btn--solid" href="<?php echo esc_url( tf_cta_url() ); ?>"><?php echo esc_html( tf_option( 'tf_hero_cta' ) ); ?></a>
 			</div>
 		</nav>

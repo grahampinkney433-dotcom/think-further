@@ -127,7 +127,7 @@ function tf_nav_structure() {
 		array(
 			'label'    => __( 'AI Search', 'thinkfurther' ),
 			'path'     => '/ai-search/',
-			'children' => $dropdown( '/ai-search/' ),
+			'children' => $dropdown( '/ai-search/' ) + array( '/ai-visibility/' => __( 'AI Visibility software', 'thinkfurther' ) ),
 		),
 		array(
 			'label'    => __( 'Industries', 'thinkfurther' ),
@@ -153,6 +153,7 @@ function tf_nav_structure() {
 				'/glossary/'               => __( 'Glossary', 'thinkfurther' ),
 				'/tools/'                  => __( 'Free tools', 'thinkfurther' ),
 				'/tools/ai-roi-calculator/' => __( 'AI ROI calculator', 'thinkfurther' ),
+				'/tools/ai-visibility-checker/' => __( 'AI visibility checker', 'thinkfurther' ),
 			),
 		),
 		array(
@@ -197,7 +198,7 @@ function tf_body_classes( $classes ) {
 		$classes[] = 'tf-home';
 	}
 	// Two-arm brand cue: AI-search content picks up Beam.
-	if ( is_page_template( 'page-templates/ai-search.php' ) ) {
+	if ( is_page_template( array( 'page-templates/ai-search.php', 'page-templates/ai-visibility.php', 'page-templates/ai-visibility-checker.php' ) ) ) {
 		$classes[] = 'tf-arm-search';
 	}
 	return $classes;

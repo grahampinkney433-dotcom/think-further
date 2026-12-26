@@ -63,6 +63,18 @@ $tf_pricing = tf_spec_pricing();
 	</section>
 <?php endforeach; ?>
 
+<section class="section section--tight" aria-label="<?php esc_attr_e( 'AI Visibility software', 'thinkfurther' ); ?>">
+	<div class="container">
+		<div class="app-callout">
+			<div>
+				<h2 class="app-callout__title"><?php esc_html_e( 'Prefer to do it yourself?', 'thinkfurther' ); ?></h2>
+				<p><?php esc_html_e( 'The prices on this page are for our consultants. Our AI Visibility software tracks what AI says about your brand every day, from £8 ($10) a month.', 'thinkfurther' ); ?></p>
+			</div>
+			<a class="btn btn--solid" href="<?php echo esc_url( home_url( '/ai-visibility/#plans' ) ); ?>"><?php esc_html_e( 'See software plans', 'thinkfurther' ); ?></a>
+		</div>
+	</div>
+</section>
+
 <section class="section section--tight" aria-label="<?php esc_attr_e( 'Tier comparison', 'thinkfurther' ); ?>">
 	<div class="container">
 		<div class="section-head">

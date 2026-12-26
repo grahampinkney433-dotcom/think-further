@@ -47,6 +47,7 @@
 					<li><a href="<?php echo esc_url( home_url( '/ai-consultancy/ai-automation/' ) ); ?>"><?php esc_html_e( 'AI automation & agents', 'thinkfurther' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/ai-search/generative-engine-optimisation/' ) ); ?>"><?php esc_html_e( 'Generative engine optimisation', 'thinkfurther' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/ai-search/answer-engine-optimisation/' ) ); ?>"><?php esc_html_e( 'Answer engine optimisation', 'thinkfurther' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/ai-visibility/' ) ); ?>"><?php esc_html_e( 'AI Visibility software', 'thinkfurther' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/ai-consultancy/london/' ) ); ?>"><?php esc_html_e( 'AI consultancy London', 'thinkfurther' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/ai-search/ai-seo-london/' ) ); ?>"><?php esc_html_e( 'AI SEO consultancy London', 'thinkfurther' ); ?></a></li>
 				</ul>

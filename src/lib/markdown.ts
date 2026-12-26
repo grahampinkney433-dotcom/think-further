@@ -15,3 +15,6 @@ export const splitTitle = (markdown: string, fallback: string): { title: string;
   const m = markdown.trimStart().match(/^#\s+(.+?)\s*\n+/);
   return m ? { title: m[1].replace(/[*_`]/g, ""), body: markdown.trimStart().slice(m[0].length) } : { title: fallback, body: markdown };
 };
+/** For our own pages: a wide table scrolls inside its own box on a phone, and the keyboard can reach it. */
+export const docHtml = (markdown: string): string =>
+  toHtml(markdown).replaceAll("<table>", '<div class="doc-table" role="group" aria-label="Table" tabindex="0"><table>').replaceAll("</table>", "</table></div>");

@@ -188,6 +188,13 @@
     background: none;
     padding: 0;
   }
+  .doc-table {
+    overflow-x: auto;
+    margin: 0 0 1em;
+  }
+  .doc-table table {
+    margin: 0;
+  }
   .prose-doc td,
   .prose-doc th {
     @apply border border-line px-3 py-2 text-left align-top;

@@ -1,0 +1,13 @@
+{
+  "jobs": {
+    "schedule": { "name": "Planning daily checks", "lateAfterMinutes": 150 },
+    "submit": { "name": "Sending checks", "lateAfterMinutes": 30 },
+    "poll": { "name": "Collecting answers", "lateAfterMinutes": 30 },
+    "judge": { "name": "Reading answers", "lateAfterMinutes": 60 },
+    "reports": { "name": "Sending reports", "lateAfterMinutes": 1560 },
+    "housekeeping": { "name": "Daily tidy-up", "lateAfterMinutes": 1560 }
+  },
+  "engine": { "windowHours": 24, "minChecks": 20, "failureRate": 0.2, "waitingHours": 6 },
+  "projectsPerJob": 5,
+  "spendWarning": 0.8
+}

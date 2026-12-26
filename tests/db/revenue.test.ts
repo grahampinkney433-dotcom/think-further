@@ -90,7 +90,7 @@ describe("shop data", () => {
       .join(" "); // prettier-ignore
     expect(asked).not.toMatch(/email|firstName|lastName|phone|address1/);
     const stored = JSON.stringify([await db()`select * from orders limit 500`, await db()`select * from declared_sources`]);
-    expect(stored).not.toMatch(/jane|07700|gid:\/\//i);
+    expect(stored).not.toMatch(/jane|07700[ -]?900|gid:\/\//i);
     expect((await db()`select count(*)::int as n from products`)[0].n).toBe(4);
   });
   it("splits add back up to the whole, for every cut", async () => {

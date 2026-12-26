@@ -219,8 +219,8 @@ export async function sendNow(ctx: Ctx, id: string): Promise<string> {
 }
 
 /** Runs every morning. A report goes out once for each finished week or month, even if a day was missed. */
-export async function sendDue(today = isoDay()): Promise<{ reports: number; briefs: number; failed: number }> {
-  const live = await liveProjects();
+export async function sendDue(today = isoDay(), only?: string[]): Promise<{ reports: number; briefs: number; failed: number }> {
+  const live = only ?? (await liveProjects());
   const list =
     await db()`select r.*, r.last_sent_for::text as last_sent_for from reports r where r.enabled and r.cadence <> 'manual' and cardinality(r.recipients) > 0 and r.project_id = any(${live}::uuid[])`;
   const out = { reports: 0, briefs: 0, failed: 0 };

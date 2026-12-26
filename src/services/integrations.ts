@@ -175,9 +175,9 @@ export async function syncOne(id: string): Promise<{ ok: boolean; error?: string
 }
 /** Postgres plans badly for a table that has just been filled. Without this the first report after a big import can take seconds. */
 const freshStats = () => db()`analyze orders, leads, touches, declared_sources, referral_daily, search_daily`;
-export async function syncAll(): Promise<{ ok: number; failed: number }> {
+export async function syncAll(only?: string[]): Promise<{ ok: number; failed: number }> {
   const { liveProjects } = await import("./tracking");
-  const projects = await liveProjects();
+  const projects = only ?? (await liveProjects());
   const rows = projects.length
     ? await db()`select id from integrations where project_id = any(${projects}::uuid[]) and status <> 'disconnected' and account_id is not null order by last_sync_at nulls first`
     : [];

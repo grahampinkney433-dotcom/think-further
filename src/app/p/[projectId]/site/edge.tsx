@@ -66,7 +66,10 @@ export async function Edge({ ctx, can, base, q }: { ctx: Ctx; can: boolean; base
             ))}
           </div>
           <More summary="See the code">
-            <pre className="max-h-96 overflow-auto rounded-control bg-sunk p-3 text-xs">{open.agent_html}</pre>
+            {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable box must be reachable by keyboard */}
+            <pre tabIndex={0} className="max-h-96 overflow-auto rounded-control bg-sunk p-3 text-xs">
+              {open.agent_html}
+            </pre>
           </More>
         </Card>
       )}

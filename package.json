@@ -21,6 +21,9 @@
     "db:reset": "tsx scripts/migrate.ts --reset",
     "db:seed-demo": "tsx scripts/seed-demo.ts",
     "jobs": "tsx scripts/run-job.ts",
+    "restore-test": "tsx scripts/restore-test.ts",
+    "load-test": "tsx scripts/load-test.ts",
+    "launch-check": "tsx scripts/launch-check.ts",
     "simulate-costs": "tsx scripts/simulate-costs.ts",
     "parity": "tsx scripts/check-parity.ts",
     "build:extension": "tsx scripts/build-extension.ts",
@@ -51,6 +54,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@fontsource/ibm-plex-sans": "^6.0.0",

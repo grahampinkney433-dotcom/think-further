@@ -1,5 +1,6 @@
 {
   "checkedOn": "2026-12-25",
+  "judgeAtOnce": 24,
   "tiers": {
     "small": { "provider": "anthropic", "modelEnv": "LLM_SMALL_MODEL", "inputPerMTok": 0.1, "outputPerMTok": 0.5, "effort": "low", "maxTokens": 2000 },
     "strong": { "provider": "anthropic", "modelEnv": "LLM_STRONG_MODEL", "inputPerMTok": 2, "outputPerMTok": 10, "effort": "medium", "maxTokens": 12000 }

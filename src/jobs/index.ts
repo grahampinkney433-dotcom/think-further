@@ -1,15 +1,17 @@
+import { monitoring } from "@/lib/config";
 import { db, json } from "@/lib/db";
 import { addDays, isoDay } from "@/lib/format";
 import { log } from "@/lib/log";
 import { checkClaims } from "@/services/accuracy";
 import { checkAll } from "@/services/alerts";
-import { judgeAnswers, noteModelChanges, reanalyse } from "@/services/analysis";
+import { judgeAnswers, noteModelChanges, reanalyse, rollup } from "@/services/analysis";
 import { buildBenchmarks } from "@/services/benchmarks";
 import { sendTrialReminders } from "@/services/billing";
 import { findNewCompetitors } from "@/services/brands";
 import { systemContext } from "@/services/context";
 import { recheckEdge } from "@/services/edge";
-import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
+import { watchPlatform } from "@/services/health";
+import { applyRetention, noteCostCaps, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
 import { syncAll, syncOne, updateRates } from "@/services/integrations";
 import { measureAll, measureChange } from "@/services/lift";
 import { refreshAll } from "@/services/recommend";
@@ -20,12 +22,32 @@ import { accessCheck, runCrawl, weeklyCrawls } from "@/services/site";
 import { runSnapshot } from "@/services/snapshots";
 import { firstLook, liveProjects, pollRuns, scheduleRuns, submitRuns } from "@/services/tracking";
 import { dueWorkflows, runWorkflow } from "@/services/workflows";
-import type { JobName } from "./queue";
+import { enqueueMany, type JobName, spreads } from "./queue";
 
 export type Payload = Record<string, any>;
 export type Job = { cron?: string; description: string; concurrency?: number; run: (p: Payload) => Promise<unknown> };
 
 /** Every handler can run twice without harm. */
+async function recount(day: string): Promise<number> {
+  const ids = await liveProjects();
+  await rollup(ids.map((project) => ({ project, day })));
+  return ids.length;
+}
+/** Daily work for every live project. On Inngest it is cut into small jobs, because one call may not run for more than five minutes. */
+async function perProject(name: JobName, p: Payload, work: (projects: string[]) => Promise<unknown>): Promise<unknown> {
+  if (p.projectId) return work([p.projectId]);
+  if (p.projectIds) return work(p.projectIds);
+  const ids = await liveProjects();
+  if (!spreads()) return work(ids);
+  const { projectsPerJob: size } = monitoring;
+  return {
+    queued: await enqueueMany(
+      name,
+      Array.from({ length: Math.ceil(ids.length / size) }, (_, i) => ({ ...p, projectIds: ids.slice(i * size, (i + 1) * size) })),
+    ),
+  };
+}
+
 export const JOBS: Partial<Record<JobName, Job>> = {
   schedule: { cron: "4 * * * *", concurrency: 1, description: "Creates today's checks for every live workspace", run: async (p) => ({ made: await scheduleRuns(p.day ?? isoDay(), p.projectId) }) },
   submit: { cron: "*/5 * * * *", concurrency: 1, description: "Sends waiting checks to the standard queue", run: () => submitRuns() },
@@ -67,29 +89,38 @@ export const JOBS: Partial<Record<JobName, Job>> = {
   },
   competitors: {
     cron: "23 5 * * 1",
-    concurrency: 1,
+    concurrency: 5,
     description: "Suggests competitors that keep appearing in answers",
-    run: async (p) => {
-      const projects = p.projectId ? [p.projectId] : await liveProjects();
-      let made = 0;
-      for (const id of projects) made += await findNewCompetitors(id);
-      return { suggested: made };
-    },
+    run: (p) =>
+      perProject("competitors", p, async (projects) => {
+        let made = 0;
+        for (const id of projects) made += await findNewCompetitors(id);
+        return { suggested: made };
+      }),
   },
   sync: {
     cron: "41 4 * * *",
-    concurrency: 2,
+    concurrency: 5,
     description: "Brings in visits, orders, leads and exchange rates",
     run: async (p) => {
-      if (!p.integrationId) await updateRates().catch((e) => log("error", "rates.failed", { reason: (e as Error).message }));
-      const done = p.integrationId ? await syncOne(p.integrationId) : await syncAll();
-      const projects = p.integrationId ? (await db()`select project_id as id from integrations where id = ${p.integrationId}`).map((r) => r.id as string) : await liveProjects();
-      for (const id of projects) {
-        const ctx = await systemContext(id);
-        await refreshSegments(ctx);
-        await questionsFromSearch(ctx);
+      const after = async (projects: string[]) => {
+        for (const id of projects) {
+          const ctx = await systemContext(id);
+          await refreshSegments(ctx);
+          await questionsFromSearch(ctx);
+        }
+      };
+      if (p.integrationId) {
+        const done = await syncOne(p.integrationId);
+        await after((await db()`select project_id as id from integrations where id = ${p.integrationId}`).map((r) => r.id as string));
+        return done;
       }
-      return done;
+      if (!p.projectIds) await updateRates().catch((e) => log("error", "rates.failed", { reason: (e as Error).message }));
+      return perProject("sync", p, async (projects) => {
+        const done = await syncAll(projects);
+        await after(projects);
+        return done;
+      });
     },
   },
   crawl: {
@@ -107,29 +138,34 @@ export const JOBS: Partial<Record<JobName, Job>> = {
   },
   recommend: {
     cron: "26 6 * * *",
-    concurrency: 1,
+    concurrency: 5,
     description: "Checks claims against the fact sheet, then refreshes the list of what to do",
-    run: async (p) => {
-      const ids = p.projectId ? [p.projectId as string] : await liveProjects();
-      let wrong = 0;
-      for (const id of ids) {
-        try {
-          wrong += (await checkClaims(id)).wrong;
-        } catch (e) {
-          log("error", "claims.failed", { reason: (e as Error).message });
+    run: (p) =>
+      perProject("recommend", p, async (projects) => {
+        let wrong = 0;
+        for (const id of projects) {
+          try {
+            wrong += (await checkClaims(id)).wrong;
+          } catch (e) {
+            log("error", "claims.failed", { reason: (e as Error).message });
+          }
         }
-      }
-      return { wrong, refreshed: await refreshAll(p.projectId) };
-    },
+        return { wrong, refreshed: await refreshAll(projects) };
+      }),
   },
   measure_changes: {
     cron: "52 6 * * *",
-    concurrency: 1,
+    concurrency: 5,
     description: "Tests recorded changes against matched prompts",
-    run: async (p) => (p.id ? measureChange(p.id) : { measured: await measureAll() }),
+    run: async (p) => (p.id ? measureChange(p.id) : perProject("measure_changes", p, async (projects) => ({ measured: await measureAll(projects) }))),
   },
-  alerts: { cron: "8 7 * * *", concurrency: 1, description: "Looks for drops, lost links, wrong claims and blocked crawlers, and tells people", run: (p) => checkAll(p.projectId, p.day) },
-  reports: { cron: "24 7 * * *", concurrency: 1, description: "Sends reports and the Monday brief that are due", run: (p) => sendDue(p.day) },
+  alerts: {
+    cron: "8 7 * * *",
+    concurrency: 5,
+    description: "Looks for drops, lost links, wrong claims and blocked crawlers, and tells people",
+    run: (p) => perProject("alerts", p, (projects) => checkAll(projects, p.day)),
+  },
+  reports: { cron: "24 7 * * *", concurrency: 5, description: "Sends reports and the Monday brief that are due", run: (p) => perProject("reports", p, (projects) => sendDue(p.day, projects)) },
   watch: {
     cron: "37 * * * *",
     concurrency: 1,
@@ -148,18 +184,28 @@ export const JOBS: Partial<Record<JobName, Job>> = {
   workflows: { cron: "48 * * * *", concurrency: 1, description: "Starts workflows and routines that are due", run: () => dueWorkflows() },
   workflow_run: { concurrency: 5, description: "Runs one workflow", run: (p) => runWorkflow(p.id) },
   snapshot: { concurrency: 5, description: "Runs a public snapshot", run: (p) => runSnapshot(p.id) },
+  monitor: {
+    cron: "*/15 * * * *",
+    concurrency: 1,
+    description: "Looks for late jobs, failing engines and high spending, and emails the owner",
+    run: async () => {
+      await noteCostCaps();
+      const found = await watchPlatform();
+      return { ...found, sent: await sendPlatformAlerts() };
+    },
+  },
   housekeeping: {
     cron: "17 3 * * *",
     concurrency: 1,
-    description: "Retention, reminders, deletions and alerts to the owner",
+    description: "Retention, reminders and deletions",
     run: async () => {
       await db()`select app.ensure_partitions(0, 3)`;
       return {
+        counted: await recount(addDays(isoDay(), -1)),
         models: await noteModelChanges(addDays(isoDay(), -1)),
         reminders: await sendTrialReminders(),
         deleted: await applyRetention(),
         purged: await purgeCancelled(),
-        alerts: await sendPlatformAlerts(),
       };
     },
   },

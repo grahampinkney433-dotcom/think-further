@@ -68,12 +68,8 @@ export async function purgeCancelled(): Promise<number> {
     await db()`delete from organisations o using subscriptions s where s.organisation_id = o.id and not o.is_demo and s.status = 'canceled' and s.cancelled_at < now() - make_interval(days => ${plans.retentionDaysAfterCancel}) returning o.id`;
   return rows.length;
 }
-/** Emails platform alerts, such as a workspace near its cost cap, to the owner. */
-export async function sendPlatformAlerts(): Promise<number> {
-  const to = (optional("PLATFORM_ADMIN_EMAILS") ?? "")
-    .split(",")
-    .map((e) => e.trim())
-    .filter(Boolean);
+/** Notes each workspace that is close to its monthly cost cap. */
+export async function noteCostCaps(): Promise<void> {
   const orgs =
     await db()`select o.id, o.name, row_to_json(s) as subscription, (select coalesce(sum(cost_usd), 0) from cost_ledger c where c.organisation_id = o.id and c.created_at >= date_trunc('month', now())) as cost from organisations o join subscriptions s on s.organisation_id = o.id where not o.is_demo`;
   const month = new Date().toISOString().slice(0, 7);
@@ -82,6 +78,13 @@ export async function sendPlatformAlerts(): Promise<number> {
     if (Number(o.cost) >= cap * plans.costAlertThreshold)
       await db()`insert into platform_alerts (key, message) values (${`tenant-80:${o.id}:${month}`}, ${`${o.name} has used $${Number(o.cost).toFixed(2)} of its $${cap} monthly cost cap.`}) on conflict (key) do nothing`;
   }
+}
+/** Emails platform alerts, such as a late job or a workspace near its cost cap, to the owner. */
+export async function sendPlatformAlerts(): Promise<number> {
+  const to = (optional("PLATFORM_ADMIN_EMAILS") ?? "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
   const alerts = await db()`select * from platform_alerts where sent_at is null order by id limit 50`;
   if (!alerts.length || !to.length) return 0;
   for (const address of to)

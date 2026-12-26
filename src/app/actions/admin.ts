@@ -23,3 +23,13 @@ export async function setDailyCap(_: FormState, f: FormData): Promise<FormState>
     revalidatePath("/admin");
   });
 }
+export async function setStatusNote(_: FormState, f: FormData): Promise<FormState> {
+  return act(async () => {
+    const user = await requirePlatformAdmin();
+    const note = str(f, "note");
+    if (note.length > 400) throw new UserError("Keep the note under 400 characters.");
+    await setFlag(user.id, "status_note", note);
+    revalidatePath("/admin");
+    return { ok: note ? "The note is on the status page." : "The note has gone." };
+  });
+}

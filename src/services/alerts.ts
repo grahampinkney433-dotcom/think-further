@@ -11,7 +11,6 @@ import { esc, p } from "@/providers/email/layout";
 import { audit, type Ctx, read, systemContext, write } from "./context";
 import { before, lastDays, summary } from "./measure";
 import { cleanEmails } from "./reports";
-import { liveProjects } from "./tracking";
 import { deliver } from "./webhooks";
 
 export type AlertKind = "visibility_drop" | "competitor_overtakes" | "new_negative_claim" | "lost_citation" | "bot_blocked";
@@ -175,9 +174,9 @@ async function send(ctx: Ctx, rule: Row, e: Row): Promise<void> {
       });
   await db()`update alert_events set deliveries = ${json(db(), done)} where id = ${e.id}`;
 }
-export async function checkAll(projectId?: string, today = isoDay()): Promise<{ alerts: number }> {
+export async function checkAll(projects: string[], today = isoDay()): Promise<{ alerts: number }> {
   let alerts = 0;
-  for (const id of projectId ? [projectId] : await liveProjects())
+  for (const id of projects)
     try {
       alerts += await checkProject(id, today);
     } catch (e) {

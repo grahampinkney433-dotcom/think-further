@@ -122,7 +122,7 @@ export function Notice({ tone = "neutral", title, children }: { tone?: Tone; tit
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="rounded-card border border-dashed border-control p-8 text-center">
-      <h3 className="text-lg">{title}</h3>
+      <h2 className="text-lg">{title}</h2>
       {children && <div className="mx-auto mt-2 max-w-md text-muted">{children}</div>}
       {action && <div className="mt-4 flex justify-center gap-2">{action}</div>}
     </div>
@@ -176,14 +176,14 @@ export function Meter({ value, max = 1, label, tone = "beam" }: { value: number;
 export function Table({ caption, head, children, hideCaption = true }: { caption: string; head: ReactNode[]; children: ReactNode; hideCaption?: boolean }) {
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable by keyboard
-    <section className="-mx-1 overflow-x-auto px-1" tabIndex={0} aria-label={caption}>
+    <section className="relative -mx-1 overflow-x-auto px-1" tabIndex={0} aria-label={caption}>
       <table className="w-full border-collapse text-left">
         <caption className={hideCaption ? "sr-only" : "mb-2 text-left text-sm text-muted"}>{caption}</caption>
         <thead>
           <tr className="border-b border-line">
             {head.map((h, i) => (
               <th key={i} scope="col" className="whitespace-nowrap px-2 py-2 text-sm font-medium text-muted">
-                {h}
+                {h || <span className="sr-only">Actions</span>}
               </th>
             ))}
           </tr>

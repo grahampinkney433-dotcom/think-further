@@ -88,3 +88,11 @@ Newest last. "Reversible" means it can change without moving customer data.
 | 82 | The extension checks the page in the browser, sends nothing and asks for two permissions | Easier to trust and to get through store review | Yes |
 | 83 | Single sign-on is marked blocked | The rules are tested, but no real company sign-in has been possible | n/a |
 | 84 | The plugin, theme snippet, Worker and Looker files are downloaded from the app | Customers cannot be sent to a code repository | Yes |
+| 85 | Error reports leave from the server only, with emails, keys and share links removed | The browser needs no third-party code, and reports hold no personal data | Yes |
+| 86 | Daily jobs run in groups of 5 projects | One job for everyone would pass the 5-minute limit at a few hundred customers | Yes |
+| 87 | Legal pages say "Draft" until `LEGAL_APPROVED_ON` is set | A draft must never look approved | Yes |
+| 88 | Legal pages for the software live on the app, not WordPress | They change with the software, and the terms must match what checkout shows | Yes |
+| 89 | The status page is written from live checks plus a note you type | No extra service to pay for. An outside monitor still watches the app itself | Yes |
+| 90 | The database tests also pass as a user with Supabase's limited rights | A full administrator hides permission faults | n/a |
+| 91 | The website's checker asks two assistants, drops the revenue estimate and asks for no email | The old figures could not be backed up, and people leave an email to see the full result | Yes |
+| 92 | The WordPress branch starts from `claude/think-further-website-at6y5o` | It is the default branch. The `main` branch in the README does not exist. Confirm in WP Pusher | Yes |

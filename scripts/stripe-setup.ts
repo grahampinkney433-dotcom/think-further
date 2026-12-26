@@ -1,6 +1,6 @@
 /** Creates the products, prices and billing portal from config/plans.json. Safe to run again. Test keys only, unless STRIPE_LIVE_ALLOWED is true. */
 import { PAID_PLAN_IDS, plan, plans } from "../src/lib/config";
-import { marketingUrl } from "../src/lib/env";
+import { appUrl } from "../src/lib/env";
 import { type Currency, type Interval, lookupKey, stripe } from "../src/providers/stripe";
 
 const s = stripe();
@@ -31,7 +31,7 @@ for (const id of PAID_PLAN_IDS) {
   portal.push({ product: product.id, prices });
 }
 const settings = {
-  business_profile: { headline: "Manage your Alugence AI Visibility plan", privacy_policy_url: marketingUrl("/privacy-policy/"), terms_of_service_url: marketingUrl("/terms/") },
+  business_profile: { headline: "Manage your Alugence AI Visibility plan", privacy_policy_url: appUrl("/legal/privacy"), terms_of_service_url: appUrl("/legal/terms") },
   features: {
     customer_update: { enabled: true, allowed_updates: ["email", "address", "tax_id", "name"] as const },
     invoice_history: { enabled: true },

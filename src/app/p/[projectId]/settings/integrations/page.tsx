@@ -27,7 +27,8 @@ const Snippet = ({ label, code }: { label: string; code: string }) => (
       <p className="font-medium">{label}</p>
       <Copy text={code} />
     </div>
-    <pre className="overflow-x-auto rounded-control bg-sunk p-3 text-sm">
+    {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable box must be reachable by keyboard */}
+    <pre tabIndex={0} className="overflow-x-auto rounded-control bg-sunk p-3 text-sm">
       <code>{code}</code>
     </pre>
   </div>

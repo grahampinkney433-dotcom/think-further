@@ -115,3 +115,25 @@ What works, what does not, and the test results at each phase gate. Cost figures
 **Gate:** nothing in `docs/PARITY.md` is left to do. Four items are blocked, each with its reason.
 **Found and fixed:** the home page could stop refreshing just before first results and say "No answers yet"; products added after tracking began were never matched to earlier answers; a workflow step read a column that does not exist; customers had no way to download the plugin or snippets.
 **Cost against model:** web mentions add about 2 cents a project a month. All plans stay under their caps.
+
+
+## Phase 7: launch
+
+**Works**
+- Legal pages (drafts for a lawyer), security, status and changelog pages, and links to them everywhere.
+- Monitoring: late jobs, failing engines and spending raise an alert. A check tells an uptime monitor when jobs stop.
+- One command, and a button in Admin, that says which live settings are missing or wrong.
+- Runbooks, a launch checklist and a security review.
+- WordPress: product page, upgraded free checker, crawler page and a "Log in" link, in [pull request 1](https://github.com/grahampinkney433-dotcom/think-further/pull/1). Not merged.
+
+**Results**
+- Load: 500 Starter customers and 1.4 million stored answers. The day's work took 2.2 hours and pages took under half a second. See `LOAD_TEST.md`.
+- Restore: a backup was copied back and all 87 tables and 158 access rules matched.
+- Accessibility: about 50 screens pass an automated WCAG 2.2 AA check, in light and dark. A person using a screen reader has not tried it.
+- All database tests also pass with the limited rights that Supabase gives.
+
+**Not proven yet**
+- Nothing has run on the live hosts, with real keys or real AI answers.
+- The security review was my own. Have someone independent do one.
+
+**Found and fixed:** daily jobs would have run out of time at a few hundred customers; totals were rebuilt far too often; error reports could have held an email address; several screens had unlabelled parts for screen readers.

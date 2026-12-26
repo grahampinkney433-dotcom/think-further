@@ -1,16 +1,38 @@
 import type { Metadata } from "next";
-import { setDailyCap, setKillSwitch } from "@/app/actions/admin";
+import { setDailyCap, setKillSwitch, setStatusNote } from "@/app/actions/admin";
 import { ActionForm, Submit } from "@/components/form";
 import { Simple } from "@/components/shell";
-import { Badge, Card, Field, Grid, Input, Notice, PageHeader, Stack, Stat, Table, Td } from "@/components/ui";
+import { Badge, Card, Field, Grid, Input, Notice, PageHeader, Stack, Stat, Table, Td, Textarea, TextLink } from "@/components/ui";
 import { ago, dateTime, money, number, percent } from "@/lib/format";
 import { costByEngine, failures, funnel, platformState, tenants } from "@/services/admin";
 import { requirePlatformAdmin } from "@/services/auth";
+import { readiness } from "@/services/readiness";
 
 export const metadata: Metadata = { title: "Platform admin" };
 const usd = (v: number, digits = 2) => `$${v.toFixed(digits)}`;
-export default async function Admin() {
+const STATE = { ready: ["good", "Ready"], missing: ["bad", "To do"], optional: ["neutral", "Optional"] } as const;
+async function Readiness() {
+  const checks = await readiness();
+  const todo = checks.filter((c) => c.state === "missing").length;
+  return (
+    <Card title="Ready to launch?" note={todo ? `${todo} still to do. These are live checks and cost nothing.` : "Every setting is in place."}>
+      <Table caption="Launch settings" head={["Setting", "State", "Detail"]}>
+        {checks.map((c) => (
+          <tr key={c.name}>
+            <Td>{c.name}</Td>
+            <Td>
+              <Badge tone={STATE[c.state][0]}>{STATE[c.state][1]}</Badge>
+            </Td>
+            <Td>{c.detail}</Td>
+          </tr>
+        ))}
+      </Table>
+    </Card>
+  );
+}
+export default async function Admin({ searchParams }: { searchParams: Promise<{ launch?: string }> }) {
   await requirePlatformAdmin();
+  const { launch } = await searchParams;
   const [rows, costs, fails, f, state] = await Promise.all([tenants(), costByEngine(), failures(), funnel(), platformState()]);
   const revenue = rows.reduce((s, r) => s + r.revenue, 0);
   const spend = rows.reduce((s, r) => s + r.cost + r.fee, 0);
@@ -51,6 +73,15 @@ export default async function Admin() {
             </ActionForm>
           </Card>
         </Grid>
+        {launch ? <Readiness /> : <TextLink href="/admin?launch=1">Check that every setting is ready to launch</TextLink>}
+        <Card title="Status page note" note="Shown to everyone at /status. Leave it empty when all is well.">
+          <ActionForm action={setStatusNote} className="space-y-3">
+            <Field label="What is happening" name="note">
+              <Textarea name="note" rows={2} maxLength={400} defaultValue={state.note} />
+            </Field>
+            <Submit variant="secondary">Save note</Submit>
+          </ActionForm>
+        </Card>
         {state.alerts.length > 0 && (
           <Card title="Alerts">
             <ul className="space-y-2">

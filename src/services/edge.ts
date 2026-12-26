@@ -137,7 +137,9 @@ export async function recheckEdge(projectId?: string): Promise<{ same: number; r
   const n = { same: 0, renewed: 0, stopped: 0 };
   const rows =
     await db()`select id, project_id, url, human_text_hash, agent_html from edge_deployments where status = 'deployed' ${projectId ? db()`and project_id = ${projectId}` : db()`and checked_at < now() - interval '20 hours'`} order by checked_at limit 3000`;
+  const stopAt = Date.now() + 200_000; // the oldest go first and the rest wait an hour
   for (const d of rows) {
+    if (Date.now() > stopAt) break;
     const ctx = await systemContext(d.project_id);
     try {
       const page = await fresh(ctx, d.url);

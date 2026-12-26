@@ -260,9 +260,7 @@ export const recommendations = (ctx: Ctx, status: "open" | "planned" | "done" | 
   read(ctx, (tx) => tx`select * from recommendations where project_id = ${ctx.projectId} and status = ${status} order by priority desc, title limit ${limit}`);
 export const setRecommendation = (ctx: Ctx, id: string, status: "open" | "dismissed") =>
   write(ctx, (tx) => tx`update recommendations set status = ${status}, updated_at = now() where id = ${id} and project_id = ${ctx.projectId}`);
-export async function refreshAll(projectId?: string): Promise<number> {
-  const { liveProjects } = await import("./tracking");
-  const ids = projectId ? [projectId] : await liveProjects();
+export async function refreshAll(ids: string[]): Promise<number> {
   let n = 0;
   for (const id of ids) {
     try {

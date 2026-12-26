@@ -63,6 +63,12 @@ export async function startMocks(port = 4010, smtpPort = 2525): Promise<{ url: s
           const { type, object, ...rest } = JSON.parse(body);
           return send(200, { status: (await sendWebhook(type, object, rest)).status });
         }
+        // Free look-ups made by the launch check.
+        if (url.pathname === "/v3/appendix/user_data") return send(200, { status_code: 20000, tasks: [{ result: [{ money: { balance: 42.5 } }] }] });
+        if (url.pathname === "/domains") return send(200, { data: [{ name: "alugence.ai", status: "verified" }] });
+        if (url.pathname.startsWith("/v1/models/")) return send(url.pathname.includes("wrong") ? 404 : 200, { id: "mock", type: "model" });
+        if (url.pathname === "/v1/webhook_endpoints")
+          return send(200, { object: "list", has_more: false, data: [{ url: "https://app.test/api/webhooks/stripe", status: "enabled", enabled_events: ["invoice.paid"] }] });
         if (url.pathname === "/turnstile/v0/siteverify") return send(200, { success: new URLSearchParams(body).get("response") !== "bad" && !body.includes('"bad"') });
         if (handleDataForSeo(req, res, url, body)) return;
         if (handlePerplexity(req, res, url, body)) return;

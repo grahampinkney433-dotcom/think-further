@@ -1,13 +1,16 @@
 import { db } from "@/lib/db";
+import { jobHealth } from "@/services/health";
 
 export const dynamic = "force-dynamic";
-/** For the uptime check. Says whether the app can reach its database and whether background jobs are running. */
-export async function GET() {
+/** For uptime checks. The plain address answers for the app and database. `?jobs=1` also fails when background jobs are late, which nothing inside the app could report. */
+export async function GET(req: Request) {
+  const headers = { "cache-control": "no-store" };
   try {
-    const [r] = await db()`select (select max(started_at) from job_runs) as last_job`;
-    const minutes = r.last_job ? Math.round((Date.now() - new Date(r.last_job).getTime()) / 60_000) : null;
-    return Response.json({ ok: true, database: "up", jobs: minutes === null ? "never run" : minutes > 30 ? "late" : "running" }, { headers: { "cache-control": "no-store" } });
+    await db()`select 1`;
+    const late = (await jobHealth()).filter((j) => j.late).map((j) => j.id);
+    const fail = late.length > 0 && new URL(req.url).searchParams.get("jobs") === "1";
+    return Response.json({ ok: !fail, database: "up", jobs: late.length ? "late" : "on time", late }, { status: fail ? 503 : 200, headers });
   } catch {
-    return Response.json({ ok: false, database: "down" }, { status: 503 });
+    return Response.json({ ok: false, database: "down" }, { status: 503, headers });
   }
 }

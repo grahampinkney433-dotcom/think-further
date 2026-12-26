@@ -170,21 +170,23 @@ export async function Shell({ user, ctx, workspaces, projectId, children }: { us
           {children}
         </main>
         {projectId && (
-          <Link
-            href={`/p/${projectId}/assistant`}
-            className="no-print fixed bottom-5 right-5 z-30 rounded-full bg-ink px-5 py-3 font-medium text-white no-underline shadow-card ring-1 ring-control hover:bg-ink-2"
-          >
-            Ask Alugence
-          </Link>
+          <aside aria-label="Assistant">
+            <Link
+              href={`/p/${projectId}/assistant`}
+              className="no-print fixed bottom-5 right-5 z-30 rounded-full bg-ink px-5 py-3 font-medium text-white no-underline shadow-card ring-1 ring-control hover:bg-ink-2"
+            >
+              Ask Alugence
+            </Link>
+          </aside>
         )}
       </div>
     </div>
   );
 }
 const Banner = ({ tone, children }: { tone: "warn" | "beam"; children: ReactNode }) => (
-  <div role="note" className={cx("no-print px-4 py-2 text-center text-sm font-medium", tone === "warn" ? "bg-warn-soft text-warn" : "bg-beam-soft text-beam")}>
+  <aside aria-label="Notice" className={cx("no-print px-4 py-2 text-center text-sm font-medium", tone === "warn" ? "bg-warn-soft text-warn" : "bg-beam-soft text-beam")}>
     {children}
-  </div>
+  </aside>
 );
 
 /** Shown instead of a feature when there is no live trial or plan. */

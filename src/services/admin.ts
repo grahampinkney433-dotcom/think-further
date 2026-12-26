@@ -66,9 +66,9 @@ export async function platformState() {
   const flags = Object.fromEntries((await db()`select key, value from platform_flags`).map((f) => [f.key, f.value]));
   const alerts = await db()`select * from platform_alerts order by id desc limit 20`;
   const jobs = await db()`select distinct on (name) name, started_at, finished_at, ok, detail from job_runs order by name, started_at desc`;
-  return { kill: flags.kill_switch === true, cap: Number(flags.daily_cap_usd ?? plans.globalDailySpendCapUsd), alerts, jobs };
+  return { kill: flags.kill_switch === true, cap: Number(flags.daily_cap_usd ?? plans.globalDailySpendCapUsd), note: String(flags.status_note ?? ""), alerts, jobs };
 }
-export async function setFlag(userId: string, key: "kill_switch" | "daily_cap_usd", value: boolean | number): Promise<void> {
+export async function setFlag(userId: string, key: "kill_switch" | "daily_cap_usd" | "status_note", value: boolean | number | string): Promise<void> {
   await db()`insert into platform_flags (key, value, updated_by) values (${key}, ${json(db(), value)}, ${userId}) on conflict (key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = now()`;
 }
 export { PLAN_IDS };

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Lockup } from "@/components/brand";
+import { PublicFooter } from "@/components/public-page";
 import { marketingUrl } from "@/lib/env";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
@@ -18,9 +19,12 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </div>
         <p className="hidden text-sm text-mist lg:block">Every number links to the answers behind it.</p>
       </aside>
-      <main id="main" className="flex items-center justify-center p-6 lg:p-12">
-        <div className="w-full max-w-md">{children}</div>
-      </main>
+      <div className="flex flex-col">
+        <main id="main" className="flex grow items-center justify-center p-6 lg:p-12">
+          <div className="w-full max-w-md">{children}</div>
+        </main>
+        <PublicFooter />
+      </div>
     </div>
   );
 }

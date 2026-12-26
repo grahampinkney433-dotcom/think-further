@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lockup } from "@/components/brand";
+import { PublicFooter } from "@/components/public-page";
 import { cx } from "@/components/ui";
 import { appUrl } from "@/lib/env";
 import { HELP, helpName, helpText, isHelp } from "@/lib/help";
-import { splitTitle, toHtml } from "@/lib/markdown";
+import { docHtml, splitTitle } from "@/lib/markdown";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 const slugOf = async (p: Props["params"]) => {
@@ -57,9 +58,10 @@ export default async function Help({ params }: Props) {
         </nav>
         <main id="main" className="min-w-0">
           <h1 className="text-3xl">{title}</h1>
-          <div className="prose-doc mt-4 max-w-3xl" dangerouslySetInnerHTML={{ __html: toHtml(body) }} />
+          <div className="prose-doc mt-4 max-w-3xl" dangerouslySetInnerHTML={{ __html: docHtml(body) }} />
         </main>
       </div>
+      <PublicFooter />
     </>
   );
 }

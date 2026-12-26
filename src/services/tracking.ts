@@ -5,7 +5,7 @@ import { notConnected, quotaReached, UserError } from "@/lib/errors";
 import { pool } from "@/lib/http";
 import { log } from "@/lib/log";
 import { type Answer, type AnswerRequest, engineReady, providerFor, type Queue, type Submitted } from "@/providers/answers";
-import { analyseRuns } from "./analysis";
+import { analyseRuns, rollup, targetsOf } from "./analysis";
 import { assertCanTrack, type Ctx, systemContext, write } from "./context";
 import { alertOnce, refundCredits, spendCredits } from "./quota";
 
@@ -121,7 +121,7 @@ async function book(runs: RunRow[]): Promise<boolean> {
 const settle = (runId: string, costUsd: number) => db()`update cost_ledger set cost_usd = ${costUsd}, estimated = false where reference = ${runId} and estimated`;
 
 /** Sends waiting runs to their engines. One request per identical question a day, however many workspaces ask it. */
-export async function submitRuns(limit = 2000, only?: string[]): Promise<{ sent: number; shared: number; blocked: boolean }> {
+export async function submitRuns(limit = 2000, only?: string[], forMs = 200_000): Promise<{ sent: number; shared: number; blocked: boolean }> {
   // A worker that died between claiming and sending leaves runs with no task ID.
   await db()`update runs set status = 'queued' where status = 'submitted' and provider_task_id is null and submitted_at < now() - interval '10 minutes'`;
   const ready = await db()`update runs r set status = 'done', raw_answer_id = a.id, finished_at = now() from raw_answers a
@@ -139,6 +139,7 @@ export async function submitRuns(limit = 2000, only?: string[]): Promise<{ sent:
     await db()`update runs set status = 'queued', attempts = attempts - 1 where id = any(${claimed.map((r) => r.id)}::uuid[])`;
     return { sent: 0, shared: ready.length, blocked: true };
   }
+  const stopAt = Date.now() + forMs;
   const groups = new Map<string, RunRow[]>();
   for (const r of claimed) groups.set(`${engineInfo(r.engine).route}|${r.queue}`, [...(groups.get(`${engineInfo(r.engine).route}|${r.queue}`) ?? []), r]);
   await Promise.all(
@@ -148,6 +149,7 @@ export async function submitRuns(limit = 2000, only?: string[]): Promise<{ sent:
       // Small batches, so finished answers are saved as they arrive.
       const size = runs[0].queue === "live" || engineInfo(runs[0].engine).surface === "API" ? 12 : 500;
       for (let i = 0; i < runs.length; i += size) {
+        if (Date.now() > stopAt) return putBack(runs.slice(i));
         const batch = runs.slice(i, i + size);
         const results: Submitted[] = provider
           ? await provider.submit(batch.map(requestOf), batch[0].queue)
@@ -165,17 +167,34 @@ export async function submitRuns(limit = 2000, only?: string[]): Promise<{ sent:
   return { sent: claimed.length, shared: ready.length, blocked: false };
 }
 
-/** Collects finished answers from the standard queue. */
-export async function pollRuns(limit = 3000): Promise<{ done: number; waiting: number; failed: number }> {
+/** Out of time: the rest wait for the next round, and the money booked for them is freed. */
+async function putBack(runs: RunRow[]): Promise<void> {
+  const ids = runs.map((r) => r.id);
+  await db()`delete from cost_ledger where reference = any(${ids}) and estimated and feature = 'tracking'`;
+  await db()`update runs set status = 'queued', attempts = attempts - 1, submitted_at = null where id = any(${ids}::uuid[]) and status = 'submitted' and provider_task_id is null`;
+}
+
+/** Collects finished answers from the standard queue. Stops picking up new ones after four minutes, inside the host's five-minute limit; the next poll carries on. */
+export async function pollRuns(limit = 3000, forMs = 240_000): Promise<{ done: number; waiting: number; failed: number }> {
   const runs = (await db()`select ${WITH_PROMPT()} from runs r join prompts p on p.id = r.prompt_id left join personas s on s.id = p.persona_id
     where r.status = 'submitted' and r.provider_task_id is not null order by r.submitted_at limit ${limit}`) as unknown as RunRow[];
   const n = { done: 0, waiting: 0, failed: 0 };
+  // Totals are rebuilt once for a thousand answers, not once for each answer. The nightly tidy-up counts yesterday again, in case a round stopped half way.
+  let saved: Row[] = [];
+  const count = async () => {
+    const part = saved;
+    saved = [];
+    await rollup(targetsOf(part));
+  };
+  const stopAt = Date.now() + forMs;
   await pool(runs, 25, async (run) => {
+    if (Date.now() > stopAt) return void n.waiting++;
     try {
       const p = await providerFor(run.engine)?.poll(run.engine, run.provider_task_id, requestOf(run));
       if (p?.state === "done") {
-        await saveAnswer(run, p.answer);
+        saved.push(...(await saveAnswer(run, p.answer, false)));
         n.done++;
+        if (saved.length >= 1000) await count();
       } else if (p?.state === "failed") {
         await failRun(run, p.error, p.retry);
         n.failed++;
@@ -189,6 +208,7 @@ export async function pollRuns(limit = 3000): Promise<{ done: number; waiting: n
       log("warn", "poll.failed", { reason: (e as Error).message });
     }
   });
+  await count();
   return n;
 }
 
@@ -206,7 +226,7 @@ async function failRun(run: RunRow, error: string, retry: boolean): Promise<void
 }
 
 /** Stores an answer once and hands it to every workspace that asked the same question that day. */
-async function saveAnswer(run: RunRow, a: Answer): Promise<void> {
+async function saveAnswer(run: RunRow, a: Answer, count = true): Promise<Row[]> {
   const done = await asService(async (tx) => {
     await lock(tx, `answer:${run.share_key}`);
     const [old] = await tx`select id from raw_answers where share_key = ${run.share_key} and answered_on = ${run.run_on}`;
@@ -236,7 +256,8 @@ async function saveAnswer(run: RunRow, a: Answer): Promise<void> {
         } as never)} returning id`;
     return tx`update runs set status = 'done', raw_answer_id = ${raw.id}, finished_at = now(), error = null where share_key = ${run.share_key} and status in ('queued','submitted') returning *`;
   });
-  await analyseRuns(done);
+  await analyseRuns(done, count);
+  return done;
 }
 
 /** Checks prompts right now, on the live queue, for action credits. */

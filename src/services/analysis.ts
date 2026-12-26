@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { scoring } from "@/lib/config";
+import { llm, scoring } from "@/lib/config";
 import { asService, db, type Row } from "@/lib/db";
 import { classifySource, findMentions, type TrackedBrand } from "@/lib/extract";
 import { pool } from "@/lib/http";
@@ -12,7 +12,7 @@ export const brandsOf = async (projectId: string): Promise<TrackedBrand[]> =>
   (await db()`select id, kind, name, aliases, domains, context_words, exclude_phrases from brands where project_id = ${projectId} and status = 'active' order by created_at`) as unknown as TrackedBrand[];
 
 /** Turns finished runs into answers, mentions and citations, then updates the daily totals. */
-export async function analyseRuns(runs: Row[]): Promise<void> {
+export async function analyseRuns(runs: Row[], count = true): Promise<void> {
   if (!runs.length) return;
   const brands = new Map<string, TrackedBrand[]>();
   for (const id of new Set(runs.map((r) => r.project_id as string))) brands.set(id, await brandsOf(id));
@@ -21,8 +21,9 @@ export async function analyseRuns(runs: Row[]): Promise<void> {
     6,
     (r) => analyse(r, brands.get(r.project_id) ?? []),
   );
-  await rollup(runs.map((r) => ({ project: r.project_id, day: r.run_on })));
+  if (count) await rollup(targetsOf(runs));
 }
+export const targetsOf = (runs: Row[]) => runs.map((r) => ({ project: r.project_id as string, day: r.run_on as string }));
 
 async function analyse(run: Row, brands: TrackedBrand[]): Promise<void> {
   const [raw] = await db()`select * from raw_answers where id = ${run.raw_answer_id} and answered_on = ${run.run_on}`;
@@ -142,8 +143,10 @@ export async function rollup(targets: { project: string; day: string }[]): Promi
   const unique = [...new Map(targets.map((t) => [`${t.project}|${t.day}`, t])).values()];
   for (let i = 0; i < unique.length; i += 200) {
     const t = unique.slice(i, i + 200);
+    const days = [...new Set(t.map((x) => x.day))]; // named outright, so only those months are read
     await asService(async (tx) => {
       await tx`create temp table targets on commit drop as select distinct p as project_id, d as day from unnest(${t.map((x) => x.project)}::uuid[], ${t.map((x) => x.day)}::date[]) as x(p, d)`;
+      await tx`analyze targets`;
       await tx`select pg_advisory_xact_lock(hashtextextended(project_id || day::text, 7)) from targets order by project_id, day`;
       await tx`delete from daily_metrics d using targets t where d.project_id = t.project_id and d.day = t.day`;
       await tx`insert into daily_metrics (organisation_id, project_id, day, prompt_id, engine, country, brand_id, valid_answers, no_answer, failed_runs, answers_with_citations, mentions, citations, position_sum, position_weight, sentiment_sum, sentiment_n, recommended, judged)
@@ -155,8 +158,8 @@ export async function rollup(targets: { project: string; day: string }[]): Promi
           coalesce(sum(m.sentiment), 0), count(m.sentiment), count(*) filter (where m.recommended), count(m.recommended)
         from targets t join runs r on r.project_id = t.project_id and r.run_on = t.day and r.slot = 'scheduled' and r.status in ('done','failed')
         join prompts p on p.id = r.prompt_id join brands b on b.project_id = r.project_id and b.status = 'active'
-        left join answers a on a.prompt_id = r.prompt_id and a.engine = r.engine and a.raw_answer_id = r.raw_answer_id and a.answered_on = r.run_on
-        left join mentions m on m.answer_id = a.id and m.answered_on = a.answered_on and m.brand_id = b.id
+        left join answers a on a.prompt_id = r.prompt_id and a.engine = r.engine and a.raw_answer_id = r.raw_answer_id and a.answered_on = r.run_on and a.answered_on = any(${days}::date[])
+        left join mentions m on m.answer_id = a.id and m.answered_on = a.answered_on and m.answered_on = any(${days}::date[]) and m.brand_id = b.id
         where r.status = 'failed' or a.id is not null
         group by r.organisation_id, r.project_id, r.run_on, r.prompt_id, r.engine, p.country, b.id`;
     });
@@ -202,14 +205,16 @@ export async function applyJudgement(a: Row, found: Row[], v: z.infer<typeof Jud
 }
 
 /** Judges sentiment, recommendations, claims and impressions. Rules found the brands; the model only weighs the words. */
-export async function judgeAnswers(limit = 500, projectId?: string): Promise<{ judged: number; failed: number }> {
+export async function judgeAnswers(limit = 500, projectId?: string, forMs = 200_000): Promise<{ judged: number; failed: number }> {
   const n = { judged: 0, failed: 0 };
   if (!llmReady("small")) return n;
   const rows = await db()`select a.id, a.answered_on, a.project_id, a.organisation_id, a.prompt_id, a.engine, r.text from answers a
     join raw_answers r on r.id = a.raw_answer_id and r.answered_on = a.answered_on join organisations o on o.id = a.organisation_id
     where a.judged_at is null and a.judge_error is null and a.answered_on >= current_date - 14 and not o.is_demo ${projectId ? db()`and a.project_id = ${projectId}` : db()``} order by a.analysed_at limit ${limit}`;
   const contexts = new Map<string, ReturnType<typeof systemContext>>();
-  await pool(rows as Row[], 8, async (a) => {
+  const stopAt = Date.now() + forMs;
+  await pool(rows as Row[], llm.judgeAtOnce, async (a) => {
+    if (Date.now() > stopAt) return; // the next round starts here
     try {
       if (!contexts.has(a.project_id)) contexts.set(a.project_id, systemContext(a.project_id));
       const ctx = await (contexts.get(a.project_id) as ReturnType<typeof systemContext>);

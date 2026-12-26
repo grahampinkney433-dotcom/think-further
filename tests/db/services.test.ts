@@ -7,7 +7,7 @@ import { getAnswer, listAnswers } from "@/services/answers";
 import { allBrands, decideBrand, findNewCompetitors, removeBrand, saveBrand } from "@/services/brands";
 import { needsSso, orgContext, projectContext } from "@/services/context";
 import { discover, finishSetup } from "@/services/discovery";
-import { applyRetention, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
+import { applyRetention, noteCostCaps, purgeCancelled, sendPlatformAlerts } from "@/services/housekeeping";
 import { breakdown, facets, lastDays, promptTable, series, summary } from "@/services/measure";
 import { auditLog, updateOrganisation, updateSso } from "@/services/organisations";
 import { addPrompts, editPrompts, readImport, suggestions, suggestPrompts } from "@/services/prompts";
@@ -275,6 +275,7 @@ describe("housekeeping", () => {
     process.env.PLATFORM_ADMIN_EMAILS = "owner@example.com";
     const t = await makeTenant("Costly");
     await db()`insert into cost_ledger (organisation_id, feature, provider, kind, cost_usd) values (${t.orgId}, 'tracking', 'x', 'scheduled', 9999)`;
+    await noteCostCaps();
     expect(await sendPlatformAlerts()).toBe(1);
     expect(await sendPlatformAlerts()).toBe(0);
   });

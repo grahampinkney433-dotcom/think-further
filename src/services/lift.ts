@@ -110,8 +110,9 @@ export async function measureChange(id: string): Promise<Lift | null> {
   await db()`update changes set result = ${result ? json(db(), result) : null}, measured_at = ${isoDay() > end && result ? db()`coalesce(measured_at, now())` : null} where id = ${id}`;
   return result;
 }
-export async function measureAll(): Promise<number> {
-  const rows = await db()`select c.id from changes c join organisations o on o.id = c.organisation_id where c.measured_at is null and c.made_on > current_date - 90 and not o.is_demo`;
+export async function measureAll(projects?: string[]): Promise<number> {
+  const rows =
+    await db()`select c.id from changes c join organisations o on o.id = c.organisation_id where c.measured_at is null and c.made_on > current_date - 90 and not o.is_demo ${projects ? db()`and c.project_id = any(${projects}::uuid[])` : db()``}`;
   for (const r of rows) await measureChange(r.id).catch((e) => log("error", "lift.failed", { reason: (e as Error).message }));
   return rows.length;
 }
